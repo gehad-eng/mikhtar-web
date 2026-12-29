@@ -21,7 +21,7 @@ export interface Site {
 }
 
 export const SITE: Site = {
-  url: "https://gehad-eng.github.io/mikhtar-web/",
+  url: "https://mikhtar.isroot.in/",
   name: "مِخبَر | مختبر ESP32-S3 التفاعلي",
   shortName: "مِخبَر",
   title: "مِخبَر | مختبر ESP32-S3 التفاعلي · دروس عملية ومحاكيات ومخطط أطراف",

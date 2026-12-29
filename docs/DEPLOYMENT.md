@@ -2,7 +2,7 @@
 
 مِخبَر موقع ثابت (SPA + PWA) يمكن استضافته على أي خدمة ملفات ثابتة تدعم HTTPS. هذا الدليل يشرح الخطوات من البناء المحلي إلى موقع حيّ بنطاقك.
 
-> **أهم قاعدة:** حدّد العنوان النهائي أولًا واضبط `SITE_URL` عليه قبل البناء والنشر. القيمة الافتراضية في الكود (`https://gehad-eng.github.io/mikhtar-web/`) هي عنوان مؤقت لصاحب المشروع؛ إن نشرت على نطاق مختلف ولم تضبط `SITE_URL` فستشير روابط المشاركة وخريطة الموقع و`robots.txt` إلى العنوان الخاطئ.
+> **أهم قاعدة:** حدّد العنوان النهائي أولًا واضبط `SITE_URL` عليه قبل البناء والنشر. القيمة الافتراضية في الكود هي النطاق الرسمي `https://mikhtar.isroot.in/`؛ إن نشرت على نطاق مختلف ولم تضبط `SITE_URL` فستشير روابط المشاركة وخريطة الموقع و`robots.txt` إلى العنوان الخاطئ.
 
 ## 1. تجهيز الجهاز
 
@@ -51,10 +51,10 @@ node "$env:LOCALAPPDATA\node\corepack\v1\pnpm\11.20.0\bin\pnpm.cjs" run build
 Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'https://<عنوانك-النهائي>/'
 ```
 
-ثم تحقق ألا يظهر العنوان الافتراضي المؤقت:
+ثم تحقق ألا يظهر أي عنوان افتراضي قديم:
 
 ```powershell
-Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'gehad-eng\.github\.io/mikhtar-web'
+Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'gehad-eng\.github\.io'
 ```
 
 يُفترض ألا يُرجع الأمر الثاني أي نتيجة إن كان `SITE_URL` صحيحًا. لا تستخدم `dist/` إذا كانت النتيجة تحتوي العنوان المؤقت.
