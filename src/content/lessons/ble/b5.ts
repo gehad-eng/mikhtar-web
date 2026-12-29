@@ -9,7 +9,7 @@ export const b5 = {
   title: "Phone app",
   status: "built, not flashed",
   heading: "Your own app, straight to the board",
-  goal: "nRF Connect is a screwdriver; now you build the tool. <b>esp-labs/apps/ble-app</b> is a small React app that uses <b>Web Bluetooth</b>: the browser itself becomes the GATT client, so a web page on your Mac or phone talks to the board with no Wi-Fi, no server and no app store. The firmware keeps B3's Bench service and adds four characteristics: a <b>Canvas</b> you draw on from the phone, <b>Sensors</b> that stream five times a second, a <b>Speed</b> test that pushes notifications as fast as the radio allows, and <b>Link</b> controls to change the connection while you watch the speed move.",
+  goal: "nRF Connect is a screwdriver; now you build the tool. <b>firmware-src/apps/ble-app</b> is a small React app that uses <b>Web Bluetooth</b>: the browser itself becomes the GATT client, so a web page on your Mac or phone talks to the board with no Wi-Fi, no server and no app store. The firmware keeps B3's Bench service and adds four characteristics: a <b>Canvas</b> you draw on from the phone, <b>Sensors</b> that stream five times a second, a <b>Speed</b> test that pushes notifications as fast as the radio allows, and <b>Link</b> controls to change the connection while you watch the speed move.",
   goalLine:
     "Control and draw on the board from a web page, and measure how many bytes per second your link really carries.",
   goalCheck: [
@@ -96,7 +96,7 @@ export const b5 = {
       fix: "“Failed to connect”: hold BOOT, tap RST, release BOOT, run it again.",
     },
     {
-      command: "cd esp-labs/apps/ble-app && pnpm install && pnpm dev",
+      command: "cd firmware-src/apps/ble-app && pnpm install && pnpm dev",
       where: "mac",
       card: "bnone",
       does: "Installs the app once (React, Vite, TypeScript, exact versions) and serves it at <code>http://localhost:5177</code>. No server code: Vite only hands the page to the browser.",

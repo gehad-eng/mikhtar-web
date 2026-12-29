@@ -840,7 +840,7 @@
   "R7": {
     "title": "Zarządca kart",
     "heading": "Zarządzaj kartami z aplikacji React",
-    "goal": "Własny firmware (rfid-lab-r7) zamienia stanowisko w drzwi, którymi zarządzasz z małej aplikacji React (esp-labs/apps/door-app) przez Wi-Fi. Płytka trzyma listę kart we flashu i sama decyduje o każdym przyłożeniu; karta tylko przynosi swój UID. Z aplikacji dodajesz karty, nadajesz im nazwy, przydzielasz rolę, blokujesz je, ograniczasz do godzin, daty końcowej lub liczby użyć, kopiujesz zasady jednej karty na inną, zastępujesz zgubioną kartę, zapisujesz na nich etykietę z nazwą, czyścisz dane zapisane przez laboratoria, zapisujesz dane karty i wpisujesz je z powrotem albo kopiujesz na inną kartę, zdalnie otwierasz drzwi, włączasz blokadę i na żywo obserwujesz każde przyłożenie. Są dwa symulowane zamki (ekran i dioda LED): drzwi frontowe, dla każdej roli, i pokój administracyjny, tylko dla kart administratora; jeden czytnik jest montowany w jednym z nich naraz.",
+    "goal": "Własny firmware (rfid-lab-r7) zamienia stanowisko w drzwi, którymi zarządzasz z małej aplikacji React (firmware-src/apps/door-app) przez Wi-Fi. Płytka trzyma listę kart we flashu i sama decyduje o każdym przyłożeniu; karta tylko przynosi swój UID. Z aplikacji dodajesz karty, nadajesz im nazwy, przydzielasz rolę, blokujesz je, ograniczasz do godzin, daty końcowej lub liczby użyć, kopiujesz zasady jednej karty na inną, zastępujesz zgubioną kartę, zapisujesz na nich etykietę z nazwą, czyścisz dane zapisane przez laboratoria, zapisujesz dane karty i wpisujesz je z powrotem albo kopiujesz na inną kartę, zdalnie otwierasz drzwi, włączasz blokadę i na żywo obserwujesz każde przyłożenie. Są dwa symulowane zamki (ekran i dioda LED): drzwi frontowe, dla każdej roli, i pokój administracyjny, tylko dla kart administratora; jeden czytnik jest montowany w jednym z nich naraz.",
     "goalLine": "Uruchom swoje dwa znaczniki jako mały system dostępu: jeden mieszkaniec, jeden gość, i zobacz, jak każda zasada rozstrzyga przyłożenie.",
     "goalCheck": [
       "Aplikacja pokazuje <b>live</b> i oba znaczniki są na liście: biała karta jako mieszkaniec, breloczek jako gość.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Wgrywa firmware drzwi. Pierwsza kompilacja kopiuje biblioteki webowe, których już używa W2 (ESPAsyncWebServer, AsyncTCP, ArduinoJson), do esp-labs/.pio.",
+        "does": "Wgrywa firmware drzwi. Pierwsza kompilacja kopiuje biblioteki webowe, których już używa W2 (ESPAsyncWebServer, AsyncTCP, ArduinoJson), do firmware-src/.pio.",
         "see": "Ekran pokazuje <b>DOOR door</b>, LOCKED, „0 cards in the list” i <code>http://bench.local</code> na dole, gdy Wi-Fi się połączy.",
         "fix": "„no Wi-Fi saved: run W1 once”: R7 używa sieci zapisanej przez W1/W2. Wgraj W1, <code>join</code>, potem wgraj R7 ponownie."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "Takie samo połączenie jak w R1. Wgraj <code>rfid-lab-r7</code>. Płytka potrzebuje zapisanej sieci Wi-Fi W1/W2.",
-      "W monitorze: <code>token</code>. Skopiuj go do <code>esp-labs/apps/door-app/.env</code> jako <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> i <code>pnpm dev</code> w esp-labs/apps/door-app, otwórz <code>http://localhost:5174</code>. <b>Punkt kontrolny:</b> live, chip B2h, zegar.",
+      "W monitorze: <code>token</code>. Skopiuj go do <code>firmware-src/apps/door-app/.env</code> jako <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> i <code>pnpm dev</code> w firmware-src/apps/door-app, otwórz <code>http://localhost:5174</code>. <b>Punkt kontrolny:</b> live, chip B2h, zegar.",
       "Dodaj białą kartę jako mieszkańca, a breloczek jako gościa. <b>Punkt kontrolny:</b> oba na liście, „otwiera teraz”.",
       "Przyłóż oba kilka razy: OPEN, liczba użyć gościa maleje, każde przyłożenie w dzienniku.",
       "Zablokuj białą kartę i przyłóż ją (DENIED · blocked), potem odblokuj. Wypróbuj presety i blokadę oraz obserwuj, czy panel „Która zasada rozstrzyga?” się zgadza.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Przyjaciele z kart",
     "heading": "Na każdej karcie mieszka przyjaciel",
-    "goal": "Laboratorium dla dzieci, zbudowane z części R7. Własny firmware (rfid-lab-r8) sprawia, że każda karta staje się domem przyjaciela: lisa, robota, smoka, pingwina, kosmity, kota, żaby albo jednorożca. Dotknij karty, a jej przyjaciel wyskakuje na ekranie płytki z gwiazdkami w swoich kolorach, a w 3D w małej aplikacji React (esp-labs/apps/friends-app), z własnym ruchem, iskrami, niebem i melodią. Karta 1 i karta 2 pokazują różnych przyjaciół; dotknij obu, a zagrają razem. Nowa karta dodaje się sama przy pierwszym dotknięciu, a przyjaciela przeciągasz na nią. Aplikacja ma dwie zakładki: Zabawa dla dzieci i Ustawienia dla dorosłego (prawdziwa lub udawana płytka, stan czytnika, lista kart, dźwięk, spokojny ruch, dzień lub noc).",
+    "goal": "Laboratorium dla dzieci, zbudowane z części R7. Własny firmware (rfid-lab-r8) sprawia, że każda karta staje się domem przyjaciela: lisa, robota, smoka, pingwina, kosmity, kota, żaby albo jednorożca. Dotknij karty, a jej przyjaciel wyskakuje na ekranie płytki z gwiazdkami w swoich kolorach, a w 3D w małej aplikacji React (firmware-src/apps/friends-app), z własnym ruchem, iskrami, niebem i melodią. Karta 1 i karta 2 pokazują różnych przyjaciół; dotknij obu, a zagrają razem. Nowa karta dodaje się sama przy pierwszym dotknięciu, a przyjaciela przeciągasz na nią. Aplikacja ma dwie zakładki: Zabawa dla dzieci i Ustawienia dla dorosłego (prawdziwa lub udawana płytka, stan czytnika, lista kart, dźwięk, spokojny ruch, dzień lub noc).",
     "goalLine": "Daj białej karcie i breloczkowi po przyjacielu, potem dotknij ich i patrz, jak obaj przyjaciele się bawią.",
     "goalCheck": [
       "Zakładka Ustawienia w aplikacji pokazuje <b>live</b>, układ czytnika B2h, a liczba kart rośnie, gdy dotykasz nowe karty.",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "Takie samo połączenie jak w R1. Wgraj <code>rfid-lab-r8</code>. Płytka potrzebuje zapisanej sieci Wi-Fi W1/W2.",
-      "W monitorze: <code>token</code>, do <code>esp-labs/apps/friends-app/.env</code> jako <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> i <code>pnpm dev</code> w esp-labs/apps/friends-app, otwórz <code>http://localhost:5175</code>. <b>Punkt kontrolny:</b> Ustawienia mówią live, chip B2h.",
+      "W monitorze: <code>token</code>, do <code>firmware-src/apps/friends-app/.env</code> jako <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> i <code>pnpm dev</code> w firmware-src/apps/friends-app, otwórz <code>http://localhost:5175</code>. <b>Punkt kontrolny:</b> Ustawienia mówią live, chip B2h.",
       "Dotknij raz białą kartę i breloczek. <b>Punkt kontrolny:</b> dwa kafelki w Zabawie, każdy pyta „Kto tu mieszka?”.",
       "Przeciągnij przyjaciela na każdą kartę. Obserwuj razem ekran płytki i scenę 3D.",
       "Dotknij kartę 1, potem kartę 2: dwaj różni przyjaciele grają razem. Szturchnij jednego na scenie.",

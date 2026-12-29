@@ -523,7 +523,7 @@
   "B5": {
     "title": "Aplikacja telefonu",
     "heading": "Własna aplikacja, prosto do płytki",
-    "goal": "nRF Connect to śrubokręt; teraz budujesz narzędzie. <b>esp-labs/apps/ble-app</b> to mała aplikacja React, która używa <b>Web Bluetooth</b>: sama przeglądarka staje się klientem GATT, więc strona internetowa na Macu albo telefonie rozmawia z płytką bez Wi-Fi, bez serwera i bez sklepu z aplikacjami. Firmware zachowuje usługę Bench z B3 i dodaje cztery charakterystyki: <b>Canvas</b>, po którym rysujesz z telefonu, <b>Sensors</b>, które strumieniują pięć razy na sekundę, test <b>Speed</b>, który wysyła powiadomienia tak szybko, jak pozwala radio, oraz sterowanie <b>Link</b>, by zmieniać połączenie, patrząc, jak zmienia się prędkość.",
+    "goal": "nRF Connect to śrubokręt; teraz budujesz narzędzie. <b>firmware-src/apps/ble-app</b> to mała aplikacja React, która używa <b>Web Bluetooth</b>: sama przeglądarka staje się klientem GATT, więc strona internetowa na Macu albo telefonie rozmawia z płytką bez Wi-Fi, bez serwera i bez sklepu z aplikacjami. Firmware zachowuje usługę Bench z B3 i dodaje cztery charakterystyki: <b>Canvas</b>, po którym rysujesz z telefonu, <b>Sensors</b>, które strumieniują pięć razy na sekundę, test <b>Speed</b>, który wysyła powiadomienia tak szybko, jak pozwala radio, oraz sterowanie <b>Link</b>, by zmieniać połączenie, patrząc, jak zmienia się prędkość.",
     "goalLine": "Steruj płytką i rysuj na niej z poziomu strony internetowej, i zmierz, ile bajtów na sekundę faktycznie niesie Twoje łącze.",
     "goalCheck": [
       "Zakładka Connect w aplikacji wypisuje usługę Bench z LED … Uptime oraz Canvas, Sensors, Speed i Link (ba5e0010-0013), a jej dziennik bajtów pokazuje każdą operację.",

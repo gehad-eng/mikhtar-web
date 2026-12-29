@@ -1,260 +1,156 @@
-<div align="center">
+# مِخبَر | مختبر ESP32-S3 التفاعلي
 
-# ESP32 Labs: the bench guide
+**مِخبَر** منصة عربية مجانية ومفتوحة لتعلم برمجة وتركيب دوائر **ESP32-S3** عمليًا من الصفر داخل المتصفح: مختبرات تفاعلية، محاكيات حيّة، لوحة ثلاثية الأبعاد، قارئ شيفرة يشرح البرنامج الثابت سطرًا بسطر، وورقة بيانات مبسّطة للشريحة.
 
-**Wire it, flash it, watch it, then read the code.**<br>
-An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3D board, a pinout, a reader that explains the firmware line by line, and the chip's datasheet made readable.
+المشروع موجّه للجمهور العربي: الواجهة عربية بالكامل وتعمل من اليمين إلى اليسار، وتصميمه متجاوب مع الهاتف (بدءًا من عرض 390 بكسل) ويدعم الوضعين الفاتح والداكن وتقليل الحركة.
 
-[![Open the live guide](https://img.shields.io/badge/open_the_live_guide-esp--labs--web.vercel.app-1f7a55?style=for-the-badge)](https://esp-labs-web.vercel.app)
+- المطوّر: **Gehad Dahman** — [gehad-eng](https://github.com/gehad-eng)
+- المستودع: [gehad-eng/mikhtar-web](https://github.com/gehad-eng/mikhtar-web)
+- الرخصة: [MIT](LICENSE) — استخدام مجاني ومفتوح للجميع.
 
-[![React 19](https://img.shields.io/badge/React-19.3-149eca?logo=react&logoColor=white)](https://react.dev)
-[![TypeScript strict](https://img.shields.io/badge/TypeScript-6.0_strict-3178c6?logo=typescript&logoColor=white)](tsconfig.app.json)
-[![Vite 8](https://img.shields.io/badge/Vite-8.3-646cff?logo=vite&logoColor=white)](https://vite.dev)
-[![12 languages](https://img.shields.io/badge/languages-12_incl._RTL-b5651d)](docs/I18N.md)
-[![CI](https://github.com/agharsallah/esp-labs-web/actions/workflows/ci.yml/badge.svg)](https://github.com/agharsallah/esp-labs-web/actions/workflows/ci.yml)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-1f7a55)](CONTRIBUTING.md)
-[![MIT License](https://img.shields.io/badge/license-MIT-1f7a55)](LICENSE)
+## المحتويات
 
-[Live guide](https://esp-labs-web.vercel.app) ·
-[Firmware (esp-labs)](https://github.com/agharsallah/esp-labs) ·
-[Architecture](docs/ARCHITECTURE.md) ·
-[Contributing](CONTRIBUTING.md) ·
-[Report a bug](https://github.com/agharsallah/esp-labs-web/issues/new?template=bug-report.yml) ·
-[Propose a lab](https://github.com/agharsallah/esp-labs-web/issues/new?template=new-lab.yml)
+- [ما الذي يقدّمه مِخبَر؟](#ما-الذي-يقدّمه-مِخبَر)
+- [المختبرات](#المختبرات)
+- [البدء السريع](#البدء-السريع)
+- [الأوامر](#الأوامر)
+- [الإعدادات](#الإعدادات)
+- [البناء والنشر](#البناء-والنشر)
+- [بنية المشروع](#بنية-المشروع)
+- [المساهمة والتواصل](#المساهمة-والتواصل)
+- [الرخصة](#الرخصة)
 
-<img src="docs/media/labs-map.gif" alt="The labs map: a progress readout, the 3D ESP32-S3 DevKitC-1 with its parts lighting up one by one, then every lab grouped by theme" width="800">
+## ما الذي يقدّمه مِخبَر؟
 
-</div>
+- **مختبرات عملية:** كل درس ورقة واحدة تشرح الهدف والتوصيلات والأطراف المستخدمة والأوامر والخطوات المطلوبة، مع محاكٍ حيّ لما يظهر على اللوحة والشاشة والمراقب التسلسلي.
+- **قارئ الشيفرة:** اقرأ البرنامج الثابت الحقيقي للدرس، وتعرّف على الشيفرة عبر **الجولة** و**القصة** و**الاستكشاف**: شرح للسطور، بطاقات للكلمات الجديدة، واختبارات قصيرة قبل الإجابة.
+- **ورقة البيانات:** صفحات مبسّطة عن ESP32-S3 وأطرافه ووحداته الطرفية والذاكرة والساعات وأنماط الطاقة، مع إحالات إلى المرجع الأصلي.
+- **اللوحة ثلاثية الأبعاد:** استعرض لوحة التطوير DevKitC-1 بأجزائها ونقاط الاتصال بها.
+- **مكتبة القطع:** رسومات توضيحية لمكوّنات الطاولة، وبحث عنها.
+- **يعمل دون اتصال:** تطبيق ويب تقدّمي (PWA) يخزّن الدروس والمحاكيات في المتصفح، مع حفظ تقدّمك وإعداداتك محليًا دون حساب.
+- **عربية أولًا:** لا تحتاج إلى إعداد اللغة؛ التطبيق يعمل بالعربية واتجاه RTL دائمًا.
 
-## Contents
+## المختبرات
 
-- [What's inside](#whats-inside)
-- [The labs](#the-labs)
-- [Quick start](#quick-start)
-- [How it is built](#how-it-is-built)
-- [Contributing](#contributing)
-- [Commands](#commands)
-- [Configuration](#configuration)
-- [Deploy to Vercel](#deploy-to-vercel)
-- [Where things live](#where-things-live)
-- [License](#license)
+| المسار | المواضيع | أمثلة على ما تتعلمه |
+| --- | --- | --- |
+| **مقدمة** | الإعداد، أول برنامج، أول دارة | تجهيز الأدوات، التحكم بلمبة LED من المراقب التسلسلي |
+| **الشاشة والإدخال** | شاشة TFT، عرض الإمكانات | رسم النصوص والأشكال واستخدام الأزرار |
+| **Wi‑Fi** | المسح والاتصال، التحكم من الهاتف، الإنترنت والذكاء الاصطناعي | صفحة ويب على اللوحة، واجهات API عبر HTTPS |
+| **RFID وNFC** | من توصيل القارئ إلى مشاريع البطاقات | قراءة البطاقات، إدارة باب، بطاقات الأصدقاء |
+| **Bluetooth LE** | من الاستماع إلى الإعلانات إلى تطبيقات الهاتف | خدمات GATT، الاتصال، تطبيق ويب |
+| **الصوت** | الصوت والمستشعرات الصوتية | مستوى الصوت، التصفيق، التسجيل، الطيف |
+| **الحساسات** | قيد الإعداد | الحرارة والهواء والحركة عبر I2C |
 
-## What's inside
+بعض الدروس لها أكثر من نسخة (Variant)؛ يمكنك التبديل بينها من صفحة الدرس. التقدّم الذي تعلّمه الخطوات يُحفظ في متصفحك فقط.
 
-### Every lab runs in the browser first
+## البدء السريع
 
-Each lesson is one sheet: the goal, the pins it uses on a live pinout, the wiring, the command to flash it, the steps to tick off and a simulator of what you should see. Type a command into the simulated serial monitor and the board answers like the real firmware does.
+المتطلبات:
 
-<p align="center"><img src="docs/media/lesson-simulator.gif" alt="Lesson 02: ticking off steps, then typing blink, sos and level commands into the serial monitor while the simulated LED follows" width="800"></p>
+- **Node.js 24.14 أو أحدث**
+- **pnpm 11.10.0** (الإصدار مثبّت في `package.json`؛ يمكن تفعيله عبر `corepack enable`)
 
-### A code reader that never overwhelms
-
-**Read the code** opens the real firmware the lab flashes, taken from [esp-labs](https://github.com/agharsallah/esp-labs) at build time. **Tour** walks it a few lines at a time and asks you to guess first. **Story** follows the program as it runs, from `setup()` into every call. **Explore** explains any line you tap. New C++ words come up three at a time, and the phrasebook remembers the ones you've already met.
-
-<p align="center"><img src="docs/media/code-reader.gif" alt="The code reader: tour stops with guess-first quizzes and new-word cards, then the Story mode following setup()" width="800"></p>
-
-### The datasheet, made for makers
-
-The new **Datasheet** section ([`#/datasheet`](https://esp-labs-web.vercel.app/#/datasheet)) is about the ESP32-S3 itself. **Explore** keeps the 10% of Espressif's documents a maker needs: the chip at a glance with a 3D dive from the board down to the die, every pin and its jobs, an atlas of all 32 peripheral blocks with a page each, and memory, clocks and power modes. Each fact cites its section of the reference, the "things that bite" are called out, and the blocks your labs have used light up as you tick steps.
-
-A citation opens that section of the reference in a side reader, and **Read** turns the board guide, module datasheet, chip datasheet and technical reference into one book you can read cover to cover, with section ticks and "Continue at". Titles follow your language; the text stays Espressif's English.
-
-<p align="center"><img src="docs/media/datasheet.gif" alt="The Datasheet section: the chip at a glance, picking GPIO0 on the pin page, the peripheral atlas, the ADC block page, a citation opening the reference reader, then the Read mode's contents" width="800"></p>
-
-> [!NOTE]
-> Espressif's reference (`docs-llm/esp32-s3/ESP32-S3_REFERENCE.md` and its `images/`) is in the repo, so a clone and the deploy get the reader and the book. Its text stays Espressif's and is never bundled into the JS: the build emits it as static files under `reference/`. Without the file (see `REFERENCE_FILE` under [Configuration](#configuration)) the curated pages work as usual and citations link to Espressif's official PDFs.
-
-### In your language, on your phone
-
-The guide is in English, French, Spanish, Italian, German, Polish, Turkish, Chinese (Simplified and Traditional), Japanese, Arabic (right to left) and Persian (right to left). Add `?lang=fr` to any link to share it in a language. It works on a phone at 390 px, in light and dark themes, and respects reduced motion.
-
-<table>
-  <tr>
-    <td width="70%"><img src="docs/media/languages.gif" alt="Switching the guide from English to French, Japanese and Arabic, where the whole layout mirrors right to left"></td>
-    <td width="30%"><img src="docs/media/phone-dark.gif" alt="The guide on a phone in dark mode: the labs map, then the S5 spectrum lesson and its simulator"></td>
-  </tr>
-</table>
-
-### Also inside
-
-- **Meet the board**: the DevKitC-1 in 3D (three.js) with six callouts. Each one lights up its part and lists the labs that use it.
-- **Progress**: your ticks, the last lesson you opened and the variants you picked stay in your browser, with no account.
-- **The parts library** at [`#/parts`](https://esp-labs-web.vercel.app/#/parts): 42 isometric drawings of every component on the bench, coloured from design tokens only.
-
-## The labs
-
-| Theme             | Labs                                                                                       | What you build                                          |
-| ----------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| **Intro**         | 00 Setup · 01 Hello · 02 First circuit                                                     | The toolchain, your first program, an LED you command   |
-| **Display & input** | 03 Display · 03b Showcase                                                                | The 1.9″ TFT and the buttons                            |
-| **Wi-Fi**         | W1 Scan & join · W2 Phone control · W3 Internet & AI · *W4, W5 planned*                    | Scanning, a web page on the board, APIs over HTTPS      |
-| **RFID & NFC**    | R1 Wire & talk → R8 Card friends                                                           | The 13.56 MHz field, card memory, a door with card admin |
-| **Bluetooth LE**  | B1 Listen → B8 Host                                                                        | Advertising, pairing, a phone app, a keyboard, music    |
-| **Sound**         | S1 Hear → S8 Voice FX                                                                      | Loudness, clap control, a recorder, a spectrum, a speaker |
-| **Sensors**       | *planned*                                                                                  | Temperature, air and motion over I2C                    |
-
-The firmware for every lab is a standalone PlatformIO project in [esp-labs](https://github.com/agharsallah/esp-labs). Each lesson links to its folder on GitHub.
-
-## Quick start
-
-You need **Node 24.14+** and **pnpm 11** (`corepack enable` gives you the pinned version). The code reader shows the firmware from a sibling checkout of `esp-labs`, so clone both repos side by side:
+مصادر البرامج الثابتة للدروس موجودة داخل المستودع في مجلد `firmware-src/`، لذلك لا تحتاج إلى نسخ مستودع آخر بجانب المشروع. قارئ الشيفرة يبني ملفات JSON من هذا المجلد أثناء التطوير والبناء.
 
 ```sh
-git clone https://github.com/agharsallah/esp-labs.git
-git clone https://github.com/agharsallah/esp-labs-web.git
-cd esp-labs-web
+git clone https://github.com/gehad-eng/mikhtar-web.git
+cd mikhtar-web
 pnpm install
 pnpm dev              # http://localhost:5180
 ```
 
-Without `../esp-labs`, everything else still works: the lessons and the simulators. Only the code reader has nothing to show. Point `FIRMWARE_DIR` elsewhere if your checkout lives somewhere else ([Configuration](#configuration)).
+افتح `http://localhost:5180/` في المتصفح. إذا لم يكن أمر `pnpm` يعمل على جهازك، ثبّته أولًا أو استخدم `corepack` ثم أعد تشغيل الطرفية.
 
-## How it is built
+## الأوامر
 
-React 19 with React Compiler, React Router 8 (data mode, hash URLs), TanStack Query 5, zod 4, i18next, three.js, CSS Modules and design tokens, built by Vite 8. Lessons are data, simulators are lazily loaded widgets, and each track's lessons load as their own chunk.
+| الأمر | الوظيفة |
+| --- | --- |
+| `pnpm dev` | تشغيل خادم التطوير على `http://localhost:5180` |
+| `pnpm typecheck` | فحص أنواع TypeScript |
+| `pnpm lint` | فحص ESLint |
+| `pnpm test` | تشغيل اختبارات Vitest |
+| `pnpm check` | الفحص الكامل: الأنواع + ESLint + الاختبارات |
+| `pnpm build` | بناء النسخة الإنتاجية في `dist/` |
+| `pnpm preview` | معاينة `dist/` محليًا |
+| `pnpm i18n:extract` | تحديث كتالوجات المحتوى الإنجليزية بعد تعديل الدروس |
+| `pnpm art` | إعادة توليد الأيقونات وصورة المشاركة (يتطلب متصفح Chromium وخطوط الشبكة) |
+| `pnpm chip:refs` | التحقق من إحالات صفحات الشريحة |
 
-```mermaid
-flowchart LR
-  url["#/lessons/R3"] --> loader["route loader"] --> query["TanStack Query cache"]
-  query --> content["lesson content<br/>(one chunk per track)"]
-  loader --> page["LessonPage"] --> slot["WidgetSlot<br/>(lazy + error boundary)"] --> sim["simulator / diagram"]
-```
+## الإعدادات
 
-The full picture: layers, the widget contract, the three simulator rules, the lab-screen engine and the code reader. It's all in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. How text and translations work is in **[docs/I18N.md](docs/I18N.md)**.
+انسخ `.env.example` إلى `.env` عند الحاجة إلى تخصيص القيم:
 
-## Contributing
+| المتغير | القيمة الافتراضية | المعنى |
+| --- | --- | --- |
+| `VITE_FIRMWARE_URL` | `./firmware/` | مكان ملفات البرامج الثابتة المبنية التي يقرأها قارئ الشيفرة |
+| `VITE_LABS_SOURCE_URL` | `https://github.com/gehad-eng/mikhtar-web/tree/main/firmware-src/labs/` | وجهة رابط «افتح شيفرة هذا المختبر على GitHub» |
+| `VITE_LOG_LEVEL` | `info` | مستوى السجلات: `debug` أو `info` أو `warn` أو `error` أو `silent` |
+| `FIRMWARE_DIR` | `firmware-src` | مجلد مصادر البرامج الثابتة (يُقرأ وقت البناء فقط) |
+| `REFERENCE_FILE` | `docs-llm/esp32-s3/ESP32-S3_REFERENCE.md` | ملف مرجع ESP32-S3 الإنجليزي الذي يغذّي قارئ الإحالات؛ عند غيابه تتعطل هذه الميزة فقط |
+| `VITE_REFERENCE_URL` | `./reference/` | مكان أقسام المرجع التي يقرؤها قارئ الإحالات؛ القيمة `""` تعطّل الميزة |
+| `SITE_URL` | `https://gehad-eng.github.io/mikhtar-web/` | العنوان العام النهائي للموقع، ويُستخدم في المشاركة وخريطة الموقع و`robots.txt`؛ اضبطه على نطاقك الفعلي قبل النشر |
 
-Contributions of every size are welcome. These need no React at all:
+> **مهم:** `SITE_URL` يجب أن ينتهي بشرطة مائلة `/` وأن يطابق العنوان الذي سيفتح منه الزوار الموقع. لا تنشر `dist/` الحالي قبل ضبطه وإعادة البناء إذا كان عنوانك مختلفًا.
 
-| You want to…                          | Start here                                                                                                         |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Report something broken               | [Bug report](https://github.com/agharsallah/esp-labs-web/issues/new?template=bug-report.yml)                       |
-| Suggest a lab or a theme              | [Lab proposal](https://github.com/agharsallah/esp-labs-web/issues/new?template=new-lab.yml)                        |
-| Fix or improve a translation          | [Translation issue](https://github.com/agharsallah/esp-labs-web/issues/new?template=translation.yml) or edit `src/locales/<lang>/` |
-| Fix a typo or a confusing step        | Edit the lesson in `src/content/lessons/<track>.ts` (or `<track>/<id>.ts`) and open a PR                          |
-| Add a lab, a simulator or a language  | [CONTRIBUTING.md](CONTRIBUTING.md): step by step, with the checks to run                                          |
+## البناء والنشر
 
-Issues labelled [`good first issue`](https://github.com/agharsallah/esp-labs-web/labels/good%20first%20issue) are a good place to start. Please read the [code of conduct](CODE_OF_CONDUCT.md); report security problems privately ([SECURITY.md](SECURITY.md)). How CI and the review rules work: [docs/MAINTAINING.md](docs/MAINTAINING.md).
-
-## Commands
-
-Run them from this folder.
-
-```sh
-pnpm install          # once
-pnpm dev              # http://localhost:5180
-pnpm check            # typecheck + lint + tests
-pnpm i18n:extract     # regenerate the English content catalogues after editing lessons
-pnpm build            # static bundle in dist/ (relative paths: serve it from any folder)
-pnpm preview          # serve dist/ locally (browsers will not run module scripts from file://)
-pnpm art              # re-render the icons and link preview into public/ (needs rsvg-convert and Chrome)
-```
-
-## Configuration
-
-Copy `.env.example` to `.env` to override:
-
-| Variable               | Default                                               | Meaning                                                       |
-| ---------------------- | ----------------------------------------------------- | ------------------------------------------------------------- |
-| `VITE_FIRMWARE_URL`    | `./firmware/`                                         | Where the bundled lab code is read                            |
-| `VITE_LABS_SOURCE_URL` | `https://github.com/agharsallah/esp-labs/tree/main/labs/` | Where each lesson's "code on GitHub" link points          |
-| `VITE_LOG_LEVEL`       | `info`                                                | `debug`, `info`, `warn`, `error` or `silent`                  |
-| `FIRMWARE_DIR`         | `../esp-labs`                                         | Build time only: the firmware checkout the code reader shows  |
-| `REFERENCE_FILE`       | `docs-llm/esp32-s3/ESP32-S3_REFERENCE.md`             | Build time only: Espressif's reference (with its `images/`) for the datasheet reader and book; absent, they are off |
-| `VITE_REFERENCE_URL`   | `./reference/`                                        | Where the reference sections are read (set to `""` when there is no reference) |
-| `SITE_URL`             | `https://esp-labs-web.vercel.app/`                    | Build time only: the public address used by link previews, hreflang, `robots.txt` and `sitemap.xml` |
-
-## Deploy to Vercel
-
-<details>
-<summary>Production deploys from GitHub, local prebuilt deploys, Web Analytics and Speed Insights</summary>
-
-<br>
-
-Configuration is in `vercel.json` (Vite preset, pnpm, cache and security headers). The app uses a hash router, so no rewrite rules are needed.
-
-The code reader bundles the firmware from the sibling `esp-labs` checkout at build time, and that checkout is not on Vercel's build servers. So Vercel never builds: the build runs elsewhere (`vercel build`, using `../esp-labs`) and the result is uploaded with `--prebuilt`. Git-triggered builds are turned off in `vercel.json` for the same reason.
-
-**Deploy production from GitHub.** Merging to `main` does not deploy. When you want `main` live, run the [Deploy](.github/workflows/deploy.yml) workflow (Actions → **Deploy → Run workflow**, or `gh workflow run Deploy`). It checks that CI passed on `main`'s latest commit, checks it out with the firmware, runs `vercel build --prod` and uploads it. Then it tags the commit `vX.Y.Z` and publishes a [release](https://github.com/agharsallah/esp-labs-web/releases) with its notes: the version follows the PR titles since the last tag (`feat` bumps the minor, anything else the patch, a breaking change the major from 1.0.0), and the notes group them by kind with the live URL. It also removes preview deployments older than 30 days. It needs, once (see [docs/MAINTAINING.md](docs/MAINTAINING.md#production-deploys)): a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables.
-
-Preview deploys, and production from your machine if you need it:
+لإنشاء نسخة إنتاجية:
 
 ```sh
-vercel login          # once
-vercel link           # once: creates/links the project, writes .vercel/ (git-ignored)
-pnpm deploy:preview   # preview deployment, prints its URL
-pnpm deploy:prod      # production deployment
+pnpm install --frozen-lockfile
+pnpm check
+pnpm build
 ```
 
-Web Analytics (`@vercel/analytics`) and Speed Insights (`@vercel/speed-insights`) are mounted by `src/app/VercelInsights.tsx` only in builds made for Vercel (`vercel build` sets `VERCEL`). Dev and a plain `pnpm build` load neither. Switch both on once per project in the dashboard (**Analytics** and **Speed Insights**, then **Enable**) and redeploy. Because the router is hash-based, `#/lessons/R3` is reported as the page `/lessons/R3`.
+ستجد الناتج في `dist/`. المشروع موقع ثابت بالكامل ولا يحتاج إلى قاعدة بيانات أو خادم خلفي. يمكن استضافته على Vercel أو Cloudflare Pages أو Netlify أو GitHub Pages أو أي استضافة ملفات ثابتة تدعم HTTPS (مطلوب لتثبيت PWA وعمل الخدمة دون اتصال).
 
-</details>
+راجع دليل النشر المفصل بالعربية في **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**، ويشمل:
 
-## Where things live
+- اختيار العنوان النهائي وضبط `SITE_URL`.
+- النشر عبر Vercel CLI أو Cloudflare Pages أو Netlify.
+- ربط النطاق الخاص.
+- التحقق بعد النشر: الصفحة الرئيسية، الدروس، قارئ الشيفرة، الهاتف، PWA.
 
-<details>
-<summary>A map of the source tree</summary>
+## بنية المشروع
 
-<br>
+| المسار | المحتوى |
+| --- | --- |
+| `src/content/` | تعريف المسارات والدروس والنصوص الأصلية للشيفرة وقاموس الكلمات |
+| `src/domain/` | منطق خالص قابل للاختبار: الدروس، التقدّم، تحليل C++، الشريحة |
+| `src/labs/` | المحاكيات والرسوم التوضيحية لكل مسار، ومحرّك شاشة المختبر المشترك |
+| `src/features/` | شاشات التطبيق: الرئيسية، الدرس، الخريطة ثلاثية الأبعاد، قارئ الشيفرة، الإعدادات، ورقة البيانات |
+| `src/ui/` | مكوّنات التصميم: الأزرار، اللوحات، الطرفية، مكتبة القطع، مسرح three.js |
+| `src/i18n/` و`src/locales/` | إعداد i18next وكتالوجات النصوص العربية (تُحفظ الكتالوجات الأخرى للاختبارات القديمة ولا تظهر للمستخدم) |
+| `src/styles/tokens.css` | جميع الألوان والخطوط والزوايا للوضعين الفاتح والداكن |
+| `tools/firmware/` | قراءة `firmware-src/` وتحويل شيفرة الدروس إلى JSON |
+| `tools/reference/` | تقسيم مرجع ESP32-S3 إلى أقسام لقارئ الإحالات |
+| `tools/seo/` | العنوان والوصف والمشاركة وبيانات SEO والأيقونات |
+| `firmware-src/` | مصادر الدروس (مشاريع PlatformIO)، المكتبات المشتركة، التطبيقات المصاحبة، وأدوات المصادر |
+| `docs/` | الوثائق الفنية ودليل النشر بالعربية |
 
-| Path                        | What                                                                                                                 |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `src/content/`              | Tracks (table of contents) and lessons, one file per track; `code/` holds the phrasebook and hand-written code tours |
-| `src/domain/`               | Pure, tested logic: the lesson model, progress, the board, the C++ analyser and tour builder (`code/`)               |
-| `src/labs/<track>/`         | That track's simulators and explainers, registered in `widgets.ts`                                                   |
-| `src/labs/shared/`          | `Simulation` and the lab-screen engine (screen + buttons + serial)                                                   |
-| `src/features/`             | App screens: labs map, lesson sheet and dock, navigation, board pinout, code reader, settings, progress             |
-| `src/features/chip/`, `src/content/chip/` | The Datasheet section's pages and their curated, cited chip data                                        |
-| `src/features/reference/`   | The reference reader (side sheet) and the book (`#/datasheet/read`)                                                 |
-| `src/ui/`                   | Design-system pieces: Panel, Button, Terminal, SequenceDiagram, RichText…                                            |
-| `src/ui/parts/`             | The parts library: isometric illustrations of every component (`<PartIcon name="led" />`), gallery at `#/parts`      |
-| `src/ui/stage3d/`           | The shared 3D stage (three.js): orbit camera, toolbar, leaders, ink outlines, toon materials                         |
-| `src/i18n/`, `src/locales/` | Language setup and translations, one folder per language: see [docs/I18N.md](docs/I18N.md)                           |
-| `src/lib/`                  | Logger, storage, theme, palette, animation loop, http, clipboard                                                     |
-| `src/styles/tokens.css`     | Every colour, font and radius; light and dark themes                                                                 |
-| `tools/firmware/`           | Reads `esp-labs` and ships each env's code as JSON (Vite plugin)                                                   |
-| `tools/reference/`          | Splits the reference into typed sections and emits them as JSON (Vite plugin, only when `REFERENCE_FILE` exists)     |
-| `tools/seo/`                | Title, description, link previews, hreflang, structured data, `robots.txt`, `sitemap.xml`, the manifest and the icon art (`site.ts` holds the facts) |
-| `docs-llm/`                 | Offline React, React Router and TanStack Query docs used to build this (fetched, git-ignored)                        |
+اقرأ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) لفهم البنية والمعمار بالتفصيل، و[docs/I18N.md](docs/I18N.md) لسياسة النصوص والتعريب.
 
-</details>
+### التقنيات
 
-### Versions
+React 19.3 مع React Compiler، وVite 8، وReact Router 8 (بمسارات hash)، وTanStack Query 5، وzod 4، وi18next 26، وthree.js، وCSS Modules مع متغيرات التصميم، وTypeScript 6 الصارم، وVitest. جميع الإصدارات مثبّتة بدقة في `package.json`.
 
-All dependencies are pinned exactly (`savePrefix: ""`): React 19.3, React Router 8.4, TanStack Query 5.104, Vite 8.3, React Compiler 1.0, zod 4.6, three 0.186, i18next 26.4. TypeScript stays on 6.0 because typescript-eslint does not support TypeScript 7 yet.
+## المساهمة والتواصل
 
-## License
+- للإبلاغ عن خطأ أو اقتراح مختبر جديد: [فتح مشكلة على GitHub](https://github.com/gehad-eng/mikhtar-web/issues/new/choose).
+- دليل المساهمة: [CONTRIBUTING.md](CONTRIBUTING.md).
+- قواعد السلوك: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- الإبلاغ الخاص عن ثغرة أمنية: [SECURITY.md](SECURITY.md).
 
-Open source under the [MIT License](LICENSE). In one line: **do what you like with it, just credit the original work.**
+المشروع مجاني بالكامل ولا يحتوي على تبرعات أو اشتراكات أو إعلانات.
 
-**You can**
+## الرخصة
 
-- use it for anything: learning, teaching, workshops, your job, commercial products
-- change it, fork it, build on it, mix it into your own projects
-- deploy it, host it, share it, sell it
+هذا المشروع مفتوح المصدر تحت **[رخصة MIT](LICENSE)**. يمكنك استخدامه وتعديله ونشره وتعليمه واستخدامه في مشاريعك بحرية، بشرط الحفاظ على نص الرخصة وإشعار حقوق النشر المرفق في `LICENSE` عند إعادة التوزيع أو نشر نسخ مشتقة. التعديلات والهوية العربية الجديدة من تطوير **Gehad Dahman**.
 
-**You must**
+```text
+المطوّر: Gehad Dahman (gehad-eng)
+المستودع: https://github.com/gehad-eng/mikhtar-web
+```
 
-- keep the copyright notice and the [LICENSE](LICENSE) text in any copy or substantial part of the code you pass on. That is how the original work stays credited.
-
-**We ask (not required, but appreciated)**
-
-- if you deploy a version of it, say where it comes from somewhere visible, such as the footer or an about page:
-
-  ```text
-  Based on ESP32 Labs by Abderrehmen Gharsallah: https://github.com/agharsallah/esp-labs-web
-  ```
-
-**Good to know**
-
-- You don't need to ask permission or tell anyone.
-- Your own changes can carry any license you choose, as long as the original notice stays with the original code.
-- It comes as is: no warranty, and the authors aren't liable for what you do with it.
-- Third-party libraries keep their own licenses, and the firmware in [esp-labs](https://github.com/agharsallah/esp-labs) has its own.
-- Espressif, ESP32 and other product names are trademarks of their owners; the license covers this code, not those names.
-
-This summary is a plain-language guide; the [LICENSE](LICENSE) file is the legal text and wins if they ever differ.
-
----
-
-<sub>A learning project, not affiliated with Espressif. Pin layout follows the Espressif ESP32-S3-DevKitC-1 v1.0; the labels printed on your board always win.</sub>
+> مِخبَر مشروع تعليمي غير رسمي وغير مرتبط بشركة Espressif. أسماء ESP32 وESP32-S3 وغيرها علامات تجارية مملوكة لأصحابها. ترتيب أطراف اللوحة يتبع لوحة ESP32-S3-DevKitC-1 v1.0، وما هو مطبوع على لوحتك هو المرجع دائمًا.

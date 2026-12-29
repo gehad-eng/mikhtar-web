@@ -1,5 +1,5 @@
 // Where a lab's code lives online. A lesson's command names its PlatformIO project folder
-// (`pio run -d labs/02-led -e 02-led`), and that folder is the lab's page in the esp-labs repo.
+// (`pio run -d labs/02-led -e 02-led`), and that folder is the lab's page in the mikhtar-web repo.
 
 /** "uv run pio run -d labs/02-led -e 02-led -t upload" → "02-led"; undefined for lessons with no lab. */
 export const labDirOfCommand = (cmd: string): string | undefined =>

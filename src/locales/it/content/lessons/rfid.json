@@ -840,7 +840,7 @@
   "R7": {
     "title": "Gestione tessere",
     "heading": "Gestisci le tue tessere da un'app React",
-    "goal": "Il suo firmware (rfid-lab-r7) trasforma il banco in una porta che gestisci da una piccola app React (esp-labs/apps/door-app) sul tuo Wi-Fi. La scheda tiene l'elenco delle tessere nella sua flash e decide da sola ogni tocco; la tessera porta solo il suo UID. Dall'app aggiungi tessere, dai loro un nome e un ruolo, le blocchi, le limiti a certi orari, a una data di fine o a un numero di usi, copi le regole di una tessera su un'altra, sostituisci una tessera persa, ci scrivi sopra un'etichetta con il nome, cancelli i dati scritti dai laboratori, salvi i dati di una tessera e li riscrivi o li copi su un'altra tessera, apri la porta da remoto, attivi il blocco totale e guardi ogni tocco in diretta. Due serrature simulate (lo schermo e il LED): la porta d'ingresso, per ogni ruolo, e la stanza admin, solo per le tessere admin; l'unico lettore è montato su una alla volta.",
+    "goal": "Il suo firmware (rfid-lab-r7) trasforma il banco in una porta che gestisci da una piccola app React (firmware-src/apps/door-app) sul tuo Wi-Fi. La scheda tiene l'elenco delle tessere nella sua flash e decide da sola ogni tocco; la tessera porta solo il suo UID. Dall'app aggiungi tessere, dai loro un nome e un ruolo, le blocchi, le limiti a certi orari, a una data di fine o a un numero di usi, copi le regole di una tessera su un'altra, sostituisci una tessera persa, ci scrivi sopra un'etichetta con il nome, cancelli i dati scritti dai laboratori, salvi i dati di una tessera e li riscrivi o li copi su un'altra tessera, apri la porta da remoto, attivi il blocco totale e guardi ogni tocco in diretta. Due serrature simulate (lo schermo e il LED): la porta d'ingresso, per ogni ruolo, e la stanza admin, solo per le tessere admin; l'unico lettore è montato su una alla volta.",
     "goalLine": "Usa i tuoi due tag come un piccolo sistema di accessi: un residente, un ospite, e guarda ogni regola decidere un tocco.",
     "goalCheck": [
       "L'app mostra <b>live</b> ed entrambi i tag sono nell'elenco: la tessera bianca come residente, il portachiavi come ospite.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Flasha il firmware della porta. La prima compilazione copia in esp-labs/.pio le librerie web che W2 già usa (ESPAsyncWebServer, AsyncTCP, ArduinoJson).",
+        "does": "Flasha il firmware della porta. La prima compilazione copia in firmware-src/.pio le librerie web che W2 già usa (ESPAsyncWebServer, AsyncTCP, ArduinoJson).",
         "see": "Lo schermo mostra <b>DOOR door</b>, LOCKED, “0 cards in the list” e, in basso, <code>http://bench.local</code> appena il Wi-Fi si connette.",
         "fix": "“no Wi-Fi saved: run W1 once”: R7 usa la rete salvata da W1/W2. Flasha W1, esegui <code>join</code>, poi flasha di nuovo R7."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "Stessi collegamenti di R1. Flasha <code>rfid-lab-r7</code>. La scheda ha bisogno della rete Wi-Fi salvata da W1/W2.",
-      "Nel monitor: <code>token</code>. Copialo in <code>esp-labs/apps/door-app/.env</code> come <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> e <code>pnpm dev</code> in esp-labs/apps/door-app, apri <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, un orologio.",
+      "Nel monitor: <code>token</code>. Copialo in <code>firmware-src/apps/door-app/.env</code> come <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> e <code>pnpm dev</code> in firmware-src/apps/door-app, apri <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, un orologio.",
       "Aggiungi la tessera bianca come residente e il portachiavi come ospite. <b>Checkpoint:</b> entrambi nell'elenco, “opens now”.",
       "Toccali entrambi più volte: OPEN, gli usi dell'ospite che scendono, ogni tocco nel log.",
       "Blocca la tessera bianca e toccala (DENIED · blocked), poi sbloccala. Prova i preset e il blocco totale, e guarda il pannello “Quale regola decide?” dare lo stesso risultato.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Amici nelle tessere",
     "heading": "Un amico vive in ogni tessera",
-    "goal": "Un laboratorio per bambini, costruito con i pezzi di R7. Il suo firmware (rfid-lab-r8) fa di ogni tessera la casa di un amico: una volpe, un robot, un drago, un pinguino, un alieno, un gatto, una rana o un unicorno. Tocca una tessera e il suo amico salta fuori sullo schermo della scheda con stelle dei suoi colori, e in 3D in una piccola app React (esp-labs/apps/friends-app), con la sua mossa, le sue scintille, il suo cielo e la sua melodia. La tessera 1 e la tessera 2 mostrano amici diversi; toccale entrambe e giocano insieme. Una tessera nuova si registra da sola al primo tocco, e tu trascini un amico su di lei. L'app ha due schede: Play per i bambini, Setup per l'adulto (scheda vera o finta, stato del lettore, elenco delle tessere, suono, movimento ridotto, giorno o notte).",
+    "goal": "Un laboratorio per bambini, costruito con i pezzi di R7. Il suo firmware (rfid-lab-r8) fa di ogni tessera la casa di un amico: una volpe, un robot, un drago, un pinguino, un alieno, un gatto, una rana o un unicorno. Tocca una tessera e il suo amico salta fuori sullo schermo della scheda con stelle dei suoi colori, e in 3D in una piccola app React (firmware-src/apps/friends-app), con la sua mossa, le sue scintille, il suo cielo e la sua melodia. La tessera 1 e la tessera 2 mostrano amici diversi; toccale entrambe e giocano insieme. Una tessera nuova si registra da sola al primo tocco, e tu trascini un amico su di lei. L'app ha due schede: Play per i bambini, Setup per l'adulto (scheda vera o finta, stato del lettore, elenco delle tessere, suono, movimento ridotto, giorno o notte).",
     "goalLine": "Dai un amico alla tessera bianca e uno al portachiavi, poi toccali e guarda i due amici giocare.",
     "goalCheck": [
       "La scheda Setup dell'app mostra <b>live</b>, il chip del lettore B2h e il numero di tessere che sale man mano che tocchi tessere nuove.",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "Stessi collegamenti di R1. Flasha <code>rfid-lab-r8</code>. La scheda ha bisogno della rete Wi-Fi salvata da W1/W2.",
-      "Nel monitor: <code>token</code>, in <code>esp-labs/apps/friends-app/.env</code> come <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> e <code>pnpm dev</code> in esp-labs/apps/friends-app, apri <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup dice live, chip B2h.",
+      "Nel monitor: <code>token</code>, in <code>firmware-src/apps/friends-app/.env</code> come <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> e <code>pnpm dev</code> in firmware-src/apps/friends-app, apri <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup dice live, chip B2h.",
       "Tocca una volta la tessera bianca e una volta il portachiavi. <b>Checkpoint:</b> due riquadri in Play, ognuno con la domanda “Who lives here?”.",
       "Trascina un amico su ogni tessera. Guarda insieme lo schermo della scheda e il palco 3D.",
       "Tocca la tessera 1, poi la 2: due amici diversi giocano insieme. Tocca uno sul palco.",

@@ -1,4 +1,4 @@
-// Wi-Fi things: the access point, a phone, the cloud, a radio mast, the hardware diary.
+// Wi-Fi things: the access point, a phone, the cloud, a radio mast, the Mikhtar diary.
 import { arc, box, cylinder, disc, line, poly, project } from "../iso";
 import { Cyl, Face, Glow, Shadow, Slab, Solid, Stroke, Wire } from "../shapes";
 

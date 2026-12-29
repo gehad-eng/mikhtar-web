@@ -7,7 +7,7 @@ import { Icon } from "@/ui/Icon";
 import styles from "./LabSourceLink.module.css";
 
 /**
- * The lab's folder in the esp-labs repo, as a card: the GitHub mark on a board-green tile (like the
+ * The lab's folder in the mikhtar-web repo, as a card: the GitHub mark on a board-green tile (like the
  * app's logo), what it opens, and the folder it lands in. Nothing for a lesson that has no lab.
  */
 export function LabSourceLink({ cmd, className }: { cmd: string; className?: string }) {
@@ -27,7 +27,7 @@ export function LabSourceLink({ cmd, className }: { cmd: string; className?: str
       </span>
       <span className={styles.text}>
         <span className={styles.title}>{t("source.title")}</span>
-        <span className={styles.path} dir="ltr">esp-labs / labs / {dir}</span>
+        <span className={styles.path} dir="ltr">mikhtar / labs / {dir}</span>
       </span>
       <span className={styles.go}>
         <Icon name="arrow" size={16} />

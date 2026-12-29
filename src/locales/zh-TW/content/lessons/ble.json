@@ -523,7 +523,7 @@
   "B5": {
     "title": "手機 App",
     "heading": "你自己的應用，直連開發板",
-    "goal": "nRF Connect 是一把螺絲刀；現在你要自己造工具。<b>esp-labs/apps/ble-app</b> 是一個使用 <b>Web Bluetooth</b> 的小型 React 應用程式：瀏覽器本身成為 GATT 客戶端，所以你 Mac 或手機上的一個網頁就能與開發板通訊，不需要 Wi-Fi、伺服器或應用商店。韌體保留 B3 的 Bench 服務，並增加四個特徵值：一塊可以在手機上塗畫的 <b>Canvas</b>，每秒推送五次的 <b>Sensors</b>，以無線電允許的最快速度推送通知的 <b>Speed</b> 測速，以及在你觀察速度變化的同時改變連線的 <b>Link</b> 控制。",
+    "goal": "nRF Connect 是一把螺絲刀；現在你要自己造工具。<b>firmware-src/apps/ble-app</b> 是一個使用 <b>Web Bluetooth</b> 的小型 React 應用程式：瀏覽器本身成為 GATT 客戶端，所以你 Mac 或手機上的一個網頁就能與開發板通訊，不需要 Wi-Fi、伺服器或應用商店。韌體保留 B3 的 Bench 服務，並增加四個特徵值：一塊可以在手機上塗畫的 <b>Canvas</b>，每秒推送五次的 <b>Sensors</b>，以無線電允許的最快速度推送通知的 <b>Speed</b> 測速，以及在你觀察速度變化的同時改變連線的 <b>Link</b> 控制。",
     "goalLine": "透過網頁控制並塗畫開發板，並測量你的連線實際每秒能傳多少位元組。",
     "goalCheck": [
       "應用的 Connect 分頁列出 Bench 服務，包括 LED … Uptime，以及 Canvas、Sensors、Speed 和 Link (ba5e0010-0013)，它的位元組日誌顯示每一次操作。",

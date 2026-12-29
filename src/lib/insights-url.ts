@@ -10,5 +10,8 @@ export function hashRouteUrl(href: string): string {
   } catch {
     return href;
   }
-  return url.hash.startsWith("#/") ? `${url.origin}${url.hash.slice(1)}` : href;
+  if (!url.hash.startsWith("#/")) return href;
+  // Keep a deployment subpath (for example /mikhtar-web/) instead of dropping it.
+  const base = url.pathname.replace(/\/$/, "");
+  return `${url.origin}${base}${url.hash.slice(1)}`;
 }

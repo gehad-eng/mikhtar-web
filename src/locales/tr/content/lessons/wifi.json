@@ -102,7 +102,7 @@
       "lan": {
         "label": "Varyasyon 1 · Kendi Wi-Fi'nde",
         "short": "telefon → kart, evde",
-        "goal": "Kendi yazılımı (wifi-lab-w2): W1'deki her şey, artı küçük bir web sunucusu. Bu sunucuda bir REST API, canlı bir WebSocket, bench.local adresinde telefon sayfası ve kablo olmadan Wi-Fi'ye bağlanmak için bir kurulum ağı var. esp-labs/apps/dashboard içindeki React + Node paneli, Mac'inde aynı kontrolleri canlı grafikler ve yazılım güncellemeleriyle sunar.",
+        "goal": "Kendi yazılımı (wifi-lab-w2): W1'deki her şey, artı küçük bir web sunucusu. Bu sunucuda bir REST API, canlı bir WebSocket, bench.local adresinde telefon sayfası ve kablo olmadan Wi-Fi'ye bağlanmak için bir kurulum ağı var. firmware-src/apps/dashboard içindeki React + Node paneli, Mac'inde aynı kontrolleri canlı grafikler ve yazılım güncellemeleriyle sunar.",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "Henüz bağlanmadın mı? Durum görünümü <code>bench-setup</code> kurulum ağını ve parolasını gösterir. Telefonundan bu ağa katıl, açılan sayfada kendi Wi-Fi'ni seç ve parolayı yaz.",
           "Bağlandın: telefonunda <code>http://bench.local</code> adresini aç. Görünümü değiştir, bir mesaj gönder, bir LED rengi seç, ekranı kıs.",
           "Seri monitöre <code>token</code> yaz ve çıkan değeri kopyala.",
-          "Mac'te: <code>cd esp-labs/apps/dashboard</code>, <code>cp .env.example .env</code>, sonra token'ı <code>ESP_TOKEN=</code> satırına yapıştır. Ardından <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır. <code>http://localhost:5173</code> adresini aç.",
+          "Mac'te: <code>cd firmware-src/apps/dashboard</code>, <code>cp .env.example .env</code>, sonra token'ı <code>ESP_TOKEN=</code> satırına yapıştır. Ardından <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır. <code>http://localhost:5173</code> adresini aç.",
           "Düğmeye ya da BOOT'a bas: tıklama telefon sayfasında ve panoda anında görünür.",
           "Kablosuz güncellemeyi dene: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code> çalıştır, sonra panelin Yönetici bölümünden <code>.pio/build/wifi-lab-w2/firmware.bin</code> dosyasını yükle. Ekran ilerlemeyi gösterir."
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "Aynı bağlantı (basmalı düğme isteğe bağlı). Yukarıdaki komutla yükle (ya da Claude'a “go” de). İlk seferde bir kütüphane indirir: links2004/WebSockets 2.7.3.",
-          "Mac'te <code>esp-labs/apps/dashboard/.env</code> dosyasına şunları yaz: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> satırına seri monitördeki <code>token</code> değeri ve <code>DASHBOARD_KEY=</code> satırına <code>openssl rand -hex 16</code> çıktısı.",
-          "Sunucuyu başlat: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (uygulamayı derler ve 8787 portunda sunar).",
+          "Mac'te <code>firmware-src/apps/dashboard/.env</code> dosyasına şunları yaz: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> satırına seri monitördeki <code>token</code> değeri ve <code>DASHBOARD_KEY=</code> satırına <code>openssl rand -hex 16</code> çıktısı.",
+          "Sunucuyu başlat: <code>cd firmware-src/apps/dashboard && pnpm remote</code> (uygulamayı derler ve 8787 portunda sunar).",
           "İkinci bir terminal aç ve tünel kur: <code>pnpm tunnel:cloudflare</code> (hesap gerekmez, <code>https://…trycloudflare.com</code> yazar, her seferinde yenisi çıkar) ya da <code>pnpm tunnel:ngrok</code> (ngrok hesabın gerekir, <code>--url=&lt;your free static domain&gt;</code> ekle, adres hiç değişmez).",
           "Seri monitörde <code>relay wss://&lt;tunnel host&gt;</code> yazarak kartı tünele bağla. Kart adresi kaydeder ve bağlanır. Ardından <code>relay</code> <code>online</code> yazar. Ekranda bağlantı noktasının çevresinde turkuaz bir halka belirir.",
           "Telefonunda Wi-Fi'yi kapat (mobil veri), tünel adresini aç, anahtarla giriş yap ve görünümü ya da LED'i değiştir. Tezgâhı artık evinin dışından kontrol ediyorsun.",
@@ -212,7 +212,7 @@
       "Aynı bağlantı (basmalı düğme isteğe bağlı). Yukarıdaki komutla yükle (ya da Claude'a “go” de). W1 ve W2'de kaydettiğin Wi-Fi ağını kullanır.",
       "<code>uv run pio device monitor</code> komutunu aç ve <code>city Hamburg</code> yaz (kendi şehrini yaz). Kart şehri arar, kaydeder ve hava durumunu çeker.",
       "Görünümler arasında <b>tıklayarak</b> geç: şimdi (canlı gökyüzü), tahmin (sonraki 24 saat), hafta. Alt bilgi her isteği gösterir: ne kadar sürdüğünü ve cevabın ne kadar büyük olduğunu.",
-      "Mac'te yapay zekâ geçidini başlat: <code>cd esp-labs/apps/ai-gateway</code>, <code>cp .env.example .env</code> (bir <code>LITELLM_MASTER_KEY</code> ve sağlayıcı anahtarın, ör. <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, sonra <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "Mac'te yapay zekâ geçidini başlat: <code>cd firmware-src/apps/ai-gateway</code>, <code>cp .env.example .env</code> (bir <code>LITELLM_MASTER_KEY</code> ve sağlayıcı anahtarın, ör. <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, sonra <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
       "Kartın geçidin yerini monitörde söylesin: <code>ai url http://&lt;your Mac's IP&gt;:4000</code> ve <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. Anahtarları yalnızca orada yaz, asla bir sohbete yazma.",
       "Kahin görünümüne geç ve <b>çift tıkla</b>: model bu ana dair bir haiku yazar ve LED rengini seçer. Herhangi bir görünümden düğmeyi basılı tutarak aynısını yapabilirsin.",
       "Ona sorular sor: <code>ask should I bike to work?</code> ya da <code>ask what should I build next?</code>. Kahin hava durumunu ve kartın durumunu bilir.",

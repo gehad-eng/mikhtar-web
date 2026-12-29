@@ -840,7 +840,7 @@
   "R7": {
     "title": "Gestor de tarjetas",
     "heading": "Gestiona tus tarjetas desde una app de React",
-    "goal": "Su propio firmware (rfid-lab-r7) convierte el banco en una puerta que gestionas desde una pequeña app de React (esp-labs/apps/door-app) por tu Wi-Fi. La placa guarda la lista de tarjetas en su flash y decide ella misma cada toque; la tarjeta solo aporta su UID. Desde la app añades tarjetas, les pones nombre, les das un rol, las bloqueas, las limitas a horarios, a una fecha de fin o a un número de usos, copias las reglas de una tarjeta a otra, sustituyes una tarjeta perdida, les escribes una etiqueta con el nombre, borras los datos que escribieron los laboratorios, guardas los datos de una tarjeta y los vuelves a escribir o los copias en otra tarjeta, abres la puerta a distancia, activas el bloqueo total y ves cada toque en vivo. Dos cerraduras simuladas (la pantalla y el LED): la puerta principal, para todos los roles, y la sala de administración, solo para tarjetas de admin; el único lector está montado en una de ellas cada vez.",
+    "goal": "Su propio firmware (rfid-lab-r7) convierte el banco en una puerta que gestionas desde una pequeña app de React (firmware-src/apps/door-app) por tu Wi-Fi. La placa guarda la lista de tarjetas en su flash y decide ella misma cada toque; la tarjeta solo aporta su UID. Desde la app añades tarjetas, les pones nombre, les das un rol, las bloqueas, las limitas a horarios, a una fecha de fin o a un número de usos, copias las reglas de una tarjeta a otra, sustituyes una tarjeta perdida, les escribes una etiqueta con el nombre, borras los datos que escribieron los laboratorios, guardas los datos de una tarjeta y los vuelves a escribir o los copias en otra tarjeta, abres la puerta a distancia, activas el bloqueo total y ves cada toque en vivo. Dos cerraduras simuladas (la pantalla y el LED): la puerta principal, para todos los roles, y la sala de administración, solo para tarjetas de admin; el único lector está montado en una de ellas cada vez.",
     "goalLine": "Usa tus dos llaveros como un pequeño sistema de acceso: un residente, un invitado, y mira cómo cada regla decide un toque.",
     "goalCheck": [
       "La app muestra <b>live</b> y ambos llaveros están en la lista: la tarjeta blanca como residente, el llavero como invitado.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Flashea el firmware de la puerta. La primera compilación copia a esp-labs/.pio las librerías web que W2 ya usa (ESPAsyncWebServer, AsyncTCP, ArduinoJson).",
+        "does": "Flashea el firmware de la puerta. La primera compilación copia a firmware-src/.pio las librerías web que W2 ya usa (ESPAsyncWebServer, AsyncTCP, ArduinoJson).",
         "see": "La pantalla muestra <b>DOOR door</b>, LOCKED, “0 cards in the list” y, cuando se une el Wi-Fi, <code>http://bench.local</code> abajo.",
         "fix": "“no Wi-Fi saved: run W1 once”: R7 usa la red que guardaron W1/W2. Flashea W1, ejecuta <code>join</code> y luego flashea R7 de nuevo."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "El mismo cableado que R1. Flashea <code>rfid-lab-r7</code>. La placa necesita la red Wi-Fi que guardaron W1/W2.",
-      "En el monitor: <code>token</code>. Cópialo en <code>esp-labs/apps/door-app/.env</code> como <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> y <code>pnpm dev</code> en esp-labs/apps/door-app, abre <code>http://localhost:5174</code>. <b>Punto de control:</b> live, chip B2h, un reloj.",
+      "En el monitor: <code>token</code>. Cópialo en <code>firmware-src/apps/door-app/.env</code> como <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> y <code>pnpm dev</code> en firmware-src/apps/door-app, abre <code>http://localhost:5174</code>. <b>Punto de control:</b> live, chip B2h, un reloj.",
       "Añade la tarjeta blanca como residente y el llavero como invitado. <b>Punto de control:</b> ambos en la lista, “opens now”.",
       "Toca ambos varias veces: OPEN, los usos del invitado bajando, cada toque en el registro.",
       "Bloquea la tarjeta blanca y tócala (DENIED · blocked), desbloquéala. Prueba los preajustes y el bloqueo total, y mira cómo el panel “¿Qué regla decide?” coincide.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Amigos en las tarjetas",
     "heading": "Un amigo vive en cada tarjeta",
-    "goal": "Un laboratorio para niños, construido con las piezas de R7. Su propio firmware (rfid-lab-r8) hace de cada tarjeta el hogar de un amigo: un zorro, un robot, un dragón, un pingüino, un alienígena, un gato, una rana o un unicornio. Toca una tarjeta y su amigo sale en la pantalla de la placa con estrellas de sus colores, y en 3D en una pequeña app de React (esp-labs/apps/friends-app), con su propio movimiento, destellos, cielo y melodía. La tarjeta 1 y la tarjeta 2 muestran amigos distintos; toca las dos y juegan juntos. Una tarjeta nueva se añade sola en su primer toque, y arrastras un amigo hasta ella. La app tiene dos pestañas: Play para los niños, Setup para el adulto (placa real o de mentira, salud del lector, la lista de tarjetas, sonido, movimiento reducido, día o noche).",
+    "goal": "Un laboratorio para niños, construido con las piezas de R7. Su propio firmware (rfid-lab-r8) hace de cada tarjeta el hogar de un amigo: un zorro, un robot, un dragón, un pingüino, un alienígena, un gato, una rana o un unicornio. Toca una tarjeta y su amigo sale en la pantalla de la placa con estrellas de sus colores, y en 3D en una pequeña app de React (firmware-src/apps/friends-app), con su propio movimiento, destellos, cielo y melodía. La tarjeta 1 y la tarjeta 2 muestran amigos distintos; toca las dos y juegan juntos. Una tarjeta nueva se añade sola en su primer toque, y arrastras un amigo hasta ella. La app tiene dos pestañas: Play para los niños, Setup para el adulto (placa real o de mentira, salud del lector, la lista de tarjetas, sonido, movimiento reducido, día o noche).",
     "goalLine": "Dale un amigo a la tarjeta blanca y otro al llavero, tócalos y mira cómo juegan los dos.",
     "goalCheck": [
       "La pestaña Setup de la app muestra <b>live</b>, el chip lector B2h y el número de tarjetas subiendo según tocas tarjetas nuevas.",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "El mismo cableado que R1. Flashea <code>rfid-lab-r8</code>. La placa necesita la red Wi-Fi que guardaron W1/W2.",
-      "En el monitor: <code>token</code>, en <code>esp-labs/apps/friends-app/.env</code> como <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> y <code>pnpm dev</code> en esp-labs/apps/friends-app, abre <code>http://localhost:5175</code>. <b>Punto de control:</b> Setup dice live, chip B2h.",
+      "En el monitor: <code>token</code>, en <code>firmware-src/apps/friends-app/.env</code> como <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> y <code>pnpm dev</code> en firmware-src/apps/friends-app, abre <code>http://localhost:5175</code>. <b>Punto de control:</b> Setup dice live, chip B2h.",
       "Toca la tarjeta blanca y el llavero una vez cada uno. <b>Punto de control:</b> dos recuadros en Play, cada uno preguntando “Who lives here?”.",
       "Arrastra un amigo a cada tarjeta. Mira a la vez la pantalla de la placa y el escenario 3D.",
       "Toca la tarjeta 1 y luego la 2: dos amigos distintos juegan juntos. Toca a uno en el escenario.",

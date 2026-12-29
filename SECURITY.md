@@ -1,15 +1,35 @@
-# Security policy
+# سياسة الأمان
 
-esp-labs-web is a static site: it has no server, no accounts and stores nothing outside your browser. A security problem here most likely means a way to run script in the guide (for example through a lesson, a translation or a `?lang=` link), a leaked secret, or a compromised dependency.
+## الإصدارات المدعومة
 
-## Report a vulnerability
+مِخبَر موقع تعليمي ثابت؛ نواصل دعم أحدث إصدار من الفرع `main` فقط. لا توجد خوادم خلفية أو حسابات أو قواعد بيانات في هذا المشروع.
 
-Please report it privately through [GitHub's private vulnerability reporting](https://github.com/agharsallah/esp-labs-web/security/advisories/new), not in a public issue or pull request. Include the link or the steps that show the problem and what an attacker could do with it.
+| الإصدار | مدعوم؟ |
+| --- | --- |
+| `main` (الأحدث) | نعم |
+| الإصدارات الأقدم | لا |
 
-You can expect a first answer within a week. Once a fix is out, the advisory is published and you are credited unless you'd rather not be.
+## الإبلاغ عن ثغرة أمنية
 
-## Supported versions
+إذا اكتشفت مشكلة أمنية، **لا تفتح مشكلة عامة على GitHub**، بل أبلغ عنها بشكل خاص عبر:
 
-Only the live guide at <https://esp-labs-web.vercel.app>, built from `main`, is supported.
+- [الإبلاغ الخاص عن ثغرة في GitHub](https://github.com/gehad-eng/mikhtar-web/security/advisories/new)
 
-A problem in the firmware that runs on the board belongs to [esp-labs](https://github.com/agharsallah/esp-labs/security).
+سيساعدنا أن يتضمّن البلاغ:
+
+- وصفًا للمشكلة وأثرها المحتمل.
+- خطوات إعادة الإنتاج أو إثبات المفهوم.
+- المتصفح أو النظام المتأثر.
+- أي اقتراح لإصلاح آمن.
+
+سنراجع البلاغات في أقرب وقت ممكن ونرد عليك، ونطلب منك عدم نشر التفاصيل قبل إصدار إصلاح. شكرًا لمساهمتك في حماية المستخدمين.
+
+## نطاق الفحص
+
+يشمل نطاق المشروع التطبيق الثابت الموجود في `src/` والأصول المبنية في `dist/`، وملفات التكوين التي تؤثر في محتوى الموقع. لا يشمل ذلك خدمات الاستضافة أو المتصفحات أو النطاقات التي لا نملكها. لا تحتوي البيانات المحفوظة محليًا في المتصفح (مثل تقدّم الدروس والإعدادات) على معلومات حساسة، لكنها تبقى ضمن خصوصية المستخدم ولا ينبغي أن تُرسل إلى أي جهة خارجية.
+
+## ممارسات آمنة
+
+- لا ترفع ملفات `.env` أو أي مفاتيح أو رموز وصول إلى المستودع.
+- عند مشاركة لقطة شاشة أو سجل خطأ، أزل أي بيانات شخصية.
+- استخدم HTTPS دائمًا عند نشر الموقع؛ وهو مطلوب أيضًا لعمل تطبيق الويب التقدمي (PWA) دون اتصال.

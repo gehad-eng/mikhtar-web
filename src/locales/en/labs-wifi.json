@@ -132,7 +132,7 @@
         "needs": "a 2nd ESP32 for ESP-NOW"
       },
       "W5": {
-        "title": "Hardware Diary",
+        "title": "Mikhtar Diary",
         "capability": "post bench entries and photos of your builds to this repo's API",
         "needs": "W3 + the API running"
       }
@@ -146,7 +146,7 @@
       "bme280": {
         "name": "BME280",
         "about": "€3–10 · I2C, 4 wires",
-        "adds": "Temperature, humidity, pressure (BME680 adds air quality): real data for the phone dashboard and Hardware Diary posts"
+        "adds": "Temperature, humidity, pressure (BME680 adds air quality): real data for the phone dashboard and Mikhtar Diary posts"
       },
       "esp32": {
         "name": "2nd ESP32",

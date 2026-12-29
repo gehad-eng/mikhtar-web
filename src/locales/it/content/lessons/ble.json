@@ -523,7 +523,7 @@
   "B5": {
     "title": "App per il telefono",
     "heading": "La tua app, dritta alla scheda",
-    "goal": "nRF Connect è un cacciavite; ora costruisci tu lo strumento. <b>esp-labs/apps/ble-app</b> è una piccola app React che usa <b>Web Bluetooth</b>: il browser stesso diventa il client GATT, così una pagina web sul tuo Mac o telefono parla con la scheda senza Wi-Fi, senza server e senza app store. Il firmware mantiene il servizio Bench di B3 e aggiunge quattro caratteristiche: un <b>Canvas</b> su cui disegni dal telefono, dei <b>Sensors</b> che trasmettono cinque volte al secondo, un test di <b>Speed</b> che spinge notifiche più in fretta che la radio permette, e dei controlli <b>Link</b> per cambiare la connessione mentre guardi la velocità muoversi.",
+    "goal": "nRF Connect è un cacciavite; ora costruisci tu lo strumento. <b>firmware-src/apps/ble-app</b> è una piccola app React che usa <b>Web Bluetooth</b>: il browser stesso diventa il client GATT, così una pagina web sul tuo Mac o telefono parla con la scheda senza Wi-Fi, senza server e senza app store. Il firmware mantiene il servizio Bench di B3 e aggiunge quattro caratteristiche: un <b>Canvas</b> su cui disegni dal telefono, dei <b>Sensors</b> che trasmettono cinque volte al secondo, un test di <b>Speed</b> che spinge notifiche più in fretta che la radio permette, e dei controlli <b>Link</b> per cambiare la connessione mentre guardi la velocità muoversi.",
     "goalLine": "Controlla e disegna sulla scheda da una pagina web, e misura quanti byte al secondo porta davvero il tuo collegamento.",
     "goalCheck": [
       "La scheda Connect dell'app elenca il servizio Bench con LED … Uptime più Canvas, Sensors, Speed e Link (ba5e0010-0013), e il suo log dei byte mostra ogni operazione.",

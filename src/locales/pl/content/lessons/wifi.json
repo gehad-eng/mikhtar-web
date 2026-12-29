@@ -102,7 +102,7 @@
       "lan": {
         "label": "Wariant 1 · w twojej sieci Wi-Fi",
         "short": "telefon → płytka, w domu",
-        "goal": "Własny firmware (wifi-lab-w2): wszystko z W1, plus mały serwer WWW: interfejs REST API, żywe połączenie WebSocket, stronę dla telefonu pod adresem bench.local i sieć konfiguracyjną do dołączania do Wi-Fi bez kabla. Panel React + Node w esp-labs/apps/dashboard daje te same sterowania na Macu, z wykresami na żywo i aktualizacjami firmware.",
+        "goal": "Własny firmware (wifi-lab-w2): wszystko z W1, plus mały serwer WWW: interfejs REST API, żywe połączenie WebSocket, stronę dla telefonu pod adresem bench.local i sieć konfiguracyjną do dołączania do Wi-Fi bez kabla. Panel React + Node w firmware-src/apps/dashboard daje te same sterowania na Macu, z wykresami na żywo i aktualizacjami firmware.",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "Jeszcze nie połączono? Widok stanu pokazuje sieć konfiguracyjną <code>bench-setup</code> i jej hasło. Połącz się z nią telefonem, na otwartej stronie wybierz swoje Wi-Fi i wpisz hasło.",
           "Po połączeniu otwórz <code>http://bench.local</code> w telefonie. Zmień widok, wyślij wiadomość, wybierz kolor diody, przyciemnij ekran.",
           "W monitorze portu szeregowego wpisz <code>token</code> i skopiuj wartość.",
-          "Na Macu: <code>cd esp-labs/apps/dashboard</code>, <code>cp .env.example .env</code>, wklej token jako <code>ESP_TOKEN=</code>, a potem <code>pnpm install</code> i <code>pnpm dev</code>. Otwórz <code>http://localhost:5173</code>.",
+          "Na Macu: <code>cd firmware-src/apps/dashboard</code>, <code>cp .env.example .env</code>, wklej token jako <code>ESP_TOKEN=</code>, a potem <code>pnpm install</code> i <code>pnpm dev</code>. Otwórz <code>http://localhost:5173</code>.",
           "Naciśnij przycisk albo BOOT: kliknięcie pojawi się na żywo na stronie w telefonie i w panelu.",
           "Spróbuj aktualizacji bezprzewodowej: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>, a potem wgraj <code>.pio/build/wifi-lab-w2/firmware.bin</code> w panelu Admin. Ekran pokaże postęp."
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "To samo podłączenie (przycisk opcjonalny). Wgraj program poleceniem powyżej (albo napisz Claude’owi „go”). Za pierwszym razem pobiera jedną bibliotekę: links2004/WebSockets 2.7.3.",
-          "Na Macu, w <code>esp-labs/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> wartość <code>token</code> z portu szeregowego, a <code>DASHBOARD_KEY=</code> wynik polecenia <code>openssl rand -hex 16</code>.",
-          "Uruchom serwer: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (buduje aplikację i obsługuje ją na porcie 8787).",
+          "Na Macu, w <code>firmware-src/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> wartość <code>token</code> z portu szeregowego, a <code>DASHBOARD_KEY=</code> wynik polecenia <code>openssl rand -hex 16</code>.",
+          "Uruchom serwer: <code>cd firmware-src/apps/dashboard && pnpm remote</code> (buduje aplikację i obsługuje ją na porcie 8787).",
           "W drugim terminalu otwórz tunel: <code>pnpm tunnel:cloudflare</code> (bez konta; wypisze <code>https://…trycloudflare.com</code>, za każdym razem nowy) albo <code>pnpm tunnel:ngrok</code> (twoje konto ngrok; dodaj <code>--url=&lt;twoja darmowa stała domena&gt;</code>, a adres się nie zmieni).",
           "Powiedz płytce w monitorze portu szeregowego: <code>relay wss://&lt;host tunelu&gt;</code>. Zapisze adres i się połączy; <code>relay</code> odpowie <code>online</code>, a na ekranie wokół kropki połączenia pojawi się turkusowy pierścień.",
           "Wyłącz Wi-Fi w telefonie (transmisja komórkowa), otwórz adres tunelu, zaloguj się kluczem i zmień widok albo diodę. Sterujesz stanowiskiem spoza domu.",
@@ -212,7 +212,7 @@
       "To samo podłączenie (przycisk opcjonalny). Wgraj program poleceniem powyżej (albo napisz Claude’owi „go”). Używa zapisanej sieci Wi-Fi z W1/W2.",
       "Otwórz <code>uv run pio device monitor</code> i wpisz <code>city Hamburg</code> (twoje miasto). Płytka je wyszuka, zapisze i pobierze pogodę.",
       "<b>Klikaj</b> przez widoki: teraz (animowane niebo), prognoza (następne 24 h), tydzień. Stopka pokazuje każde zapytanie: ile trwało i jak duża była odpowiedź.",
-      "Uruchom bramę AI na Macu: <code>cd esp-labs/apps/ai-gateway</code>, <code>cp .env.example .env</code> (<code>LITELLM_MASTER_KEY</code> oraz klucz dostawcy, np. <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, a potem <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "Uruchom bramę AI na Macu: <code>cd firmware-src/apps/ai-gateway</code>, <code>cp .env.example .env</code> (<code>LITELLM_MASTER_KEY</code> oraz klucz dostawcy, np. <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, a potem <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
       "Powiedz płytce, gdzie jest, w monitorze: <code>ai url http://&lt;IP twojego Maca&gt;:4000</code> oraz <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. Klucze wpisuj tylko tutaj, nigdy na czacie.",
       "Przejdź do widoku wyroczni i <b>kliknij dwukrotnie</b>: model napisze haiku o tej chwili i wybierze kolor diody. To samo daje przytrzymanie przycisku z dowolnego widoku.",
       "Zadawaj pytania: <code>ask czy powinienem jechać rowerem do pracy?</code> albo <code>ask co zbudować dalej?</code>. Zna twoją pogodę i stan płytki.",

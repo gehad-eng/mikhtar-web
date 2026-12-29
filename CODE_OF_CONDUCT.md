@@ -1,11 +1,34 @@
-# Code of conduct
+# قواعد السلوك
 
-This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). In short: be welcoming and patient, assume good faith, give and take criticism of the work rather than the person, and keep harassment, insults and spam out of every issue, pull request and comment.
+## تعهّدنا
 
-## Reporting
+نحن المشاركون في مشروع **مِخبَر | مختبر ESP32-S3 التفاعلي** نلتزم بجعل المشاركة فيه تجربة خالية من المضايقة للجميع، بغض النظر عن الخبرة أو العمر أو الجنس أو الهوية أو الخلفية أو مستوى الإعاقة أو اللغة.
 
-If someone breaks it, use GitHub's **Report content** option on the comment, issue or pull request (it reaches GitHub and the maintainer), or contact the maintainer, [@agharsallah](https://github.com/agharsallah), privately. Reports are kept confidential.
+نعمل معًا بروح تعاونية ومحترمة، ونركّز على ما يخدم هدف المشروع: تعليم ESP32-S3 بالعربية بطريقة عملية وممتعة ومجانية.
 
-## Enforcement
+## سلوكيات متوقعة
 
-The maintainer may edit, hide or delete comments, close or lock threads, limit interactions on the repository and block accounts that break this code, in proportion to what happened: from a reminder to a permanent ban.
+- استخدم لغة واضحة ومحترمة، وانتقد الفكرة لا الشخص.
+- تقبّل النقد البنّاء بصدر رحب واعترف بأخطائك.
+- احترم اختلاف المستويات والخبرات؛ المبتدئ جزء أساسي من هذا المشروع.
+- انسب الفضل لأصحابه، ولا تنشر معلومات خاصة أو أسرارًا للآخرين.
+- راعِ أن المشروع تعليمي موجّه لمتعلّمين من جميع الأعمار.
+
+## سلوكيات غير مقبولة
+
+- المضايقة أو التهديد أو الإهانة أو التعليقات المسيئة.
+- التمييز أو نشر خطاب كراهية أو محتوى جنسي أو عنيف.
+- نشر معلومات شخصية للآخرين دون إذنهم.
+- الإصرار على المضايقة بعد طلب التوقف، أو تعطيل النقاشات بشكل متكرر.
+- أي سلوك غير لائق في مساحات المشروع أو في تمثيل المشروع علنًا.
+
+## نطاق التطبيق
+
+تنطبق هذه القواعد على مساحات المشروع مثل قضايا GitHub وطلبات الدمج والنقاشات، وعلى الحالات التي يمثّل فيها الشخص المشروع علنًا.
+
+## الإبلاغ والتنفيذ
+
+إذا تعرّضت أو شاهدت سلوكًا غير مقبول، أبلغ عنه بشكل خاص إلى مشرف المشروع عبر [GitHub](https://github.com/gehad-eng) أو عبر خيار البلاغ الخاص في GitHub. ستتم مراجعة كل بلاغ بسرية وحياد.
+
+يحق للمشرفين اتخاذ إجراءات مناسبة، مثل إزالة المحتوى أو التحذير أو الحظر المؤقت أو الدائم، بحسب خطورة السلوك وتكراره. يُتوقع من الجميع التعاون مع هذه الإجراءات.
+

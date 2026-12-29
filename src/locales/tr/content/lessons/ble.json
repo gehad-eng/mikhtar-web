@@ -523,7 +523,7 @@
   "B5": {
     "title": "Telefon uygulaması",
     "heading": "Kendi uygulaman, doğrudan karta",
-    "goal": "nRF Connect bir tornavidadır. Şimdi kendi aracını yapıyorsun. <b>esp-labs/apps/ble-app</b>, <b>Web Bluetooth</b> kullanan küçük bir React uygulamasıdır. Tarayıcının kendisi GATT istemcisi olur. Böylece Mac'inde ya da telefonunda açılan bir web sayfası, Wi-Fi, sunucu ve uygulama mağazası olmadan karta bağlanır. Kart B3'teki Bench hizmetini korur ve dört karakteristik ekler: Telefondan üzerine çizebileceğin bir <b>Canvas</b>, saniyede beş kez veri akıtan <b>Sensors</b>, radyonun izin verdiği kadar hızlı bildirim gönderen bir <b>Speed</b> (Hız) testi ve sen hızın değişimini izlerken bağlantıyı değiştirebileceğin <b>Link</b> denetimleri.",
+    "goal": "nRF Connect bir tornavidadır. Şimdi kendi aracını yapıyorsun. <b>firmware-src/apps/ble-app</b>, <b>Web Bluetooth</b> kullanan küçük bir React uygulamasıdır. Tarayıcının kendisi GATT istemcisi olur. Böylece Mac'inde ya da telefonunda açılan bir web sayfası, Wi-Fi, sunucu ve uygulama mağazası olmadan karta bağlanır. Kart B3'teki Bench hizmetini korur ve dört karakteristik ekler: Telefondan üzerine çizebileceğin bir <b>Canvas</b>, saniyede beş kez veri akıtan <b>Sensors</b>, radyonun izin verdiği kadar hızlı bildirim gönderen bir <b>Speed</b> (Hız) testi ve sen hızın değişimini izlerken bağlantıyı değiştirebileceğin <b>Link</b> denetimleri.",
     "goalLine": "Bir web sayfasından kartı kontrol et, üzerine çiz ve bağlantının gerçekte saniyede kaç bayt taşıdığını ölç.",
     "goalCheck": [
       "Uygulamanın Connect (Bağlan) sekmesi, LED … Uptime alanlarıyla birlikte Bench hizmetini ve Canvas, Sensors, Speed ile Link'i (ba5e0010-0013) listeler. Bayt günlüğü her işlemi gösterir.",

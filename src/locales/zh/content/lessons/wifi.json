@@ -102,7 +102,7 @@
       "lan": {
         "label": "变体 1 · 在你的 Wi-Fi 上",
         "short": "手机 → 开发板，在家中",
-        "goal": "它有自己的固件 (wifi-lab-w2)：包含 W1 的全部功能，外加一个小型 Web 服务器：REST API、实时 WebSocket、位于 bench.local 的手机页面，以及一个无需线缆就能连接 Wi-Fi 的配置网络。esp-labs/apps/dashboard 中的 React + Node 仪表盘在你的 Mac 上提供同样的控制，还有实时图表和固件更新。",
+        "goal": "它有自己的固件 (wifi-lab-w2)：包含 W1 的全部功能，外加一个小型 Web 服务器：REST API、实时 WebSocket、位于 bench.local 的手机页面，以及一个无需线缆就能连接 Wi-Fi 的配置网络。firmware-src/apps/dashboard 中的 React + Node 仪表盘在你的 Mac 上提供同样的控制，还有实时图表和固件更新。",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "还没连上网？状态视图会显示配置网络 <code>bench-setup</code> 及其密码。用手机连上它，在打开的页面里选择你的 Wi-Fi，输入密码。",
           "连上之后：在手机上打开 <code>http://bench.local</code>。切换视图、发送消息、选一种 LED 颜色、调暗屏幕。",
           "在串口监视器中输入 <code>token</code>，并复制得到的值。",
-          "在 Mac 上：运行 <code>cd esp-labs/apps/dashboard</code>、<code>cp .env.example .env</code>，把令牌粘贴为 <code>ESP_TOKEN=</code>，然后运行 <code>pnpm install</code> 和 <code>pnpm dev</code>。打开 <code>http://localhost:5173</code>。",
+          "在 Mac 上：运行 <code>cd firmware-src/apps/dashboard</code>、<code>cp .env.example .env</code>，把令牌粘贴为 <code>ESP_TOKEN=</code>，然后运行 <code>pnpm install</code> 和 <code>pnpm dev</code>。打开 <code>http://localhost:5173</code>。",
           "按下按钮或 BOOT：这次点击会实时出现在手机页面和仪表盘上。",
           "试试无线更新：运行 <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>，然后在仪表盘的 Admin 面板中上传 <code>.pio/build/wifi-lab-w2/firmware.bin</code>。屏幕会显示进度。"
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "接线相同（按钮可选）。用上面的命令烧录（或者对 Claude 说“go”）。首次会下载一个库：links2004/WebSockets 2.7.3。",
-          "在 Mac 上，编辑 <code>esp-labs/apps/dashboard/.env</code>：<code>ESP_MODE=relay</code>，<code>ESP_TOKEN=</code> 填串口里 <code>token</code> 命令输出的值，<code>DASHBOARD_KEY=</code> 填 <code>openssl rand -hex 16</code> 的输出。",
-          "启动服务器：<code>cd esp-labs/apps/dashboard && pnpm remote</code>（构建应用，并在 8787 端口提供服务）。",
+          "在 Mac 上，编辑 <code>firmware-src/apps/dashboard/.env</code>：<code>ESP_MODE=relay</code>，<code>ESP_TOKEN=</code> 填串口里 <code>token</code> 命令输出的值，<code>DASHBOARD_KEY=</code> 填 <code>openssl rand -hex 16</code> 的输出。",
+          "启动服务器：<code>cd firmware-src/apps/dashboard && pnpm remote</code>（构建应用，并在 8787 端口提供服务）。",
           "在第二个终端里打开隧道：<code>pnpm tunnel:cloudflare</code>（无需账号；会打印 <code>https://…trycloudflare.com</code>，每次都不同）或 <code>pnpm tunnel:ngrok</code>（使用你的 ngrok 账号；加上 <code>--url=&lt;your free static domain&gt;</code>，地址就永远不变）。",
           "在串口监视器里告诉开发板：<code>relay wss://&lt;tunnel host&gt;</code>。它会保存地址并连接；之后 <code>relay</code> 会显示 <code>online</code>，屏幕上链路圆点周围会出现一个青色圆环。",
           "在手机上关掉 Wi-Fi（用移动数据），打开隧道地址，用密钥登录，然后切换视图或 LED。你正在从家门外控制工作台。",
@@ -212,7 +212,7 @@
       "接线相同（按钮可选）。用上面的命令烧录（或者对 Claude 说“go”）。它会使用 W1/W2 保存的 Wi-Fi 网络。",
       "打开 <code>uv run pio device monitor</code>，输入 <code>city Hamburg</code>（换成你的城市）。开发板会查找该城市、保存它，并获取天气。",
       "<b>单击</b>切换视图：现在（动态天空）、预报（未来 24 小时）、一周。页脚会显示每次请求：花了多长时间，以及返回内容有多大。",
-      "在 Mac 上启动 AI 网关：<code>cd esp-labs/apps/ai-gateway</code>、<code>cp .env.example .env</code>（填入 <code>LITELLM_MASTER_KEY</code> 和你的服务商密钥，例如 <code>ANTHROPIC_API_KEY</code>）、<code>uv sync</code>，然后运行 <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>。",
+      "在 Mac 上启动 AI 网关：<code>cd firmware-src/apps/ai-gateway</code>、<code>cp .env.example .env</code>（填入 <code>LITELLM_MASTER_KEY</code> 和你的服务商密钥，例如 <code>ANTHROPIC_API_KEY</code>）、<code>uv sync</code>，然后运行 <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>。",
       "在监视器里告诉开发板网关在哪里：<code>ai url http://&lt;your Mac's IP&gt;:4000</code> 和 <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>。密钥只在这里输入，绝不要发到聊天里。",
       "进入 oracle 视图并<b>双击</b>：模型会写一首关于此刻的俳句，并选定 LED 颜色。在任何视图中按住按钮也能得到同样的效果。",
       "问它点什么：<code>ask should I bike to work?</code> 或 <code>ask what should I build next?</code>。它知道你那里的天气和开发板的状态。",

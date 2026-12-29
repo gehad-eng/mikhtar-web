@@ -840,7 +840,7 @@
   "R7": {
     "title": "卡片管理器",
     "heading": "用 React 应用管理你的卡片",
-    "goal": "它有自己的固件 (rfid-lab-r7)，把工作台变成一扇你可以通过 Wi-Fi 用一个小型 React 应用 (esp-labs/apps/door-app) 管理的门。开发板把卡片列表存在它的 flash 里，并自己决定每一次刷卡的结果；卡片只提供它的 UID。在应用里你可以添加卡片、给它们命名、分配角色、封禁、限定时段、结束日期或使用次数，把一张卡片的规则复制给另一张，替换丢失的卡片，给卡片写入名称标签，清除各实验写入的数据，保存一张卡片的数据并写回或复制到另一张卡片，远程开门，开启锁定模式，并实时观看每一次刷卡。有两把模拟的锁（屏幕和 LED）：前门，所有角色都能开；管理室，只有管理员卡片能开；唯一的读卡器每次只安装在其中一处。",
+    "goal": "它有自己的固件 (rfid-lab-r7)，把工作台变成一扇你可以通过 Wi-Fi 用一个小型 React 应用 (firmware-src/apps/door-app) 管理的门。开发板把卡片列表存在它的 flash 里，并自己决定每一次刷卡的结果；卡片只提供它的 UID。在应用里你可以添加卡片、给它们命名、分配角色、封禁、限定时段、结束日期或使用次数，把一张卡片的规则复制给另一张，替换丢失的卡片，给卡片写入名称标签，清除各实验写入的数据，保存一张卡片的数据并写回或复制到另一张卡片，远程开门，开启锁定模式，并实时观看每一次刷卡。有两把模拟的锁（屏幕和 LED）：前门，所有角色都能开；管理室，只有管理员卡片能开；唯一的读卡器每次只安装在其中一处。",
     "goalLine": "把你的两个标签当作一个小型门禁系统来运行：一个住户，一个访客，看看每条规则如何决定一次刷卡的结果。",
     "goalCheck": [
       "应用显示 <b>live</b>，两个标签都在列表里：白色卡片是住户，钥匙扣标签是访客。",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "烧录门禁固件。第一次构建会把 W2 已经用到的 Web 库（ESPAsyncWebServer、AsyncTCP、ArduinoJson）复制到 esp-labs/.pio。",
+        "does": "烧录门禁固件。第一次构建会把 W2 已经用到的 Web 库（ESPAsyncWebServer、AsyncTCP、ArduinoJson）复制到 firmware-src/.pio。",
         "see": "屏幕显示 <b>DOOR door</b>、LOCKED、“0 cards in the list”，Wi-Fi 连上后底部会显示 <code>http://bench.local</code>。",
         "fix": "“no Wi-Fi saved: run W1 once”：R7 使用 W1/W2 保存的网络。先烧录 W1，运行 <code>join</code>，再重新烧录 R7。"
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "接线与 R1 相同。烧录 <code>rfid-lab-r7</code>。开发板需要 W1/W2 保存的 Wi-Fi 网络。",
-      "在监视器中：<code>token</code>。把它复制到 <code>esp-labs/apps/door-app/.env</code> 中，作为 <code>BENCH_TOKEN=</code>。",
-      "在 esp-labs/apps/door-app 中运行 <code>pnpm install</code> 和 <code>pnpm dev</code>，打开 <code>http://localhost:5174</code>。<b>检查点：</b>live、芯片 B2h、有时钟。",
+      "在监视器中：<code>token</code>。把它复制到 <code>firmware-src/apps/door-app/.env</code> 中，作为 <code>BENCH_TOKEN=</code>。",
+      "在 firmware-src/apps/door-app 中运行 <code>pnpm install</code> 和 <code>pnpm dev</code>，打开 <code>http://localhost:5174</code>。<b>检查点：</b>live、芯片 B2h、有时钟。",
       "把白色卡片添加为住户，把钥匙扣标签添加为访客。<b>检查点：</b>两者都在列表中，显示 “opens now”。",
       "把两张都刷几次：OPEN，访客的使用次数减少，每次刷卡都记入日志。",
       "封禁白色卡片并刷它（DENIED · blocked），然后解除封禁。试试预设和锁定模式，并看 “Which rule decides?” 面板是否与结果一致。",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "卡片小伙伴",
     "heading": "每张卡片里都住着一个小伙伴",
-    "goal": "一个为孩子准备的实验，用 R7 的部件搭成。它有自己的固件 (rfid-lab-r8)，让每张卡片都成为一个小伙伴的家：狐狸、机器人、龙、企鹅、外星人、猫、青蛙或独角兽。刷一张卡片，它的小伙伴就会在开发板的屏幕上蹦出来，周围是它颜色的星星；在一个小型 React 应用 (esp-labs/apps/friends-app) 里则是 3D 的，有自己的动作、闪光、天空和旋律。卡片 1 和卡片 2 会显示不同的小伙伴；两张都刷，它们就会一起玩。新卡片在第一次刷时会自动登记，你把一个小伙伴拖到它上面即可。应用有两个标签页：给孩子玩的 Play，给大人用的 Setup（真实或模拟的开发板、读卡器状态、卡片列表、声音、减弱动效、白天或夜间）。",
+    "goal": "一个为孩子准备的实验，用 R7 的部件搭成。它有自己的固件 (rfid-lab-r8)，让每张卡片都成为一个小伙伴的家：狐狸、机器人、龙、企鹅、外星人、猫、青蛙或独角兽。刷一张卡片，它的小伙伴就会在开发板的屏幕上蹦出来，周围是它颜色的星星；在一个小型 React 应用 (firmware-src/apps/friends-app) 里则是 3D 的，有自己的动作、闪光、天空和旋律。卡片 1 和卡片 2 会显示不同的小伙伴；两张都刷，它们就会一起玩。新卡片在第一次刷时会自动登记，你把一个小伙伴拖到它上面即可。应用有两个标签页：给孩子玩的 Play，给大人用的 Setup（真实或模拟的开发板、读卡器状态、卡片列表、声音、减弱动效、白天或夜间）。",
     "goalLine": "给白色卡片和钥匙扣标签各分配一个小伙伴，然后刷它们，看两个小伙伴一起玩。",
     "goalCheck": [
       "应用的 Setup 标签页显示 <b>live</b>、读卡芯片 B2h，并且每刷一张新卡片，卡片数量就会增加。",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "接线与 R1 相同。烧录 <code>rfid-lab-r8</code>。开发板需要 W1/W2 保存的 Wi-Fi 网络。",
-      "在监视器中：<code>token</code>，把它放进 <code>esp-labs/apps/friends-app/.env</code> 作为 <code>BENCH_TOKEN=</code>。",
-      "在 esp-labs/apps/friends-app 中运行 <code>pnpm install</code> 和 <code>pnpm dev</code>，打开 <code>http://localhost:5175</code>。<b>检查点：</b>Setup 显示 live，芯片 B2h。",
+      "在监视器中：<code>token</code>，把它放进 <code>firmware-src/apps/friends-app/.env</code> 作为 <code>BENCH_TOKEN=</code>。",
+      "在 firmware-src/apps/friends-app 中运行 <code>pnpm install</code> 和 <code>pnpm dev</code>，打开 <code>http://localhost:5175</code>。<b>检查点：</b>Setup 显示 live，芯片 B2h。",
       "把白色卡片和钥匙扣标签各刷一次。<b>检查点：</b>Play 里有两个方块，各自在问 “Who lives here?”。",
       "把一个小伙伴拖到每张卡片上。同时看开发板的屏幕和 3D 舞台。",
       "先刷卡片 1，再刷卡片 2：两个不同的小伙伴一起玩。戳一下舞台上的一个。",

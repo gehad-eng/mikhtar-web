@@ -102,7 +102,7 @@
       "lan": {
         "label": "حالت ۱ · روی Wi-Fi خودت",
         "short": "گوشی ← برد، در خانه",
-        "goal": "میان‌افزار خودش (wifi-lab-w2): همه‌چیز از W1، به علاوهٔ یک وب‌سرور کوچک: یک REST API، یک WebSocket زنده، یک صفحهٔ گوشی در bench.local و یک شبکهٔ راه‌اندازی برای پیوستن به Wi-Fi بدون کابل. یک داشبورد React + Node در esp-labs/apps/dashboard همان کنترل‌ها را با نمودارهای زنده و به‌روزرسانی میان‌افزار روی Mac تو می‌دهد.",
+        "goal": "میان‌افزار خودش (wifi-lab-w2): همه‌چیز از W1، به علاوهٔ یک وب‌سرور کوچک: یک REST API، یک WebSocket زنده، یک صفحهٔ گوشی در bench.local و یک شبکهٔ راه‌اندازی برای پیوستن به Wi-Fi بدون کابل. یک داشبورد React + Node در firmware-src/apps/dashboard همان کنترل‌ها را با نمودارهای زنده و به‌روزرسانی میان‌افزار روی Mac تو می‌دهد.",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "هنوز وصل نشده‌ای؟ نمای وضعیت شبکهٔ راه‌اندازی <code>bench-setup</code> و رمزش را نشان می‌دهد. از گوشیت به آن وصل شو، در صفحه‌ای که باز می‌شود Wi-Fi خودت را انتخاب کن و رمز را بزن.",
           "وصل شدی: در گوشیت <code>http://bench.local</code> را باز کن. نما را عوض کن، پیام بفرست، رنگ LED را انتخاب کن، نور صفحه را کم کن.",
           "در مانیتور سریال تایپ کن <code>token</code> و مقدارش را کپی کن.",
-          "روی Mac: <code>cd esp-labs/apps/dashboard</code>، <code>cp .env.example .env</code>، توکن را جلوی <code>ESP_TOKEN=</code> بگذار، بعد <code>pnpm install</code> و <code>pnpm dev</code>. آدرس <code>http://localhost:5173</code> را باز کن.",
+          "روی Mac: <code>cd firmware-src/apps/dashboard</code>، <code>cp .env.example .env</code>، توکن را جلوی <code>ESP_TOKEN=</code> بگذار، بعد <code>pnpm install</code> و <code>pnpm dev</code>. آدرس <code>http://localhost:5173</code> را باز کن.",
           "دکمه یا BOOT را بزن: کلیک به‌صورت زنده روی صفحهٔ گوشی و داشبورد ظاهر می‌شود.",
           "به‌روزرسانی بی‌سیم را امتحان کن: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>، بعد فایل <code>.pio/build/wifi-lab-w2/firmware.bin</code> را در پنل Admin داشبورد آپلود کن. صفحه پیشرفت را نشان می‌دهد."
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "همان سیم‌کشی (کلید فشاری اختیاری). با دستور بالا فلش کن (یا به Claude بگو “go”). بار اول یک کتابخانه دانلود می‌کند: links2004/WebSockets 2.7.3.",
-          "روی Mac، در <code>esp-labs/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>، <code>ESP_TOKEN=</code> مقدار <code>token</code> از سریال، و <code>DASHBOARD_KEY=</code> خروجی دستور <code>openssl rand -hex 16</code>.",
-          "سرور را راه بینداز: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (اپ را می‌سازد و روی پورت 8787 سرو می‌کند).",
+          "روی Mac، در <code>firmware-src/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>، <code>ESP_TOKEN=</code> مقدار <code>token</code> از سریال، و <code>DASHBOARD_KEY=</code> خروجی دستور <code>openssl rand -hex 16</code>.",
+          "سرور را راه بینداز: <code>cd firmware-src/apps/dashboard && pnpm remote</code> (اپ را می‌سازد و روی پورت 8787 سرو می‌کند).",
           "در ترمینال دوم، یک تونل باز کن: <code>pnpm tunnel:cloudflare</code> (بدون نیاز به حساب؛ هربار یک <code>https://…trycloudflare.com</code> تازه چاپ می‌کند) یا <code>pnpm tunnel:ngrok</code> (حساب ngrok تو؛ <code>--url=&lt;your free static domain&gt;</code> را اضافه کن تا نشانی هرگز تغییر نکند).",
           "در مانیتور سریال به برد بگو: <code>relay wss://&lt;tunnel host&gt;</code>. نشانی را ذخیره می‌کند و وصل می‌شود؛ سپس <code>relay</code> می‌گوید <code>online</code> و یک حلقهٔ فیروزه‌ای دور نقطهٔ اتصال روی صفحه ظاهر می‌شود.",
           "روی گوشیت Wi-Fi را خاموش کن (اینترنت موبایل)، نشانی تونل را باز کن، با کلید وارد شو و نما یا LED را عوض کن. الان داری از بیرون خانه میز کار را کنترل می‌کنی.",
@@ -212,7 +212,7 @@
       "همان سیم‌کشی (کلید فشاری اختیاری). با دستور بالا فلش کن (یا به Claude بگو “go”). از شبکهٔ Wi-Fi ذخیره‌شده در W1/W2 استفاده می‌کند.",
       "<code>uv run pio device monitor</code> را باز کن و تایپ کن <code>city Hamburg</code> (شهر خودت). برد پیدایش می‌کند، ذخیره‌اش می‌کند و آب‌وهوا را می‌گیرد.",
       "بین نماها <b>کلیک</b> کن: الان (آسمان متحرک)، پیش‌بینی (24 h آینده)، هفته. پاورقی هر درخواست را نشان می‌دهد: چقدر طول کشید و پاسخ چقدر بزرگ بود.",
-      "درگاه هوش مصنوعی را روی Mac راه بینداز: <code>cd esp-labs/apps/ai-gateway</code>، <code>cp .env.example .env</code> (یک <code>LITELLM_MASTER_KEY</code> به همراه کلید ارائه‌دهنده‌ات، مثلاً <code>ANTHROPIC_API_KEY</code>)، <code>uv sync</code>، بعد <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "درگاه هوش مصنوعی را روی Mac راه بینداز: <code>cd firmware-src/apps/ai-gateway</code>، <code>cp .env.example .env</code> (یک <code>LITELLM_MASTER_KEY</code> به همراه کلید ارائه‌دهنده‌ات، مثلاً <code>ANTHROPIC_API_KEY</code>)، <code>uv sync</code>، بعد <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
       "در مانیتور به برد بگو کجاست: <code>ai url http://&lt;your Mac's IP&gt;:4000</code> و <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. کلیدها را همان جا تایپ کن، هرگز در چت ننویس.",
       "به نمای پیشگو برو و <b>دوبار کلیک</b> کن: مدل یک هایکو دربارهٔ این لحظه می‌نویسد و رنگ LED را انتخاب می‌کند. از هر نمایی دکمه را نگه داری همین کار را می‌کند.",
       "از او چیزها بپرس: <code>ask should I bike to work?</code> یا <code>ask what should I build next?</code>. او آب‌وهوای تو و وضعیت برد را می‌داند.",

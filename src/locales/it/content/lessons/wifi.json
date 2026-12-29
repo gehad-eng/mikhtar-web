@@ -102,7 +102,7 @@
       "lan": {
         "label": "Variante 1 · Sul tuo Wi-Fi",
         "short": "telefono → scheda, a casa",
-        "goal": "Ha il suo firmware (wifi-lab-w2): tutto quello di W1, più un piccolo server web: una REST API, un WebSocket in tempo reale, una pagina per il telefono su bench.local e una rete di configurazione per collegarsi al Wi-Fi senza cavo. Una dashboard React + Node in esp-labs/apps/dashboard offre gli stessi controlli sul Mac, con grafici in tempo reale e aggiornamenti del firmware.",
+        "goal": "Ha il suo firmware (wifi-lab-w2): tutto quello di W1, più un piccolo server web: una REST API, un WebSocket in tempo reale, una pagina per il telefono su bench.local e una rete di configurazione per collegarsi al Wi-Fi senza cavo. Una dashboard React + Node in firmware-src/apps/dashboard offre gli stessi controlli sul Mac, con grafici in tempo reale e aggiornamenti del firmware.",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "Non sei ancora connesso? La vista di stato mostra la rete di configurazione <code>bench-setup</code> e la sua password. Collegati dal telefono, scegli il tuo Wi-Fi nella pagina che si apre, scrivi la password.",
           "Connesso: apri <code>http://bench.local</code> sul telefono. Cambia vista, invia un messaggio, scegli un colore per il LED, abbassa la luminosità dello schermo.",
           "Nel monitor seriale scrivi <code>token</code> e copia il valore.",
-          "Sul Mac: <code>cd esp-labs/apps/dashboard</code>, <code>cp .env.example .env</code>, incolla il token come <code>ESP_TOKEN=</code>, poi <code>pnpm install</code> e <code>pnpm dev</code>. Apri <code>http://localhost:5173</code>.",
+          "Sul Mac: <code>cd firmware-src/apps/dashboard</code>, <code>cp .env.example .env</code>, incolla il token come <code>ESP_TOKEN=</code>, poi <code>pnpm install</code> e <code>pnpm dev</code>. Apri <code>http://localhost:5173</code>.",
           "Premi il pulsante o BOOT: il clic compare in tempo reale sulla pagina del telefono e nella dashboard.",
           "Prova un aggiornamento wireless: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>, poi carica <code>.pio/build/wifi-lab-w2/firmware.bin</code> nel pannello Admin della dashboard. Lo schermo mostra l'avanzamento."
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "Stessi collegamenti (pulsante facoltativo). Flasha con il comando qui sopra (oppure di' a Claude “go”). Alla prima volta scarica una libreria: links2004/WebSockets 2.7.3.",
-          "Sul Mac, in <code>esp-labs/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> il <code>token</code> seriale e <code>DASHBOARD_KEY=</code> l'output di <code>openssl rand -hex 16</code>.",
-          "Avvia il server: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (compila l'app e la serve sulla porta 8787).",
+          "Sul Mac, in <code>firmware-src/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> il <code>token</code> seriale e <code>DASHBOARD_KEY=</code> l'output di <code>openssl rand -hex 16</code>.",
+          "Avvia il server: <code>cd firmware-src/apps/dashboard && pnpm remote</code> (compila l'app e la serve sulla porta 8787).",
           "In un secondo terminale apri un tunnel: <code>pnpm tunnel:cloudflare</code> (senza account; stampa <code>https://…trycloudflare.com</code>, diverso ogni volta) oppure <code>pnpm tunnel:ngrok</code> (con il tuo account ngrok; aggiungi <code>--url=&lt;your free static domain&gt;</code> e l'indirizzo non cambia mai).",
           "Dì alla scheda, nel monitor seriale: <code>relay wss://&lt;tunnel host&gt;</code>. Salva l'indirizzo e si connette; poi <code>relay</code> risponde <code>online</code> e sullo schermo compare un anello verde acqua attorno al puntino del collegamento.",
           "Sul telefono spegni il Wi-Fi (dati mobili), apri l'indirizzo del tunnel, accedi con la chiave e cambia la vista o il LED. Stai comandando il banco da fuori casa.",
@@ -212,7 +212,7 @@
       "Stessi collegamenti (pulsante facoltativo). Flasha con il comando qui sopra (oppure di' a Claude “go”). Usa la rete Wi-Fi salvata da W1/W2.",
       "Apri <code>uv run pio device monitor</code> e scrivi <code>city Hamburg</code> (la tua città). La scheda la cerca, la salva e scarica il meteo.",
       "<b>Clicca</b> tra le viste: adesso (cielo animato), previsioni (prossime 24 h), settimana. Il piè di pagina mostra ogni richiesta: quanto ci ha messo e quanto era grande la risposta.",
-      "Avvia il gateway AI sul Mac: <code>cd esp-labs/apps/ai-gateway</code>, <code>cp .env.example .env</code> (una <code>LITELLM_MASTER_KEY</code> più la chiave del tuo provider, per esempio <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, poi <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "Avvia il gateway AI sul Mac: <code>cd firmware-src/apps/ai-gateway</code>, <code>cp .env.example .env</code> (una <code>LITELLM_MASTER_KEY</code> più la chiave del tuo provider, per esempio <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code>, poi <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
       "Dì alla scheda dove si trova, nel monitor: <code>ai url http://&lt;your Mac's IP&gt;:4000</code> e <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. Scrivi le chiavi lì, mai in una chat.",
       "Vai alla vista oracolo e fai <b>doppio clic</b>: il modello scrive un haiku su questo momento e sceglie il colore del LED. Tieni premuto il pulsante da qualsiasi vista per ottenere lo stesso.",
       "Fagli delle domande: <code>ask should I bike to work?</code> oppure <code>ask what should I build next?</code>. Conosce il tuo meteo e lo stato della scheda.",

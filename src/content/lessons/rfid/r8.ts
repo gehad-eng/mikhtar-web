@@ -9,7 +9,7 @@ export const r8 = {
   title: "Card friends",
   status: "built, not flashed",
   heading: "A friend lives on every card",
-  goal: "A lab for kids, built from R7's parts. Its own firmware (rfid-lab-r8) makes every card the home of a friend: a fox, a robot, a dragon, a penguin, an alien, a cat, a frog or a unicorn. Tap a card and its friend pops out on the board's screen with stars in its colours, and in 3D in a small React app (esp-labs/apps/friends-app), with its own move, sparkles, sky and tune. Card 1 and card 2 show different friends; tap both and they play together. A new card adds itself on its first tap, and you drag a friend onto it. The app has two tabs: Play for the kids, Setup for the grown-up (real or pretend board, reader health, the card list, sound, calm motion, day or night).",
+  goal: "A lab for kids, built from R7's parts. Its own firmware (rfid-lab-r8) makes every card the home of a friend: a fox, a robot, a dragon, a penguin, an alien, a cat, a frog or a unicorn. Tap a card and its friend pops out on the board's screen with stars in its colours, and in 3D in a small React app (firmware-src/apps/friends-app), with its own move, sparkles, sky and tune. Card 1 and card 2 show different friends; tap both and they play together. A new card adds itself on its first tap, and you drag a friend onto it. The app has two tabs: Play for the kids, Setup for the grown-up (real or pretend board, reader health, the card list, sound, calm motion, day or night).",
   goalLine:
     "Give the white card and the key tag a friend each, then tap them and watch both friends play.",
   goalCheck: [
@@ -155,7 +155,7 @@ export const r8 = {
       fix: "Keep it out of chats and git.",
     },
     {
-      command: "cd esp-labs/apps/friends-app && cp .env.example .env",
+      command: "cd firmware-src/apps/friends-app && cp .env.example .env",
       where: "mac",
       card: "any",
       does: "<code>BENCH_URL=http://bench.local</code> (or the IP from <code>status</code>), <code>BENCH_TOKEN=</code> the token.",
@@ -226,8 +226,8 @@ export const r8 = {
   ],
   steps: [
     "Same wiring as R1. Flash <code>rfid-lab-r8</code>. The board needs the Wi-Fi network W1/W2 saved.",
-    "In the monitor: <code>token</code>, into <code>esp-labs/apps/friends-app/.env</code> as <code>BENCH_TOKEN=</code>.",
-    "<code>pnpm install</code> and <code>pnpm dev</code> in esp-labs/apps/friends-app, open <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup says live, chip B2h.",
+    "In the monitor: <code>token</code>, into <code>firmware-src/apps/friends-app/.env</code> as <code>BENCH_TOKEN=</code>.",
+    "<code>pnpm install</code> and <code>pnpm dev</code> in firmware-src/apps/friends-app, open <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup says live, chip B2h.",
     "Tap the white card and the key tag once each. <b>Checkpoint:</b> two tiles in Play, each asking “Who lives here?”.",
     "Drag a friend onto each card. Watch the board's screen and the 3D stage together.",
     "Tap card 1, then card 2: two different friends play together. Poke one on the stage.",

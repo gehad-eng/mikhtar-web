@@ -1,9 +1,11 @@
-# esp-labs-web: rules for every change
+# مِخبَر (mikhtar-web): قواعد العمل لكل تغيير
 
-- Follow the official docs and current best practices. Read the local docs first: [docs-llm/react/llms.txt](docs-llm/react/llms.txt), then [docs-llm/react-router/llms.txt](docs-llm/react-router/llms.txt) and [docs-llm/tanstack-query/llms.txt](docs-llm/tanstack-query/llms.txt). When they don't cover something, or a version may have changed, search the web before deciding.
-- Keep code SOLID, modular and clean: pure logic in plain `.ts` modules, small components, one responsibility per file, contracts in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (widgets, the three simulator rules, the lab-screen engine).
-- Aim for bug-free: strict TypeScript without `any` or unchecked `!`, no disabled React Compiler lint rules, minimal tests for new logic.
-- Before calling a change done: `pnpm check` (typecheck, lint, tests), `pnpm build`, and a real browser run of the affected lessons at desktop and phone width with no console errors.
-- No inline user-visible text: interface strings through i18next, content through overlays, RTL-safe logical CSS ([docs/I18N.md](docs/I18N.md)).
-- Design tokens only (no raw colours), accessible controls, reduced motion respected, no horizontal page scroll at 390 px.
-- Pin exact dependency versions with pnpm; stay on TypeScript 6 until typescript-eslint supports 7.
+- اتبع أفضل الممارسات الرسمية والوثائق المحلية: راجع `docs-llm/react/llms.txt` ثم `docs-llm/react-router/llms.txt` و`docs-llm/tanstack-query/llms.txt` إن وُجدت. عندما لا تغطي الوثائق أمرًا ما أو يحتمل أن يكون قد تغيّر، ابحث في الويب قبل القرار.
+- حافظ على الشيفرة نظيفة ووحدوية (SOLID): المنطق الخالص في وحدات `.ts` عادية، والمكوّنات صغيرة، ومسؤولية واحدة لكل ملف. العقود موثّقة في [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- استهدف شيفرة خالية من الأخطاء: TypeScript 6 الصارم دون `any` أو استخدام غير آمن لعامل التعجب `!`، ودون تعطيل قواعد React Compiler في ESLint، مع اختبارات مختصرة للمنطق الجديد.
+- المشروع عربي بالكامل: كل نص يراه المستخدم يمر عبر i18next أو لافتات المحتوى (overlays)، ولا يوجد مبدّل لغة في وقت التشغيل. راجع [docs/I18N.md](docs/I18N.md).
+- استخدم خصائص CSS المنطقية المناسبة لـ RTL، ومتغيرات التصميم فقط (دون ألوان مباشرة)، وعناصر تحكم سهلة الوصول، مع احترام تقليل الحركة، ودون تمرير أفقي للصفحة عند عرض 390 بكسل.
+- مصادر البرامج الثابتة للدروس موجودة داخل المستودع في `firmware-src/`؛ لا تفترض وجود مستودعات خارجية بجانب المشروع. راجع [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) لمسار قراءة الشيفرة والمرجع.
+- لا تعدّل ملفات `LICENSE` أو `firmware-src/LICENSE` ولا نصوص إشعارات حقوق النشر المرفقة. الوثائق والواجهة يجب أن تستخدم اسم المشروع وهوية صاحبه Gehad Dahman فقط، دون الإشارة إلى أي مشروع سابق.
+- قبل اعتبار أي تغيير منتهيًا: شغّل `pnpm check` (فحص الأنواع، ESLint، الاختبارات) و`pnpm build`، وجرّب الدروس أو الصفحات المتأثرة في متصفح حقيقي على عرضي المكتب والهاتف دون أخطاء في وحدة التحكم. راجع [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) إن كان التغيير متعلقًا بالنشر أو SEO أو PWA.
+- ثبّت إصدارات الحزم بدقة باستخدام pnpm، وابقَ على TypeScript 6 إلى أن تدعم typescript-eslint الإصدار 7.

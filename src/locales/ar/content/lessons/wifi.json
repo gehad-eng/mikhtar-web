@@ -102,7 +102,7 @@
       "lan": {
         "label": "النسخة 1 · على شبكة Wi-Fi الخاصة بك",
         "short": "الهاتف ← اللوحة، في المنزل",
-        "goal": "برنامج ثابت خاص (wifi-lab-w2): كل ما في W1، مع خادم ويب صغير: واجهة REST API، وWebSocket حي، وصفحة للهاتف على bench.local، وشبكة إعداد للانضمام إلى Wi-Fi دون كابل. وتمنحك لوحة معلومات React + Node في esp-labs/apps/dashboard عناصر التحكم نفسها على جهاز Mac، مع مخططات حية وتحديثات للبرنامج الثابت.",
+        "goal": "برنامج ثابت خاص (wifi-lab-w2): كل ما في W1، مع خادم ويب صغير: واجهة REST API، وWebSocket حي، وصفحة للهاتف على bench.local، وشبكة إعداد للانضمام إلى Wi-Fi دون كابل. وتمنحك لوحة معلومات React + Node في firmware-src/apps/dashboard عناصر التحكم نفسها على جهاز Mac، مع مخططات حية وتحديثات للبرنامج الثابت.",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "لم تنضم بعد؟ تعرض شاشة الحالة شبكة الإعداد <code>bench-setup</code> وكلمة مرورها. انضم إليها من هاتفك، واختر شبكة Wi-Fi الخاصة بك في الصفحة التي تُفتح، واكتب كلمة المرور.",
           "بعد الانضمام: افتح <code>http://bench.local</code> على هاتفك. غيّر العرض، وأرسل رسالة، واختر لون الليد، وخفّف إضاءة الشاشة.",
           "في المراقب التسلسلي اكتب <code>token</code> وانسخ القيمة.",
-          "على جهاز Mac: <code>cd esp-labs/apps/dashboard</code>، ثم <code>cp .env.example .env</code>، والصق الرمز في <code>ESP_TOKEN=</code>، ثم <code>pnpm install</code> و<code>pnpm dev</code>. افتح <code>http://localhost:5173</code>.",
+          "على جهاز Mac: <code>cd firmware-src/apps/dashboard</code>، ثم <code>cp .env.example .env</code>، والصق الرمز في <code>ESP_TOKEN=</code>، ثم <code>pnpm install</code> و<code>pnpm dev</code>. افتح <code>http://localhost:5173</code>.",
           "اضغط الزر أو BOOT: تظهر النقرة مباشرة على صفحة الهاتف ولوحة المعلومات.",
           "جرّب التحديث اللاسلكي: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>، ثم ارفع الملف <code>.pio/build/wifi-lab-w2/firmware.bin</code> في لوحة Admin ضمن لوحة المعلومات. تعرض الشاشة التقدم."
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "التوصيل نفسه (زر الضغط اختياري). ارفع البرنامج بالأمر أعلاه (أو قل لـ Claude «go»). ينزّل مكتبة واحدة في أول مرة: links2004/WebSockets 2.7.3.",
-          "على جهاز Mac، في <code>esp-labs/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>، و<code>ESP_TOKEN=</code> الرمز <code>token</code> من المنفذ التسلسلي، و<code>DASHBOARD_KEY=</code> ناتج الأمر <code>openssl rand -hex 16</code>.",
-          "شغّل الخادم: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (يبني التطبيق ويخدمه على المنفذ 8787).",
+          "على جهاز Mac، في <code>firmware-src/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>، و<code>ESP_TOKEN=</code> الرمز <code>token</code> من المنفذ التسلسلي، و<code>DASHBOARD_KEY=</code> ناتج الأمر <code>openssl rand -hex 16</code>.",
+          "شغّل الخادم: <code>cd firmware-src/apps/dashboard && pnpm remote</code> (يبني التطبيق ويخدمه على المنفذ 8787).",
           "في طرفية ثانية، افتح نفقًا: <code>pnpm tunnel:cloudflare</code> (دون حساب؛ يطبع <code>https://…trycloudflare.com</code>، وهو جديد في كل مرة) أو <code>pnpm tunnel:ngrok</code> (بحساب ngrok الخاص بك؛ أضف <code>--url=&lt;your free static domain&gt;</code> فلا يتغير العنوان أبدًا).",
           "أخبر اللوحة في المراقب التسلسلي: <code>relay wss://&lt;tunnel host&gt;</code>. تحفظ العنوان وتتصل؛ ثم يقول <code>relay</code> إن الحالة <code>online</code> وتظهر حلقة بلون التركواز حول نقطة الرابط على الشاشة.",
           "على هاتفك، أطفئ Wi-Fi (بيانات الجوال)، وافتح عنوان النفق، وسجّل الدخول بالمفتاح، وغيّر العرض أو الليد. أنت الآن تتحكم بالمقعد من خارج بيتك.",
@@ -212,7 +212,7 @@
       "التوصيل نفسه (زر الضغط اختياري). ارفع البرنامج بالأمر أعلاه (أو قل لـ Claude «go»). يستخدم شبكة Wi-Fi التي حفظتها W1/W2.",
       "افتح <code>uv run pio device monitor</code> واكتب <code>city Hamburg</code> (مدينتك). تبحث اللوحة عنها وتحفظها وتجلب الطقس.",
       "<b>انقر</b> للتنقل بين العروض: الآن (سماء متحركة)، والتوقعات (24 h القادمة)، والأسبوع. يعرض التذييل كل طلب: كم استغرق وما حجم الإجابة.",
-      "شغّل بوابة الذكاء الاصطناعي على جهاز Mac: <code>cd esp-labs/apps/ai-gateway</code>، ثم <code>cp .env.example .env</code> (مع <code>LITELLM_MASTER_KEY</code> ومفتاح مزوّدك، مثل <code>ANTHROPIC_API_KEY</code>)، ثم <code>uv sync</code>، ثم <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "شغّل بوابة الذكاء الاصطناعي على جهاز Mac: <code>cd firmware-src/apps/ai-gateway</code>، ثم <code>cp .env.example .env</code> (مع <code>LITELLM_MASTER_KEY</code> ومفتاح مزوّدك، مثل <code>ANTHROPIC_API_KEY</code>)، ثم <code>uv sync</code>، ثم <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
       "أخبر اللوحة بمكانها، في المراقب: <code>ai url http://&lt;your Mac's IP&gt;:4000</code> و<code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. اكتب المفاتيح هناك، ولا تكتبها في محادثة أبدًا.",
       "اذهب إلى عرض العرّاف و<b>انقر مرتين</b>: يكتب النموذج هايكو عن هذه اللحظة ويختار لون الليد. اضغط الزر مطولًا من أي عرض للنتيجة نفسها.",
       "اسأله: <code>ask should I bike to work?</code> أو <code>ask what should I build next?</code>. فهو يعرف طقسك وحالة اللوحة.",
@@ -224,6 +224,6 @@
     "title": "درس الراديو (إضافي)"
   },
   "W5": {
-    "title": "دفتر العتاد (Hardware Diary)"
+    "title": "دفتر مِخبَر"
   }
 }

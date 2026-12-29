@@ -840,7 +840,7 @@
   "R7": {
     "title": "Gestionnaire de cartes",
     "heading": "Gère tes cartes depuis une application React",
-    "goal": "Son propre firmware (rfid-lab-r7) transforme le banc en porte que tu gères depuis une petite application React (esp-labs/apps/door-app) sur ton Wi-Fi. La carte garde la liste des cartes dans sa flash et décide elle-même de chaque passage ; la carte n'apporte que son UID. Depuis l'application, tu ajoutes des cartes, tu les nommes, tu leur donnes un rôle, tu les bloques, tu les limites à des heures, une date de fin ou un nombre d'utilisations, tu copies les règles d'une carte vers une autre, tu remplaces une carte perdue, tu écris une étiquette de nom dessus, tu effaces les données écrites par les labos, tu sauvegardes les données d'une carte et tu les réécris ou les copies sur une autre carte, tu ouvres la porte à distance, tu actives le verrouillage d'urgence, et tu regardes chaque passage en direct. Deux serrures simulées (l'écran et la LED) : la porte d'entrée, pour tous les rôles, et la salle admin, pour les cartes admin seulement ; l'unique lecteur est monté sur l'une d'elles à la fois.",
+    "goal": "Son propre firmware (rfid-lab-r7) transforme le banc en porte que tu gères depuis une petite application React (firmware-src/apps/door-app) sur ton Wi-Fi. La carte garde la liste des cartes dans sa flash et décide elle-même de chaque passage ; la carte n'apporte que son UID. Depuis l'application, tu ajoutes des cartes, tu les nommes, tu leur donnes un rôle, tu les bloques, tu les limites à des heures, une date de fin ou un nombre d'utilisations, tu copies les règles d'une carte vers une autre, tu remplaces une carte perdue, tu écris une étiquette de nom dessus, tu effaces les données écrites par les labos, tu sauvegardes les données d'une carte et tu les réécris ou les copies sur une autre carte, tu ouvres la porte à distance, tu actives le verrouillage d'urgence, et tu regardes chaque passage en direct. Deux serrures simulées (l'écran et la LED) : la porte d'entrée, pour tous les rôles, et la salle admin, pour les cartes admin seulement ; l'unique lecteur est monté sur l'une d'elles à la fois.",
     "goalLine": "Fais tourner tes deux badges comme un petit système de contrôle d'accès : un résident, un invité, et vois chaque règle décider d'un passage.",
     "goalCheck": [
       "L'application affiche <b>live</b> et les deux badges sont dans la liste : la carte blanche comme résident, le badge porte-clés comme invité.",
@@ -862,7 +862,7 @@
     ],
     "commands": {
       "0": {
-        "does": "Flashe le firmware de la porte. La première compilation copie les bibliothèques web que W2 utilise déjà (ESPAsyncWebServer, AsyncTCP, ArduinoJson) dans esp-labs/.pio.",
+        "does": "Flashe le firmware de la porte. La première compilation copie les bibliothèques web que W2 utilise déjà (ESPAsyncWebServer, AsyncTCP, ArduinoJson) dans firmware-src/.pio.",
         "see": "L'écran affiche <b>DOOR door</b>, LOCKED, “0 cards in the list” et <code>http://bench.local</code> en bas une fois le Wi-Fi rejoint.",
         "fix": "“no Wi-Fi saved: run W1 once” : R7 utilise le réseau que W1/W2 ont enregistré. Flashe W1, <code>join</code>, puis reflashe R7."
       },
@@ -998,8 +998,8 @@
     },
     "steps": [
       "Même câblage que R1. Flashe <code>rfid-lab-r7</code>. La carte a besoin du réseau Wi-Fi enregistré par W1/W2.",
-      "Dans le moniteur : <code>token</code>. Copie-le dans <code>esp-labs/apps/door-app/.env</code> comme <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> et <code>pnpm dev</code> dans esp-labs/apps/door-app, ouvre <code>http://localhost:5174</code>. <b>Point de contrôle :</b> live, puce B2h, une horloge.",
+      "Dans le moniteur : <code>token</code>. Copie-le dans <code>firmware-src/apps/door-app/.env</code> comme <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> et <code>pnpm dev</code> dans firmware-src/apps/door-app, ouvre <code>http://localhost:5174</code>. <b>Point de contrôle :</b> live, puce B2h, une horloge.",
       "Ajoute la carte blanche comme résident et le badge porte-clés comme invité. <b>Point de contrôle :</b> les deux dans la liste, “opens now”.",
       "Passe les deux plusieurs fois : OPEN, les utilisations de l'invité qui diminuent, chaque passage dans le journal.",
       "Bloque la carte blanche et passe-la (DENIED · blocked), débloque-la. Essaie les préréglages et le verrouillage d'urgence, et regarde le panneau « Quelle règle décide ? » être d'accord.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Amis des cartes",
     "heading": "Un ami vit sur chaque carte",
-    "goal": "Un labo pour les enfants, construit avec les pièces de R7. Son propre firmware (rfid-lab-r8) fait de chaque carte la maison d'un ami : un renard, un robot, un dragon, un pingouin, un extraterrestre, un chat, une grenouille ou une licorne. Passe une carte et son ami surgit sur l'écran de la carte avec des étoiles de ses couleurs, et en 3D dans une petite application React (esp-labs/apps/friends-app), avec son propre mouvement, ses étincelles, son ciel et sa mélodie. La carte 1 et la carte 2 montrent des amis différents ; passe les deux et ils jouent ensemble. Une nouvelle carte s'ajoute toute seule dès son premier passage, et tu fais glisser un ami dessus. L'application a deux onglets : Play pour les enfants, Setup pour l'adulte (vraie ou fausse carte, santé du lecteur, liste des cartes, son, mouvement calme, jour ou nuit).",
+    "goal": "Un labo pour les enfants, construit avec les pièces de R7. Son propre firmware (rfid-lab-r8) fait de chaque carte la maison d'un ami : un renard, un robot, un dragon, un pingouin, un extraterrestre, un chat, une grenouille ou une licorne. Passe une carte et son ami surgit sur l'écran de la carte avec des étoiles de ses couleurs, et en 3D dans une petite application React (firmware-src/apps/friends-app), avec son propre mouvement, ses étincelles, son ciel et sa mélodie. La carte 1 et la carte 2 montrent des amis différents ; passe les deux et ils jouent ensemble. Une nouvelle carte s'ajoute toute seule dès son premier passage, et tu fais glisser un ami dessus. L'application a deux onglets : Play pour les enfants, Setup pour l'adulte (vraie ou fausse carte, santé du lecteur, liste des cartes, son, mouvement calme, jour ou nuit).",
     "goalLine": "Donne un ami à la carte blanche et au badge porte-clés, puis passe-les et regarde les deux amis jouer.",
     "goalCheck": [
       "L'onglet Setup de l'application affiche <b>live</b>, la puce du lecteur B2h, et le nombre de cartes qui monte à mesure que tu passes de nouvelles cartes.",
@@ -1146,8 +1146,8 @@
     },
     "steps": [
       "Même câblage que R1. Flashe <code>rfid-lab-r8</code>. La carte a besoin du réseau Wi-Fi enregistré par W1/W2.",
-      "Dans le moniteur : <code>token</code>, dans <code>esp-labs/apps/friends-app/.env</code> comme <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> et <code>pnpm dev</code> dans esp-labs/apps/friends-app, ouvre <code>http://localhost:5175</code>. <b>Point de contrôle :</b> Setup affiche live, puce B2h.",
+      "Dans le moniteur : <code>token</code>, dans <code>firmware-src/apps/friends-app/.env</code> comme <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> et <code>pnpm dev</code> dans firmware-src/apps/friends-app, ouvre <code>http://localhost:5175</code>. <b>Point de contrôle :</b> Setup affiche live, puce B2h.",
       "Passe la carte blanche et le badge porte-clés une fois chacun. <b>Point de contrôle :</b> deux tuiles dans Play, chacune demandant “Who lives here?”.",
       "Fais glisser un ami sur chaque carte. Regarde ensemble l'écran de la carte et la scène 3D.",
       "Passe la carte 1, puis la carte 2 : deux amis différents jouent ensemble. Touche-en un sur la scène.",

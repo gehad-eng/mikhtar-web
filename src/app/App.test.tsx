@@ -73,7 +73,7 @@ describe("App", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.title).toBe("02 · أول دارة · مِخبَر | مختبر ESP32-S3 التفاعلي");
     expect(
-      screen.getByText("مِخبَر — مبني على المشروع مفتوح المصدر esp-labs-web (رخصة MIT)"),
+      screen.getByText("مِخبَر — مختبر ESP32-S3 التفاعلي · تعليم عربي مجاني"),
     ).toBeTruthy();
     expect(screen.getByRole("link", { name: /مِخبَر/ }).getAttribute("href")).toBe("#/");
   });

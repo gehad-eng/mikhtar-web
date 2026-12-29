@@ -9,7 +9,7 @@ export const r7 = {
   title: "Card manager",
   status: "on board, works",
   heading: "Manage your cards from a React app",
-  goal: "Its own firmware (rfid-lab-r7) turns the bench into a door you manage from a small React app (esp-labs/apps/door-app) over your Wi-Fi. The board keeps the card list in its flash and decides every tap itself; the card only brings its UID. From the app you add cards, name them, give them a role, block them, limit them to hours, an end date or a number of uses, copy one card's rules to another, replace a lost card, write a name label onto them, wipe the data the labs wrote, save a card's data and write it back or copy it onto another card, open the door remotely, switch on lockdown, and watch every tap live. Two simulated locks (the screen and the LED): the front door, for every role, and the admin room, for admin cards only; the one reader is mounted at one of them at a time.",
+  goal: "Its own firmware (rfid-lab-r7) turns the bench into a door you manage from a small React app (firmware-src/apps/door-app) over your Wi-Fi. The board keeps the card list in its flash and decides every tap itself; the card only brings its UID. From the app you add cards, name them, give them a role, block them, limit them to hours, an end date or a number of uses, copy one card's rules to another, replace a lost card, write a name label onto them, wipe the data the labs wrote, save a card's data and write it back or copy it onto another card, open the door remotely, switch on lockdown, and watch every tap live. Two simulated locks (the screen and the LED): the front door, for every role, and the admin room, for admin cards only; the one reader is mounted at one of them at a time.",
   goalLine:
     "Run your two tags as a small access system: one resident, one guest, and see each rule decide a tap.",
   goalCheck: [
@@ -144,7 +144,7 @@ export const r7 = {
       command: "uv run pio run -d labs/rfid-lab-r7 -e rfid-lab-r7 -t upload",
       where: "mac",
       card: "any",
-      does: "Flashes the door firmware. The first build copies the web libraries W2 already uses (ESPAsyncWebServer, AsyncTCP, ArduinoJson) into esp-labs/.pio.",
+      does: "Flashes the door firmware. The first build copies the web libraries W2 already uses (ESPAsyncWebServer, AsyncTCP, ArduinoJson) into firmware-src/.pio.",
       see: "The screen shows <b>DOOR door</b>, LOCKED, “0 cards in the list” and <code>http://bench.local</code> at the bottom once Wi-Fi joins.",
       fix: "“no Wi-Fi saved: run W1 once”: R7 uses the network W1/W2 saved. Flash W1, <code>join</code>, then flash R7 again.",
     },
@@ -156,7 +156,7 @@ export const r7 = {
       fix: "Keep it out of chats and git. <code>token new</code> replaces it.",
     },
     {
-      command: "cd esp-labs/apps/door-app && cp .env.example .env",
+      command: "cd firmware-src/apps/door-app && cp .env.example .env",
       where: "mac",
       card: "any",
       does: "Creates the app's settings file: <code>BENCH_URL=http://bench.local</code> (or the IP from <code>status</code>) and <code>BENCH_TOKEN=</code> the token.",
@@ -354,8 +354,8 @@ export const r7 = {
   ],
   steps: [
     "Same wiring as R1. Flash <code>rfid-lab-r7</code>. The board needs the Wi-Fi network W1/W2 saved.",
-    "In the monitor: <code>token</code>. Copy it into <code>esp-labs/apps/door-app/.env</code> as <code>BENCH_TOKEN=</code>.",
-    "<code>pnpm install</code> and <code>pnpm dev</code> in esp-labs/apps/door-app, open <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, a clock.",
+    "In the monitor: <code>token</code>. Copy it into <code>firmware-src/apps/door-app/.env</code> as <code>BENCH_TOKEN=</code>.",
+    "<code>pnpm install</code> and <code>pnpm dev</code> in firmware-src/apps/door-app, open <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, a clock.",
     "Add the white card as a resident and the key tag as a guest. <b>Checkpoint:</b> both in the list, “opens now”.",
     "Tap both a few times: OPEN, the guest's uses going down, every tap in the log.",
     "Block the white card and tap it (DENIED · blocked), unblock it. Try the presets and lockdown, and watch the “Which rule decides?” panel agree.",

@@ -102,7 +102,7 @@
       "lan": {
         "label": "バリエーション1 · 自宅のWi-Fiで",
         "short": "スマートフォン → ボード（自宅）",
-        "goal": "専用のファームウェア（wifi-lab-w2）です。W1の機能はすべて入っていて、さらに小さなWebサーバーが加わります。REST API、リアルタイムのWebSocket、bench.localのスマートフォン用ページ、そしてケーブルなしでWi-Fiに接続するためのセットアップ用ネットワークです。esp-labs/apps/dashboardのReact + Nodeダッシュボードを使うと、Macでも同じ操作ができ、リアルタイムチャートやファームウェア更新も使えます。",
+        "goal": "専用のファームウェア（wifi-lab-w2）です。W1の機能はすべて入っていて、さらに小さなWebサーバーが加わります。REST API、リアルタイムのWebSocket、bench.localのスマートフォン用ページ、そしてケーブルなしでWi-Fiに接続するためのセットアップ用ネットワークです。firmware-src/apps/dashboardのReact + Nodeダッシュボードを使うと、Macでも同じ操作ができ、リアルタイムチャートやファームウェア更新も使えます。",
         "learn": [
           "REST API",
           "WebSocket",
@@ -122,7 +122,7 @@
           "まだ接続していませんか？ ステータス画面に、セットアップ用ネットワーク<code>bench-setup</code>とそのパスワードが表示されます。スマートフォンからそのネットワークに接続し、開いたページで自分のWi-Fiを選んでパスワードを入力します。",
           "接続できたら、スマートフォンで<code>http://bench.local</code>を開きます。表示の切り替え、メッセージの送信、LEDの色の選択、画面の明るさの調整ができます。",
           "シリアルモニタで<code>token</code>と入力し、表示された値をコピーします。",
-          "Macで、<code>cd esp-labs/apps/dashboard</code>、<code>cp .env.example .env</code>を実行し、トークンを<code>ESP_TOKEN=</code>の後ろに貼り付けます。そのあと<code>pnpm install</code>と<code>pnpm dev</code>を実行して、<code>http://localhost:5173</code>を開きます。",
+          "Macで、<code>cd firmware-src/apps/dashboard</code>、<code>cp .env.example .env</code>を実行し、トークンを<code>ESP_TOKEN=</code>の後ろに貼り付けます。そのあと<code>pnpm install</code>と<code>pnpm dev</code>を実行して、<code>http://localhost:5173</code>を開きます。",
           "ボタンまたはBOOTを押します。クリックした操作が、スマートフォンのページとダッシュボードにリアルタイムで表示されます。",
           "ワイヤレス更新を試します。<code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code>を実行し、ダッシュボードのAdminパネルで<code>.pio/build/wifi-lab-w2/firmware.bin</code>をアップロードします。画面に進行状況が表示されます。"
         ],
@@ -147,8 +147,8 @@
         },
         "steps": [
           "配線は同じです（プッシュボタンは付けなくてもかまいません）。上のコマンドで書き込みます（Claudeに「go」と伝えても実行できます）。初回だけライブラリlinks2004/WebSockets 2.7.3をダウンロードします。",
-          "Macで、<code>esp-labs/apps/dashboard/.env</code>に次を設定します。<code>ESP_MODE=relay</code>、<code>ESP_TOKEN=</code>にはシリアルの<code>token</code>の値、<code>DASHBOARD_KEY=</code>には<code>openssl rand -hex 16</code>の出力を入れます。",
-          "サーバーを起動します。<code>cd esp-labs/apps/dashboard && pnpm remote</code>を実行します（アプリをビルドして、ポート8787で配信します）。",
+          "Macで、<code>firmware-src/apps/dashboard/.env</code>に次を設定します。<code>ESP_MODE=relay</code>、<code>ESP_TOKEN=</code>にはシリアルの<code>token</code>の値、<code>DASHBOARD_KEY=</code>には<code>openssl rand -hex 16</code>の出力を入れます。",
+          "サーバーを起動します。<code>cd firmware-src/apps/dashboard && pnpm remote</code>を実行します（アプリをビルドして、ポート8787で配信します）。",
           "2つ目のターミナルでトンネルを開きます。<code>pnpm tunnel:cloudflare</code>（アカウント不要で、<code>https://…trycloudflare.com</code>が表示されます。毎回変わります）か、<code>pnpm tunnel:ngrok</code>（ngrokのアカウントを使います。<code>--url=&lt;your free static domain&gt;</code>を付けると、アドレスが変わりません）を使います。",
           "シリアルモニタでボードに伝えます。<code>relay wss://&lt;tunnel host&gt;</code>と入力します。アドレスが保存されて接続されます。そのあと<code>relay</code>と入力すると<code>online</code>と表示され、画面のリンクのドットの周りに青緑のリングが現れます。",
           "スマートフォンでWi-Fiをオフにして（モバイル通信にして）、トンネルのアドレスを開きます。キーでサインインして、表示やLEDを切り替えます。自宅の外からベンチを操作できています。",
@@ -212,7 +212,7 @@
       "配線は同じです（プッシュボタンは付けなくてもかまいません）。上のコマンドで書き込みます（Claudeに「go」と伝えても実行できます）。W1やW2で保存したWi-Fiネットワークを使います。",
       "<code>uv run pio device monitor</code>を開き、<code>city Hamburg</code>（Hamburgは自分の都市）と入力します。ボードが都市を検索して保存し、天気を取得します。",
       "<b>クリック</b>して、現在（動く空）、予報（次の24時間）、週間の順に画面を切り替えます。フッターには、各リクエストにかかった時間と、返ってきた答えの大きさが表示されます。",
-      "Macで、AIゲートウェイを起動します。<code>cd esp-labs/apps/ai-gateway</code>、<code>cp .env.example .env</code>（<code>LITELLM_MASTER_KEY</code>と、プロバイダーのキー、たとえば<code>ANTHROPIC_API_KEY</code>を設定します）、<code>uv sync</code>を実行し、そのあと<code>uv run --env-file .env litellm --config config.yaml --port 4000</code>を実行します。",
+      "Macで、AIゲートウェイを起動します。<code>cd firmware-src/apps/ai-gateway</code>、<code>cp .env.example .env</code>（<code>LITELLM_MASTER_KEY</code>と、プロバイダーのキー、たとえば<code>ANTHROPIC_API_KEY</code>を設定します）、<code>uv sync</code>を実行し、そのあと<code>uv run --env-file .env litellm --config config.yaml --port 4000</code>を実行します。",
       "モニタで、ゲートウェイの場所をボードに伝えます。<code>ai url http://&lt;your Mac's IP&gt;:4000</code>と<code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>を入力します。キーはここで入力し、チャットには入力しないでください。",
       "オラクルの画面に切り替えて、<b>ダブルクリック</b>します。モデルが今この瞬間についての俳句を書き、LEDの色を選びます。どの画面からでも、ボタンを長押しすると同じ動作になります。",
       "いろいろ質問してみます。<code>ask should I bike to work?</code>や<code>ask what should I build next?</code>などです。ボードは、あなたの天気とボードの状態を知っています。",

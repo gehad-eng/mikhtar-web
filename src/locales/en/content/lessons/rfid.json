@@ -840,7 +840,7 @@
   "R7": {
     "title": "Card manager",
     "heading": "Manage your cards from a React app",
-    "goal": "Its own firmware (rfid-lab-r7) turns the bench into a door you manage from a small React app (esp-labs/apps/door-app) over your Wi-Fi. The board keeps the card list in its flash and decides every tap itself; the card only brings its UID. From the app you add cards, name them, give them a role, block them, limit them to hours, an end date or a number of uses, copy one card's rules to another, replace a lost card, write a name label onto them, wipe the data the labs wrote, save a card's data and write it back or copy it onto another card, open the door remotely, switch on lockdown, and watch every tap live. Two simulated locks (the screen and the LED): the front door, for every role, and the admin room, for admin cards only; the one reader is mounted at one of them at a time.",
+    "goal": "Its own firmware (rfid-lab-r7) turns the bench into a door you manage from a small React app (firmware-src/apps/door-app) over your Wi-Fi. The board keeps the card list in its flash and decides every tap itself; the card only brings its UID. From the app you add cards, name them, give them a role, block them, limit them to hours, an end date or a number of uses, copy one card's rules to another, replace a lost card, write a name label onto them, wipe the data the labs wrote, save a card's data and write it back or copy it onto another card, open the door remotely, switch on lockdown, and watch every tap live. Two simulated locks (the screen and the LED): the front door, for every role, and the admin room, for admin cards only; the one reader is mounted at one of them at a time.",
     "goalLine": "Run your two tags as a small access system: one resident, one guest, and see each rule decide a tap.",
     "goalCheck": [
       "The app shows <b>live</b> and both tags are in the list: the white card as a resident, the key tag as a guest.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Flashes the door firmware. The first build copies the web libraries W2 already uses (ESPAsyncWebServer, AsyncTCP, ArduinoJson) into esp-labs/.pio.",
+        "does": "Flashes the door firmware. The first build copies the web libraries W2 already uses (ESPAsyncWebServer, AsyncTCP, ArduinoJson) into firmware-src/.pio.",
         "see": "The screen shows <b>DOOR door</b>, LOCKED, “0 cards in the list” and <code>http://bench.local</code> at the bottom once Wi-Fi joins.",
         "fix": "“no Wi-Fi saved: run W1 once”: R7 uses the network W1/W2 saved. Flash W1, <code>join</code>, then flash R7 again."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "Same wiring as R1. Flash <code>rfid-lab-r7</code>. The board needs the Wi-Fi network W1/W2 saved.",
-      "In the monitor: <code>token</code>. Copy it into <code>esp-labs/apps/door-app/.env</code> as <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> and <code>pnpm dev</code> in esp-labs/apps/door-app, open <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, a clock.",
+      "In the monitor: <code>token</code>. Copy it into <code>firmware-src/apps/door-app/.env</code> as <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> and <code>pnpm dev</code> in firmware-src/apps/door-app, open <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, chip B2h, a clock.",
       "Add the white card as a resident and the key tag as a guest. <b>Checkpoint:</b> both in the list, “opens now”.",
       "Tap both a few times: OPEN, the guest's uses going down, every tap in the log.",
       "Block the white card and tap it (DENIED · blocked), unblock it. Try the presets and lockdown, and watch the “Which rule decides?” panel agree.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Card friends",
     "heading": "A friend lives on every card",
-    "goal": "A lab for kids, built from R7's parts. Its own firmware (rfid-lab-r8) makes every card the home of a friend: a fox, a robot, a dragon, a penguin, an alien, a cat, a frog or a unicorn. Tap a card and its friend pops out on the board's screen with stars in its colours, and in 3D in a small React app (esp-labs/apps/friends-app), with its own move, sparkles, sky and tune. Card 1 and card 2 show different friends; tap both and they play together. A new card adds itself on its first tap, and you drag a friend onto it. The app has two tabs: Play for the kids, Setup for the grown-up (real or pretend board, reader health, the card list, sound, calm motion, day or night).",
+    "goal": "A lab for kids, built from R7's parts. Its own firmware (rfid-lab-r8) makes every card the home of a friend: a fox, a robot, a dragon, a penguin, an alien, a cat, a frog or a unicorn. Tap a card and its friend pops out on the board's screen with stars in its colours, and in 3D in a small React app (firmware-src/apps/friends-app), with its own move, sparkles, sky and tune. Card 1 and card 2 show different friends; tap both and they play together. A new card adds itself on its first tap, and you drag a friend onto it. The app has two tabs: Play for the kids, Setup for the grown-up (real or pretend board, reader health, the card list, sound, calm motion, day or night).",
     "goalLine": "Give the white card and the key tag a friend each, then tap them and watch both friends play.",
     "goalCheck": [
       "The app's Setup tab shows <b>live</b>, the reader chip B2h, and the card count going up as you tap new cards.",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "Same wiring as R1. Flash <code>rfid-lab-r8</code>. The board needs the Wi-Fi network W1/W2 saved.",
-      "In the monitor: <code>token</code>, into <code>esp-labs/apps/friends-app/.env</code> as <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> and <code>pnpm dev</code> in esp-labs/apps/friends-app, open <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup says live, chip B2h.",
+      "In the monitor: <code>token</code>, into <code>firmware-src/apps/friends-app/.env</code> as <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> and <code>pnpm dev</code> in firmware-src/apps/friends-app, open <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup says live, chip B2h.",
       "Tap the white card and the key tag once each. <b>Checkpoint:</b> two tiles in Play, each asking “Who lives here?”.",
       "Drag a friend onto each card. Watch the board's screen and the 3D stage together.",
       "Tap card 1, then card 2: two different friends play together. Poke one on the stage.",

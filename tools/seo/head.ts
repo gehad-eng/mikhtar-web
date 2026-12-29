@@ -90,7 +90,6 @@ export function headTags(site: Site): HtmlTagDescriptor[] {
     meta({ property: "og:locale", content: OG_LOCALE[APP_LOCALE] }),
 
     meta({ name: "twitter:card", content: "summary_large_image" }),
-    meta({ name: "twitter:creator", content: site.author.x }),
     meta({ name: "twitter:title", content: site.title }),
     meta({ name: "twitter:description", content: site.description }),
     meta({ name: "twitter:image", content: image }),

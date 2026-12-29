@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-// Where the esp-labs checkout keeps its PlatformIO projects and shared code:
+// Where the firmware source folder keeps its PlatformIO projects and shared code:
 //   labs/<lab>/platformio.ini + labs/<lab>/src, shared code in kit/include and kit/lib/<name>/src
 // The collector only walks includes; this module answers "which ini, which src, where else to look".
 

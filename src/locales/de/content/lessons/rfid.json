@@ -840,7 +840,7 @@
   "R7": {
     "title": "Kartenverwaltung",
     "heading": "Verwalte deine Karten mit einer React-App",
-    "goal": "Die eigene Firmware (rfid-lab-r7) macht aus der Bench eine Tür, die du über dein WLAN mit einer kleinen React-App (esp-labs/apps/door-app) verwaltest. Das Board hält die Kartenliste in seinem Flash und entscheidet jeden Tipp selbst; die Karte bringt nur ihre UID mit. In der App fügst du Karten hinzu, benennst sie, gibst ihnen eine Rolle, sperrst sie, begrenzt sie auf Uhrzeiten, ein Enddatum oder eine Zahl von Nutzungen, kopierst die Regeln einer Karte auf eine andere, ersetzt eine verlorene Karte, schreibst ein Namensetikett auf sie, löschst die Daten, die die Labs geschrieben haben, sicherst die Daten einer Karte und schreibst sie zurück oder kopierst sie auf eine andere Karte, öffnest die Tür aus der Ferne, schaltest den Lockdown ein und beobachtest jeden Tipp live. Zwei simulierte Schlösser (der Bildschirm und die LED): die Haustür für jede Rolle und der Admin-Raum nur für Admin-Karten; der eine Leser ist jeweils an einem davon montiert.",
+    "goal": "Die eigene Firmware (rfid-lab-r7) macht aus der Bench eine Tür, die du über dein WLAN mit einer kleinen React-App (firmware-src/apps/door-app) verwaltest. Das Board hält die Kartenliste in seinem Flash und entscheidet jeden Tipp selbst; die Karte bringt nur ihre UID mit. In der App fügst du Karten hinzu, benennst sie, gibst ihnen eine Rolle, sperrst sie, begrenzt sie auf Uhrzeiten, ein Enddatum oder eine Zahl von Nutzungen, kopierst die Regeln einer Karte auf eine andere, ersetzt eine verlorene Karte, schreibst ein Namensetikett auf sie, löschst die Daten, die die Labs geschrieben haben, sicherst die Daten einer Karte und schreibst sie zurück oder kopierst sie auf eine andere Karte, öffnest die Tür aus der Ferne, schaltest den Lockdown ein und beobachtest jeden Tipp live. Zwei simulierte Schlösser (der Bildschirm und die LED): die Haustür für jede Rolle und der Admin-Raum nur für Admin-Karten; der eine Leser ist jeweils an einem davon montiert.",
     "goalLine": "Betreib deine zwei Tags als kleines Zugangssystem: ein Bewohner, ein Gast, und sieh, wie jede Regel einen Tipp entscheidet.",
     "goalCheck": [
       "Die App zeigt <b>live</b>, und beide Tags stehen in der Liste: die weiße Karte als Bewohner, der Schlüsselanhänger als Gast.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Flasht die Tür-Firmware. Der erste Build kopiert die Web-Bibliotheken, die W2 schon nutzt (ESPAsyncWebServer, AsyncTCP, ArduinoJson), nach esp-labs/.pio.",
+        "does": "Flasht die Tür-Firmware. Der erste Build kopiert die Web-Bibliotheken, die W2 schon nutzt (ESPAsyncWebServer, AsyncTCP, ArduinoJson), nach firmware-src/.pio.",
         "see": "Der Bildschirm zeigt <b>DOOR door</b>, LOCKED, „0 cards in the list“ und unten <code>http://bench.local</code>, sobald das WLAN verbunden ist.",
         "fix": "„no Wi-Fi saved: run W1 once“: R7 nutzt das Netz, das W1/W2 gespeichert haben. Flash W1, <code>join</code>, dann flash R7 nochmal."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "Gleiche Verkabelung wie R1. Flash <code>rfid-lab-r7</code>. Das Board braucht das gespeicherte WLAN-Netz von W1/W2.",
-      "Im Monitor: <code>token</code>. Kopier es in <code>esp-labs/apps/door-app/.env</code> als <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> und <code>pnpm dev</code> in esp-labs/apps/door-app, öffne <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, Chip B2h, eine Uhr.",
+      "Im Monitor: <code>token</code>. Kopier es in <code>firmware-src/apps/door-app/.env</code> als <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> und <code>pnpm dev</code> in firmware-src/apps/door-app, öffne <code>http://localhost:5174</code>. <b>Checkpoint:</b> live, Chip B2h, eine Uhr.",
       "Füg die weiße Karte als Bewohner und den Schlüsselanhänger als Gast hinzu. <b>Checkpoint:</b> beide in der Liste, „opens now“.",
       "Tipp beide ein paarmal: OPEN, die Nutzungen des Gasts gehen runter, jeder Tipp steht im Log.",
       "Sperr die weiße Karte und tipp sie (DENIED · blocked), entsperr sie wieder. Probier die Vorlagen und den Lockdown und sieh, wie das Panel „Which rule decides?“ übereinstimmt.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Kartenfreunde",
     "heading": "Auf jeder Karte wohnt ein Freund",
-    "goal": "Ein Lab für Kinder, aus den Teilen von R7 gebaut. Die eigene Firmware (rfid-lab-r8) macht jede Karte zum Zuhause eines Freundes: ein Fuchs, ein Roboter, ein Drache, ein Pinguin, ein Alien, eine Katze, ein Frosch oder ein Einhorn. Tipp eine Karte, und ihr Freund springt auf dem Bildschirm des Boards heraus, mit Sternen in seinen Farben, und in 3D in einer kleinen React-App (esp-labs/apps/friends-app), mit eigenem Move, Glitzer, Himmel und Melodie. Karte 1 und Karte 2 zeigen verschiedene Freunde; tipp beide, und sie spielen zusammen. Eine neue Karte nimmt sich beim ersten Tipp selbst auf, und du ziehst einen Freund darauf. Die App hat zwei Tabs: Play für die Kinder, Setup für die Großen (echtes oder gespieltes Board, Zustand des Lesers, die Kartenliste, Sound, ruhige Bewegung, Tag oder Nacht).",
+    "goal": "Ein Lab für Kinder, aus den Teilen von R7 gebaut. Die eigene Firmware (rfid-lab-r8) macht jede Karte zum Zuhause eines Freundes: ein Fuchs, ein Roboter, ein Drache, ein Pinguin, ein Alien, eine Katze, ein Frosch oder ein Einhorn. Tipp eine Karte, und ihr Freund springt auf dem Bildschirm des Boards heraus, mit Sternen in seinen Farben, und in 3D in einer kleinen React-App (firmware-src/apps/friends-app), mit eigenem Move, Glitzer, Himmel und Melodie. Karte 1 und Karte 2 zeigen verschiedene Freunde; tipp beide, und sie spielen zusammen. Eine neue Karte nimmt sich beim ersten Tipp selbst auf, und du ziehst einen Freund darauf. Die App hat zwei Tabs: Play für die Kinder, Setup für die Großen (echtes oder gespieltes Board, Zustand des Lesers, die Kartenliste, Sound, ruhige Bewegung, Tag oder Nacht).",
     "goalLine": "Gib der weißen Karte und dem Schlüsselanhänger je einen Freund, dann tipp sie und sieh beiden Freunden beim Spielen zu.",
     "goalCheck": [
       "Der Setup-Tab der App zeigt <b>live</b>, den Leser-Chip B2h und den Kartenzähler, der beim Tippen neuer Karten hochgeht.",
@@ -1202,8 +1202,8 @@
     },
     "steps": [
       "Gleiche Verkabelung wie R1. Flash <code>rfid-lab-r8</code>. Das Board braucht das gespeicherte WLAN-Netz von W1/W2.",
-      "Im Monitor: <code>token</code>, in <code>esp-labs/apps/friends-app/.env</code> als <code>BENCH_TOKEN=</code>.",
-      "<code>pnpm install</code> und <code>pnpm dev</code> in esp-labs/apps/friends-app, öffne <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup sagt live, Chip B2h.",
+      "Im Monitor: <code>token</code>, in <code>firmware-src/apps/friends-app/.env</code> als <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> und <code>pnpm dev</code> in firmware-src/apps/friends-app, öffne <code>http://localhost:5175</code>. <b>Checkpoint:</b> Setup sagt live, Chip B2h.",
       "Tipp die weiße Karte und den Schlüsselanhänger je einmal. <b>Checkpoint:</b> zwei Kacheln in Play, die beide „Who lives here?“ fragen.",
       "Zieh einen Freund auf jede Karte. Beobachte den Bildschirm des Boards und die 3D-Bühne zusammen.",
       "Tipp Karte 1, dann Karte 2: Zwei verschiedene Freunde spielen zusammen. Stups einen auf der Bühne an.",

@@ -840,7 +840,7 @@
   "R7": {
     "title": "Kart yöneticisi",
     "heading": "Kartlarını bir React uygulamasıyla yönet",
-    "goal": "Kendi yazılımı (rfid-lab-r7) tezgâhı, Wi-Fi üzerinden küçük bir React uygulamasıyla (esp-labs/apps/door-app) yönettiğin bir kapıya çevirir. Geliştirme kartı kart listesini kendi flash belleğinde tutar ve her okutmaya kendisi karar verir. Kart yalnızca UID'sini getirir. Uygulamadan kart eklersin, adlandırırsın, rol verirsin, engellersin ve saatlerle, bitiş tarihiyle ya da kullanım sayısıyla sınırlarsın. Bir kartın kurallarını başka bir karta kopyalar, kaybolan kartı değiştirir, kartlara ad etiketi yazarsın. Deneylerin yazdığı verileri silersin. Bir kartın verisini kaydeder, geri yazar ya da başka bir karta kopyalarsın. Kapıyı uzaktan açar, kilit modunu açar ve her okutmayı canlı izlersin. İki simüle kilit var, ekran ve LED: Her rol için ön kapı ve yalnızca yönetici kartları için yönetici odası. Tek okuyucu bir seferde bunlardan birine takılır.",
+    "goal": "Kendi yazılımı (rfid-lab-r7) tezgâhı, Wi-Fi üzerinden küçük bir React uygulamasıyla (firmware-src/apps/door-app) yönettiğin bir kapıya çevirir. Geliştirme kartı kart listesini kendi flash belleğinde tutar ve her okutmaya kendisi karar verir. Kart yalnızca UID'sini getirir. Uygulamadan kart eklersin, adlandırırsın, rol verirsin, engellersin ve saatlerle, bitiş tarihiyle ya da kullanım sayısıyla sınırlarsın. Bir kartın kurallarını başka bir karta kopyalar, kaybolan kartı değiştirir, kartlara ad etiketi yazarsın. Deneylerin yazdığı verileri silersin. Bir kartın verisini kaydeder, geri yazar ya da başka bir karta kopyalarsın. Kapıyı uzaktan açar, kilit modunu açar ve her okutmayı canlı izlersin. İki simüle kilit var, ekran ve LED: Her rol için ön kapı ve yalnızca yönetici kartları için yönetici odası. Tek okuyucu bir seferde bunlardan birine takılır.",
     "goalLine": "İki RFID etiketini küçük bir erişim sistemi gibi çalıştır: bir sakin, bir misafir. Her kuralın bir okutmaya nasıl karar verdiğini gör.",
     "goalCheck": [
       "Uygulama <b>live</b> gösterir ve iki etiket de listededir: Beyaz kart sakin olarak, anahtar etiketi misafir olarak.",
@@ -918,7 +918,7 @@
     },
     "commands": {
       "0": {
-        "does": "Kapı yazılımını yükler. İlk derleme, W2'nin zaten kullandığı web kütüphanelerini (ESPAsyncWebServer, AsyncTCP, ArduinoJson) esp-labs/.pio içine kopyalar.",
+        "does": "Kapı yazılımını yükler. İlk derleme, W2'nin zaten kullandığı web kütüphanelerini (ESPAsyncWebServer, AsyncTCP, ArduinoJson) firmware-src/.pio içine kopyalar.",
         "see": "Ekranda <b>DOOR door</b>, LOCKED, “0 cards in the list” yazar. Wi-Fi bağlanınca alt kısımda <code>http://bench.local</code> görünür.",
         "fix": "“no Wi-Fi saved: run W1 once”: R7, W1 ve W2'nin kaydettiği ağı kullanır. W1'i yükle, <code>join</code> yaz, sonra R7'yi yeniden yükle."
       },
@@ -1054,8 +1054,8 @@
     },
     "steps": [
       "R1 ile aynı bağlantı. <code>rfid-lab-r7</code> yazılımını yükle. Geliştirme kartının kayıtlı W1/W2 Wi-Fi ağına ihtiyacı var.",
-      "Monitörde <code>token</code> yaz. Kopyala ve <code>esp-labs/apps/door-app/.env</code> dosyasına <code>BENCH_TOKEN=</code> olarak yapıştır.",
-      "esp-labs/apps/door-app klasöründe <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır, sonra <code>http://localhost:5174</code> adresini aç. <b>Kontrol noktası:</b> live, çip B2h, bir saat.",
+      "Monitörde <code>token</code> yaz. Kopyala ve <code>firmware-src/apps/door-app/.env</code> dosyasına <code>BENCH_TOKEN=</code> olarak yapıştır.",
+      "firmware-src/apps/door-app klasöründe <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır, sonra <code>http://localhost:5174</code> adresini aç. <b>Kontrol noktası:</b> live, çip B2h, bir saat.",
       "Beyaz kartı sakin, anahtar etiketini misafir olarak ekle. <b>Kontrol noktası:</b> ikisi de listede, “opens now”.",
       "İkisini birkaç kez okut: OPEN çıkar, misafirin kullanım hakkı azalır, her okutma günlüğe düşer.",
       "Beyaz kartı engelle ve okut (DENIED · blocked), sonra engelini kaldır. Hazır ayarları ve kilit modunu dene. “Hangi kural karar veriyor?” panelinin sonucu nasıl onayladığını izle.",
@@ -1068,7 +1068,7 @@
   "R8": {
     "title": "Kart dostları",
     "heading": "Her kartta bir dost yaşar",
-    "goal": "Çocuklar için bir deney, R7'nin parçalarından yapıldı. Kendi yazılımı (rfid-lab-r8), her kartı bir dostun evine çevirir: bir tilki, bir robot, bir ejderha, bir penguen, bir uzaylı, bir kedi, bir kurbağa ya da bir tek boynuzlu at. Bir kartı okut, dostu geliştirme kartının ekranında kendi renklerinde yıldızlarla fırlasın. Aynı dost, küçük bir React uygulamasında (esp-labs/apps/friends-app) 3B olarak da çıkar. Kendi hareketi, parıltıları, gökyüzü ve melodisi vardır. Kart 1 ve kart 2 farklı dostlar gösterir. İkisini de okutursan birlikte oynarlar. Yeni bir kart ilk okutmasında kendini ekler, sen de bir dostu üstüne sürüklersin. Uygulamada iki sekme var: Çocuklar için Play, büyükler için Setup (gerçek ya da simüle geliştirme kartı, okuyucunun sağlığı, kart listesi, ses, sakin hareket, gündüz ya da gece).",
+    "goal": "Çocuklar için bir deney, R7'nin parçalarından yapıldı. Kendi yazılımı (rfid-lab-r8), her kartı bir dostun evine çevirir: bir tilki, bir robot, bir ejderha, bir penguen, bir uzaylı, bir kedi, bir kurbağa ya da bir tek boynuzlu at. Bir kartı okut, dostu geliştirme kartının ekranında kendi renklerinde yıldızlarla fırlasın. Aynı dost, küçük bir React uygulamasında (firmware-src/apps/friends-app) 3B olarak da çıkar. Kendi hareketi, parıltıları, gökyüzü ve melodisi vardır. Kart 1 ve kart 2 farklı dostlar gösterir. İkisini de okutursan birlikte oynarlar. Yeni bir kart ilk okutmasında kendini ekler, sen de bir dostu üstüne sürüklersin. Uygulamada iki sekme var: Çocuklar için Play, büyükler için Setup (gerçek ya da simüle geliştirme kartı, okuyucunun sağlığı, kart listesi, ses, sakin hareket, gündüz ya da gece).",
     "goalLine": "Beyaz karta ve anahtar etiketine birer dost ver, sonra okut ve iki dostun oynayışını izle.",
     "goalCheck": [
       "Uygulamanın Setup sekmesi <b>live</b> ve okuyucu çipi B2h gösterir. Yeni kartları okuttukça kart sayısı artar.",
@@ -1146,8 +1146,8 @@
     },
     "steps": [
       "R1 ile aynı bağlantı. <code>rfid-lab-r8</code> yazılımını yükle. Geliştirme kartının kayıtlı W1/W2 Wi-Fi ağına ihtiyacı var.",
-      "Monitörde <code>token</code> yaz. Kopyala ve <code>esp-labs/apps/friends-app/.env</code> dosyasına <code>BENCH_TOKEN=</code> olarak yapıştır.",
-      "esp-labs/apps/friends-app klasöründe <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır, sonra <code>http://localhost:5175</code> adresini aç. <b>Kontrol noktası:</b> Setup, live yazar ve çip B2h gösterir.",
+      "Monitörde <code>token</code> yaz. Kopyala ve <code>firmware-src/apps/friends-app/.env</code> dosyasına <code>BENCH_TOKEN=</code> olarak yapıştır.",
+      "firmware-src/apps/friends-app klasöründe <code>pnpm install</code> ve <code>pnpm dev</code> çalıştır, sonra <code>http://localhost:5175</code> adresini aç. <b>Kontrol noktası:</b> Setup, live yazar ve çip B2h gösterir.",
       "Beyaz kartı ve anahtar etiketini birer kez okut. <b>Kontrol noktası:</b> Play'de iki kutucuk var, her biri “Who lives here?” diye sorar.",
       "Her karta bir dost sürükle. Geliştirme kartının ekranını ve 3B sahneyi birlikte izle.",
       "Önce kart 1'i, sonra kart 2'yi okut: İki farklı dost birlikte oynar. Sahnedeki birini dürt.",

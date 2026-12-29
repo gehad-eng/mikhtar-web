@@ -14,7 +14,7 @@ export const introLessons = [
     learn: ["USB-C data vs charge cable", "COM vs native USB port", "serial ports", "boot mode"],
     pins: [],
     usb: true,
-    cmd: "cd esp-labs && uv sync && uv run pio device list",
+    cmd: "cd firmware-src && uv sync && uv run pio device list",
     steps: [
       "Plug a <b>data</b> USB-C cable into the port labelled <code>COM</code> (or <code>UART</code>).",
       "Check that a red power LED comes on.",

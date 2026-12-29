@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { labDirOfCommand, labSourceUrl } from "./lab-source";
 
-const BASE = "https://github.com/agharsallah/esp-labs/tree/main/labs/";
+const BASE = "https://github.com/gehad-eng/mikhtar-web/tree/main/firmware-src/labs/";
 
 describe("labSourceUrl", () => {
   it("points at the folder the command builds", () => {
@@ -17,7 +17,7 @@ describe("labSourceUrl", () => {
   });
 
   it("gives nothing for a lesson that sets up tools and builds no lab", () => {
-    expect(labSourceUrl(BASE, "cd esp-labs && uv sync && uv run pio device list")).toBeUndefined();
+    expect(labSourceUrl(BASE, "cd firmware-src && uv sync && uv run pio device list")).toBeUndefined();
     expect(labSourceUrl(BASE, "")).toBeUndefined();
   });
 });
