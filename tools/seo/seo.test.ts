@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "../../src/i18n/locales.ts";
+import { APP_LOCALE } from "../../src/i18n/locales.ts";
 import { headTags, languageAddresses, robotsTxt, sitemapXml, structuredData, webManifest } from "./head.ts";
 import { SITE, siteUrl } from "./site.ts";
 
@@ -12,11 +12,12 @@ const attr = (name: string, value: string) =>
   headTags(site).filter((t) => t.attrs?.[name] === value);
 
 describe("site facts", () => {
-  it("say what the English catalogue says, so the page and its metadata agree", () => {
-    const common = JSON.parse(readFileSync(join(ROOT, "src/locales/en/common.json"), "utf8")) as {
-      app: { description: string };
+  it("say what the Arabic catalogue says, so the page and its metadata agree", () => {
+    const common = JSON.parse(readFileSync(join(ROOT, "src/locales/ar/common.json"), "utf8")) as {
+      app: { title: string; description: string };
       titles: { home: string };
     };
+    expect(SITE.name).toBe(common.app.title);
     expect(SITE.description).toBe(common.app.description);
     expect(SITE.title).toBe(common.titles.home);
   });
@@ -45,11 +46,21 @@ describe("headTags", () => {
     expect(attr("property", "og:url")[0]?.attrs?.content).toBe(site.url);
   });
 
-  it("lists every language once, plus the default", () => {
+  it("lists Arabic once, plus the default, and declares no other locale", () => {
     const alternates = attr("rel", "alternate");
-    expect(alternates).toHaveLength(LOCALES.length + 1);
-    expect(alternates.map((t) => t.attrs?.hreflang)).toContain("x-default");
-    expect(attr("property", "og:locale:alternate")).toHaveLength(LOCALES.length - 1);
+    expect(alternates).toHaveLength(2);
+    expect(alternates.map((t) => t.attrs?.hreflang)).toEqual(["ar", "x-default"]);
+    expect(alternates.every((t) => t.attrs?.href === site.url)).toBe(true);
+    expect(attr("property", "og:locale").map((t) => t.attrs?.content)).toEqual(["ar_AR"]);
+    expect(attr("property", "og:locale:alternate")).toHaveLength(0);
+  });
+
+  it("describes the guide in Arabic and its language in RTL", () => {
+    expect(attr("name", "description").map((t) => t.attrs?.content)).toEqual([SITE.description]);
+    expect(webManifest(site)).toMatchObject({ lang: "ar", dir: "rtl", name: SITE.name });
+    const text = JSON.stringify(structuredData(site));
+    expect(text).toContain('"inLanguage":["ar"]');
+    expect(text).not.toContain("en_US");
   });
 
   it("embeds structured data that cannot close its script tag", () => {
@@ -62,11 +73,11 @@ describe("headTags", () => {
 });
 
 describe("languageAddresses", () => {
-  it("gives the source language the bare address and each other one ?lang=", () => {
+  it("gives the Arabic app the bare address, with no ?lang parameter", () => {
     const addresses = languageAddresses(site);
-    expect(addresses[0]).toEqual({ hreflang: "en", href: "https://guide.example/esp/" });
-    expect(addresses).toContainEqual({ hreflang: "zh-Hant", href: "https://guide.example/esp/?lang=zh-TW" });
-    expect(new Set(addresses.map((a) => a.href)).size).toBe(LOCALES.length);
+    expect(APP_LOCALE).toBe("ar");
+    expect(addresses).toEqual([{ hreflang: "ar", href: "https://guide.example/esp/" }]);
+    expect(addresses.every((a) => !a.href.includes("?lang="))).toBe(true);
   });
 });
 
@@ -75,10 +86,13 @@ describe("robots.txt and sitemap.xml", () => {
     expect(robotsTxt(site)).toContain("Sitemap: https://guide.example/esp/sitemap.xml");
   });
 
-  it("the sitemap lists every language, each with all the alternates", () => {
+  it("the sitemap lists only the Arabic page, with its own language and the default alternate", () => {
     const xml = sitemapXml(site, "2026-11-18");
-    expect(xml.match(/<url>/g)).toHaveLength(LOCALES.length);
-    expect(xml.match(/<xhtml:link /g)).toHaveLength(LOCALES.length * (LOCALES.length + 1));
+    expect(xml.match(/<url>/g)).toHaveLength(1);
+    expect(xml.match(/<xhtml:link /g)).toHaveLength(2);
+    expect(xml).toContain('hreflang="ar"');
+    expect(xml).toContain('hreflang="x-default"');
+    expect(xml).not.toContain("?lang=");
     expect(xml).toContain("<lastmod>2026-11-18</lastmod>");
     expect(sitemapXml({ ...site, url: "https://a.dev/?x=1&y=2" }, "2026-11-18")).not.toMatch(/&(?!amp;)/);
   });

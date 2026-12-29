@@ -33,4 +33,18 @@ describe("applyHead", () => {
     expect(canonicals()).toHaveLength(1);
     expect(canonicals()[0]?.href).toBe("https://x.dev/guide/");
   });
+
+  it("points the Arabic page at the bare address without ?lang", () => {
+    applyHead(document, {
+      locale: "ar",
+      description: "تعلم برمجة وتركيب دوائر ESP32-S3 عملياً من الصفر داخل المتصفح.",
+      href: "https://x.dev/?lang=fr#/lessons/02?lang=fr",
+    });
+
+    expect(descriptions()[0]?.getAttribute("content")).toBe(
+      "تعلم برمجة وتركيب دوائر ESP32-S3 عملياً من الصفر داخل المتصفح.",
+    );
+    expect(canonicals()).toHaveLength(1);
+    expect(canonicals()[0]?.href).toBe("https://x.dev/");
+  });
 });

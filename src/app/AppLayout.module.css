@@ -62,33 +62,21 @@
   margin-inline-end: auto;
 }
 .mark {
-  display: grid;
-  place-items: center;
+  flex: none;
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: var(--pcb);
-  color: var(--pad);
-  box-shadow: inset 0 0 0 2px var(--pcb-edge);
-}
-.eyebrow {
-  display: block;
-  font: 600 10.5px var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 .name {
   display: block;
   font-family: var(--font-display);
-  font-stretch: 125%;
   font-weight: 800;
   font-size: 19px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: normal;
 }
 .part {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 /* The about and language buttons, kept together when the bar wraps. */
 .tools {
@@ -110,7 +98,7 @@
   gap: 6px;
   min-height: 36px;
   padding: 0 12px;
-  font: 600 13px var(--font-mono);
+  font: 600 13px var(--font-body);
   color: var(--muted);
   text-decoration: none;
   border-radius: 999px;
@@ -143,9 +131,6 @@
   .sections a {
     padding: 0 10px;
   }
-  .eyebrow {
-    display: none;
-  }
   .name {
     font-size: 16px;
   }
@@ -167,8 +152,31 @@
     gap: 20px;
   }
 }
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.attribution {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.attribution::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: var(--copper-strong);
+  vertical-align: middle;
+}
 .foot {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--muted);
   margin: 0;
@@ -178,15 +186,15 @@
 .newBadge {
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
-  font: 700 10px var(--font-mono);
+  font: 700 10px var(--font-body);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .sections a[aria-current] .newBadge {
   background: var(--copper-soft);
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 @media (max-width: 559px) {
   .sections a {

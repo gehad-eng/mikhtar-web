@@ -46,7 +46,7 @@
 }
 .number strong {
   font: 800 26px var(--font-display);
-  color: var(--copper);
+  color: var(--copper-strong);
   font-variant-numeric: tabular-nums;
 }
 .layerCard {

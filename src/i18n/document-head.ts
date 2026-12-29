@@ -3,7 +3,7 @@ import { localeHref } from "./url-locale";
 
 // What the page tells search engines about the language on screen: the description in that
 // language, and the address that serves it (rel=canonical, matching the hreflang alternates that
-// tools/seo writes into index.html). index.html carries the English description for crawlers
+// tools/seo writes into index.html). index.html carries the Arabic description for crawlers
 // that do not run scripts.
 
 type HeadTag = { meta: HTMLMetaElement; link: HTMLLinkElement };

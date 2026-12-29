@@ -22,14 +22,20 @@
   color: var(--term-dim);
   font-size: 11.5px;
 }
-.bar span:first-child {
+.title {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.baud {
+  flex: none;
+  white-space: nowrap;
+}
 .out {
   height: 230px;
+  direction: ltr;
+  text-align: left;
   overflow: auto;
   padding: 10px 12px;
   white-space: pre;
@@ -68,6 +74,8 @@
 .input input {
   flex: 1;
   min-width: 0;
+  direction: ltr;
+  text-align: left;
   background: transparent;
   border: 0;
   color: var(--term-ink);
@@ -80,6 +88,14 @@
   .input input {
     font-size: inherit;
   }
+}
+.input input::placeholder {
+  /* The field is LTR for typed commands; its Arabic hint resolves its own RTL direction. */
+  direction: rtl;
+  unicode-bidi: plaintext;
+  font-family: var(--font-body);
+  opacity: 1;
+  color: var(--term-dim);
 }
 .input input:focus-visible {
   outline-offset: -2px;

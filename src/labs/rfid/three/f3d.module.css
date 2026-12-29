@@ -82,7 +82,7 @@
   background: var(--surface);
 }
 .bitstrip span.now {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   color: var(--ink);
   background: var(--copper-soft);
 }

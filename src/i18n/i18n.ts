@@ -2,16 +2,15 @@ import i18next, { type BackendModule, type ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { createLogger } from "@/lib/logger";
 import { applyHead } from "./document-head";
-import { browserLanguages, localeChoiceStore } from "./locale-store";
-import { isLocale, LOCALE_INFO, type Locale, LOCALES, resolveLocale, SOURCE_LOCALE } from "./locales";
+import { APP_LOCALE, isLocale, LOCALE_INFO, type Locale, LOCALES, SOURCE_LOCALE } from "./locales";
 import { CORE_NAMESPACES, DEFAULT_NAMESPACE } from "./namespaces";
-import { localeInUrl } from "./url-locale";
 
 const log = createLogger("i18n");
 
-// Every interface catalogue is its own chunk: a reader downloads only their language, and only
-// the namespaces on screen. A namespace a language has not translated yet resolves to nothing,
-// so its keys fall back to English one by one.
+// Every interface catalogue is its own chunk: a reader downloads only the language that runs,
+// and only the namespaces on screen. A namespace Arabic has not translated yet resolves to
+// nothing, so its keys fall back to English one by one. The other locale folders stay in the
+// repository as translation sources and are never selected by the running app.
 const CATALOGUES = import.meta.glob<ResourceKey>("../locales/*/*.json", { import: "default" });
 
 const lazyCatalogues: BackendModule = {
@@ -32,7 +31,7 @@ export const i18n = i18next.createInstance();
 /** The language on screen now. */
 export const currentLocale = (): Locale => {
   const language = i18n.resolvedLanguage ?? i18n.language;
-  return isLocale(language) ? language : SOURCE_LOCALE;
+  return isLocale(language) ? language : APP_LOCALE;
 };
 
 /**
@@ -53,14 +52,11 @@ function applyToDocument(locale: Locale): void {
 }
 
 /**
- * Loads the reader's language before the first paint, then follows their choice. The language
- * is, in order: the URL's ?lang=, the reader's saved choice, the browser's languages, English.
+ * Loads Arabic before the first paint. The app is Arabic-only: the browser's languages, a saved
+ * choice and an old shared link's ?lang= are deliberately ignored. The optional locale exists
+ * only so unit tests written against the English source can keep querying it verbatim.
  */
-export async function initI18n(): Promise<void> {
-  // A link that names a language (?lang=fr) opens in it, and the reader keeps it.
-  const linked = localeInUrl(location.href);
-  if (linked) localeChoiceStore.set(linked);
-  const target = () => resolveLocale(localeChoiceStore.get(), browserLanguages());
+export async function initI18n(locale: Locale = APP_LOCALE): Promise<void> {
   i18n.on("languageChanged", (language) => {
     if (isLocale(language)) applyToDocument(language);
   });
@@ -71,7 +67,7 @@ export async function initI18n(): Promise<void> {
     .use(lazyCatalogues)
     .use(initReactI18next)
     .init({
-      lng: target(),
+      lng: locale,
       fallbackLng: SOURCE_LOCALE,
       supportedLngs: LOCALES,
       load: "currentOnly",
@@ -82,11 +78,4 @@ export async function initI18n(): Promise<void> {
       returnNull: false,
       react: { useSuspense: true },
     });
-  localeChoiceStore.subscribe(() => {
-    const next = target();
-    if (next !== currentLocale()) {
-      log.info("language changed", { locale: next });
-      void i18n.changeLanguage(next);
-    }
-  });
 }

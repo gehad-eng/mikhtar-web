@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { createHashRouter, data, redirect } from "react-router";
-import { syncLocaleWithUrl } from "./locale-url";
 import { AppLayout } from "./AppLayout";
 import { queryClient } from "./query-client";
 import { RouteError } from "./RouteError";
@@ -82,6 +81,3 @@ export const router = createHashRouter([
     ],
   },
 ]);
-
-// Every URL carries the language on screen (?lang=), so a copied link opens in it.
-syncLocaleWithUrl(router);

@@ -120,7 +120,7 @@
   cursor: pointer;
 }
 .iconButton:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .iconButton:focus-visible,
 .textButton:focus-visible,
@@ -162,7 +162,7 @@
   overflow-wrap: anywhere;
 }
 .trailLink:hover {
-  color: var(--copper);
+  color: var(--copper-strong);
   text-decoration: underline;
 }
 .titleRow {
@@ -183,7 +183,7 @@
 .secNum {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 
 /* Scrolling body at a reading measure */
@@ -242,7 +242,7 @@
   background: none;
   font: inherit;
   font-weight: 700;
-  color: var(--copper);
+  color: var(--copper-strong);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -278,10 +278,10 @@
 }
 .stat:hover,
 .warnCard:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .stat > svg {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .statValue {
   font: 700 16px var(--font-mono);
@@ -444,12 +444,12 @@ tr.highlight {
 }
 .pin:hover,
 .block:hover {
-  border-color: var(--copper);
-  color: var(--copper);
+  border-color: var(--copper-strong);
+  color: var(--copper-strong);
 }
 .link,
 .xref {
-  color: var(--copper);
+  color: var(--copper-strong);
   text-underline-offset: 2px;
 }
 .xref {
@@ -500,7 +500,7 @@ tr.highlight {
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .details[open] > summary {
   margin-block-end: 8px;
@@ -634,7 +634,7 @@ tr.highlight {
 }
 .childLink:hover {
   background: var(--surface);
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .pager {
   display: grid;
@@ -655,7 +655,7 @@ tr.highlight {
   overflow-wrap: anywhere;
 }
 .pageLink:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .pageNext {
   text-align: end;
@@ -689,8 +689,8 @@ tr.highlight {
 }
 .primary {
   border: 0;
-  background: var(--copper);
-  color: var(--bg);
+  background: var(--copper-strong);
+  color: var(--surface);
 }
 .secondary {
   border: 1px solid var(--line);

@@ -19,7 +19,7 @@
 }
 .toggle {
   font: 600 11.5px var(--font-mono);
-  color: var(--copper);
+  color: var(--copper-strong);
   background: none;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -28,7 +28,7 @@
   cursor: pointer;
 }
 .toggle:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 
 .tableWrap {

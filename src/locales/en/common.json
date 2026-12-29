@@ -22,6 +22,7 @@
       "settings": "Settings"
     },
     "footnote": "Pin layout follows the Espressif DevKitC-1 v1.0. Clones are nearly identical, but the labels printed on your board always win. Your ticks are saved in this browser only.",
+    "attribution": "Mikhtar — built on the open-source esp-labs-web project (MIT licence)",
     "partsLink": "The parts library",
     "new": "New"
   },
@@ -160,6 +161,7 @@
     "terminal": {
       "label": "Simulated serial monitor",
       "placeholder": "type a command, press Enter",
+      "baud": "115200 baud",
       "command": "Command"
     },
     "stage": {

@@ -1,24 +1,24 @@
 import type { HtmlTagDescriptor } from "vite";
 import type { ManifestOptions } from "vite-plugin-pwa";
-import { LOCALE_INFO, LOCALES, SOURCE_LOCALE } from "../../src/i18n/locales.ts";
+import { APP_LOCALE, LOCALE_INFO } from "../../src/i18n/locales.ts";
 import { localeHref } from "../../src/i18n/url-locale.ts";
 import { OG_LOCALE, type Site } from "./site.ts";
 
 // Pure builders for what index.html, robots.txt, sitemap.xml and the web app manifest say about
-// the guide. Every language has its own address (?lang=xx, read before the hash), so each one is
-// listed as an hreflang alternate and in the sitemap; the bare address is English and the default.
+// the guide. It runs in Arabic only at the bare production address, so Arabic is the one
+// hreflang alternate, the Open Graph locale and the language of the structured data.
 
 const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "meta", attrs, injectTo: "head" });
 const link = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "link", attrs, injectTo: "head" });
 
-/** Every language's address, the source language first. */
+/** The one language's address: the Arabic app at the bare URL, with no ?lang= parameter. */
 export function languageAddresses(site: Site): { hreflang: string; href: string }[] {
-  return LOCALES.map((locale) => ({ hreflang: LOCALE_INFO[locale].tag, href: localeHref(site.url, locale) }));
+  return [{ hreflang: LOCALE_INFO[APP_LOCALE].tag, href: localeHref(site.url, APP_LOCALE) }];
 }
 
 /** schema.org facts: the site, the guide as a free learning resource, and its author. */
 export function structuredData(site: Site): object {
-  const languages = LOCALES.map((locale) => LOCALE_INFO[locale].tag);
+  const languages = [LOCALE_INFO[APP_LOCALE].tag];
   const author = { "@id": `${site.url}#author` };
   return {
     "@context": "https://schema.org",
@@ -87,10 +87,7 @@ export function headTags(site: Site): HtmlTagDescriptor[] {
     meta({ property: "og:image:width", content: String(site.image.width) }),
     meta({ property: "og:image:height", content: String(site.image.height) }),
     meta({ property: "og:image:alt", content: site.image.alt }),
-    meta({ property: "og:locale", content: OG_LOCALE[SOURCE_LOCALE] }),
-    ...LOCALES.filter((l) => l !== SOURCE_LOCALE).map((l) =>
-      meta({ property: "og:locale:alternate", content: OG_LOCALE[l] }),
-    ),
+    meta({ property: "og:locale", content: OG_LOCALE[APP_LOCALE] }),
 
     meta({ name: "twitter:card", content: "summary_large_image" }),
     meta({ name: "twitter:creator", content: site.author.x }),
@@ -119,7 +116,7 @@ export function robotsTxt(site: Site): string {
 const escapeXml = (text: string) =>
   text.replace(/[<>&"']/g, (c) => `&${{ "<": "lt", ">": "gt", "&": "amp", '"': "quot", "'": "apos" }[c] ?? ""};`);
 
-/** One entry per language's address, each listing all the others (Google's hreflang sitemap form). */
+/** The single Arabic address, linked to itself and x-default (Google's hreflang sitemap form). */
 export function sitemapXml(site: Site, lastmod: string): string {
   const addresses = languageAddresses(site);
   const alternates = [...addresses, { hreflang: "x-default", href: site.url }]
@@ -142,8 +139,8 @@ export function webManifest(site: Site): Partial<ManifestOptions> {
     name: site.name,
     short_name: site.shortName,
     description: site.description,
-    lang: LOCALE_INFO[SOURCE_LOCALE].tag,
-    dir: "ltr",
+    lang: LOCALE_INFO[APP_LOCALE].tag,
+    dir: LOCALE_INFO[APP_LOCALE].dir,
     start_url: "./",
     scope: "./",
     display: "standalone",

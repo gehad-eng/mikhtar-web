@@ -1,22 +1,28 @@
 <!doctype html>
 <!-- The link preview (public/og-image.png), 1200 × 630. Rendered by tools/seo/render-art.ts. -->
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=block"
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600&display=block"
     />
     <style>
-      /* The board tokens of src/styles/tokens.css, the same in both themes. */
+      /* The new Arabic palette: deep navy, teal mark and amber accents (src/styles/tokens.css). */
       :root {
-        --pcb: #14201c;
-        --pcb-edge: #2a3a34;
-        --silk: #e9efe9;
-        --silk-dim: #8fa39a;
-        --pad: #d4a24a;
+        --bg: #0b1120;
+        --surface: #111827;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --teal: #2dd4bf;
+        --teal-deep: #0f766e;
+        --amber: #fbbf24;
+        --line: #27344a;
+      }
+      * {
+        box-sizing: border-box;
       }
       html,
       body {
@@ -24,132 +30,199 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: var(--pcb);
+        background: var(--bg);
       }
       .card {
         position: relative;
         width: 1200px;
         height: 630px;
-        box-sizing: border-box;
-        padding: 72px 80px;
+        padding: 58px 72px 54px;
         display: flex;
         flex-direction: column;
-        color: var(--silk);
-        font-family: Archivo, system-ui, sans-serif;
+        align-items: flex-start;
+        color: var(--ink);
+        font-family: Tajawal, "Segoe UI", system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 12% 15%, rgb(13 148 136 / 0.28), transparent 46%),
+          radial-gradient(circle at 92% 92%, rgb(217 119 6 / 0.14), transparent 40%),
+          var(--bg);
+        overflow: hidden;
       }
       .traces {
         position: absolute;
         inset: 0;
+        width: 1200px;
+        height: 630px;
       }
-      .eyebrow {
+      .top {
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 14px;
-        font: 600 22px "IBM Plex Mono", monospace;
-        letter-spacing: 0.08em;
-        color: var(--silk-dim);
+        gap: 18px;
       }
       .mark {
-        width: 52px;
-        height: 52px;
+        width: 86px;
+        height: 86px;
+        border-radius: 22px;
+        box-shadow: 0 14px 36px rgb(13 148 136 / 0.38);
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .name {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+      .name b {
+        font-weight: 800;
+        color: var(--teal);
+      }
+      .sub {
+        font-size: 23px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .pill {
+        margin-inline-start: 10px;
+        font: 600 16px "IBM Plex Mono", ui-monospace, monospace;
+        direction: ltr;
+        color: var(--amber);
+        border: 1px solid rgb(251 191 36 / 0.36);
+        background: rgb(251 191 36 / 0.08);
+        border-radius: 999px;
+        padding: 6px 16px;
       }
       h1 {
-        margin: 34px 0 0;
-        font-size: 84px;
+        position: relative;
+        margin: 32px 0 0;
+        font-size: 68px;
         font-weight: 800;
-        font-stretch: 112%;
-        line-height: 0.98;
-        letter-spacing: -0.02em;
+        line-height: 1.24;
+        letter-spacing: normal;
       }
       h1 span {
-        color: var(--pad);
+        color: var(--teal);
       }
       .tagline {
-        margin: 24px 0 0;
-        font-size: 30px;
+        position: relative;
+        margin: 12px 0 0;
+        font-size: 28px;
         font-weight: 500;
-        font-stretch: 92%;
-        color: var(--silk);
-        opacity: 0.86;
+        line-height: 1.6;
+        color: #cbd5e1;
       }
-      ul {
+      .features {
+        position: relative;
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        max-width: 720px;
+        gap: 12px;
         margin: auto 0 0;
         padding: 0;
         list-style: none;
       }
       li {
-        padding: 8px 14px;
-        border: 2px solid var(--pcb-edge);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 18px;
+        border: 1px solid var(--line);
         border-radius: 999px;
-        font: 500 18px "IBM Plex Mono", monospace;
-        color: var(--silk);
-        background: rgb(20 32 28 / 0.85);
+        background: rgb(17 24 39 / 0.92);
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      li::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        flex: none;
+      }
+      li:nth-child(2)::before {
+        background: var(--amber);
+      }
+      li b {
+        font-weight: 600;
+        direction: ltr;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        color: var(--teal);
       }
       .url {
         position: absolute;
-        right: 80px;
-        bottom: 80px;
-        font: 600 22px "IBM Plex Mono", monospace;
-        color: var(--pad);
-      }
-      .chip {
-        position: absolute;
-        right: 92px;
-        top: 112px;
-        width: 300px;
-        height: 300px;
+        left: 72px;
+        bottom: 50px;
+        font: 500 16px "IBM Plex Mono", ui-monospace, monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        color: var(--muted);
+        letter-spacing: 0.01em;
       }
     </style>
   </head>
   <body>
     <div class="card">
+      <!-- Quiet circuit traces: the lab bench drawn as fine teal and amber paths, never loud. -->
       <svg class="traces" viewBox="0 0 1200 630" aria-hidden="true">
-        <!-- Copper leaving the chip's pins (the chip sits at 808,112, 13.6 px per unit). -->
-        <g fill="none" stroke="#2a3a34" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M819 228H790L760 198M819 296H790L760 326" />
-          <path d="M924 123V70L964 30H1040M992 123V90L1032 50H1200" />
-          <path d="M924 400V440L884 480H850M992 400V450L1022 480H1080" />
-          <path d="M1096 228H1130L1170 188H1200M1096 296H1130L1170 336H1200" />
+        <g fill="none" stroke="#134e4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+          <path d="M1130 -10V164L1082 212H996" />
+          <path d="M1148 164L1104 208V302H1042" />
+          <path d="M1180 360V490L1148 522H1016" />
+          <path d="M1060 654V540L1012 492H940" />
         </g>
-        <g fill="#2a3a34">
-          <circle cx="760" cy="198" r="9" />
-          <circle cx="760" cy="326" r="9" />
-          <circle cx="1040" cy="30" r="9" />
-          <circle cx="850" cy="480" r="9" />
-          <circle cx="1080" cy="480" r="9" />
+        <g fill="#134e4a" opacity="0.75">
+          <circle cx="996" cy="212" r="7" />
+          <circle cx="1042" cy="302" r="7" />
+          <circle cx="1016" cy="522" r="7" />
+          <circle cx="940" cy="492" r="7" />
         </g>
-      </svg>
-      <svg class="chip" viewBox="5 5 22 22" aria-hidden="true">
-        <g fill="none" stroke="#d4a24a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="10" y="10" width="12" height="12" rx="1.2" fill="#14201c" />
-          <path d="M13.5 5.8v4.2M18.5 5.8v4.2M13.5 22v4.2M18.5 22v4.2M5.8 13.5h4.2M5.8 18.5h4.2M22 13.5h4.2M22 18.5h4.2" />
+        <g fill="none" stroke="#7c5a16" stroke-width="2.2" stroke-linecap="round" opacity="0.6">
+          <path d="M1212 100H1120L1090 70" />
+          <path d="M12 584H104L150 630" />
         </g>
-        <rect x="14" y="14" width="4" height="4" rx=".4" fill="#d4a24a" />
+        <g fill="#d97706" opacity="0.65">
+          <circle cx="1090" cy="70" r="6" />
+        </g>
       </svg>
 
-      <div class="eyebrow">
+      <div class="top">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#14201c" stroke="#2a3a34" stroke-width="2" />
-          <g fill="none" stroke="#d4a24a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="10" y="10" width="12" height="12" rx="1.6" />
-            <path d="M13.5 5.8v4.2M18.5 5.8v4.2M13.5 22v4.2M18.5 22v4.2M5.8 13.5h4.2M5.8 18.5h4.2M22 13.5h4.2M22 18.5h4.2" />
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0f766e" />
+          <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.2 7.5h7.6M13.6 7.5v6.2l-5 8.2a1.6 1.6 0 0 0 1.4 2.4h12a1.6 1.6 0 0 0 1.4-2.4l-5-8.2V7.5" />
+            <path d="M10.7 19.6h10.6" />
           </g>
-          <rect x="14" y="14" width="4" height="4" rx=".6" fill="#d4a24a" />
+          <path
+            d="M10.6 23.6h3.2l1.6-2.4 2.3 4 1.6-1.6h2.1"
+            fill="none"
+            stroke="#ffb03c"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
-        esp-labs
+        <div class="brand">
+          <div class="name"><b>مِخبَر</b> | مختبر ESP32-S3 التفاعلي</div>
+          <div class="sub">تعلَّم بالممارسة · من الصفر داخل المتصفح</div>
+        </div>
+        <div class="pill">ESP32-S3 · N16R8</div>
       </div>
-      <h1><span>ESP32-S3</span><br />Bench Guide</h1>
-      <p class="tagline">Wire it, flash it, watch it, then read the code.</p>
-      <ul>
-        <li>32 hands-on labs</li>
-        <li>Live simulators</li>
-        <li>3D board &amp; pinout</li>
-        <li>Firmware explained</li>
-        <li>The datasheet, readable</li>
+
+      <h1>من أول سلك <span>إلى أول إشعار.</span></h1>
+      <p class="tagline">تعلم برمجة وتركيب دوائر ESP32-S3 عملياً من الصفر داخل المتصفح.</p>
+
+      <ul class="features">
+        <li>محاكاة حيّة</li>
+        <li>دروس تفاعلية</li>
+        <li>شرح الكود خطوة بخطوة</li>
+        <li>لوحة ثلاثية الأبعاد</li>
+        <li>ورقة البيانات مقروءة</li>
       </ul>
       <div class="url">esp-labs-web.vercel.app</div>
     </div>

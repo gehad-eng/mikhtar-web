@@ -205,7 +205,7 @@
   justify-self: center;
   margin-block-start: 8px;
   font-weight: 700;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 @media (min-width: 1000px) {
   .inside {

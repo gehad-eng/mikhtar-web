@@ -26,6 +26,7 @@ describe("localeHref", () => {
     expect(localeHref("https://x.dev/guide/", "fr")).toBe("https://x.dev/guide/?lang=fr");
     expect(localeHref("https://x.dev/guide/", "zh-TW")).toBe("https://x.dev/guide/?lang=zh-TW");
     expect(localeHref("https://x.dev/", "en")).toBe("https://x.dev/");
+    expect(localeHref("https://x.dev/guide/", "ar")).toBe("https://x.dev/guide/");
   });
 
   it("drops the query and the route the page was opened at", () => {

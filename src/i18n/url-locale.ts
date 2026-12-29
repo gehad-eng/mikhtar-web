@@ -1,4 +1,4 @@
-import { isLocale, type Locale, SOURCE_LOCALE } from "./locales";
+import { APP_LOCALE, isLocale, type Locale, SOURCE_LOCALE } from "./locales";
 
 // The language rides in the URL as ?lang=fr, so a shared link opens in the language it was
 // shared in. The guide uses hash URLs (#/lessons/02?lang=fr); a plain ?lang=fr before the hash
@@ -24,12 +24,13 @@ export function searchWithLocale(search: string, locale: Locale): string {
 
 /**
  * The guide's address in a language, for search engines: `base` (the page, no query or hash) with
- * ?lang= before the hash, where crawlers see it. The source language is the bare address.
+ * ?lang= before the hash, where crawlers see it. The source language and the Arabic app
+ * locale are the bare address.
  */
 export function localeHref(base: string, locale: Locale): string {
   const url = new URL(base);
   url.search = "";
   url.hash = "";
-  if (locale !== SOURCE_LOCALE) url.searchParams.set(LANG_PARAM, locale);
+  if (locale !== SOURCE_LOCALE && locale !== APP_LOCALE) url.searchParams.set(LANG_PARAM, locale);
   return url.href;
 }

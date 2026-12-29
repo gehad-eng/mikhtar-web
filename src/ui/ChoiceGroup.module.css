@@ -4,7 +4,7 @@
   gap: 6px;
 }
 .group button {
-  font: 600 12px var(--font-mono);
+  font: 600 12px var(--font-body);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -14,7 +14,7 @@
   cursor: pointer;
 }
 .group button[aria-pressed="true"] {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--copper-strong);
+  border-color: var(--copper-strong);
   color: var(--surface);
 }

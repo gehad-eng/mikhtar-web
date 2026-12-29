@@ -126,7 +126,7 @@
   background: color-mix(in srgb, var(--line) 30%, transparent);
 }
 .fold u {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 
 /* Syntax colours (tokens.css); the comment colour can be dimmed in Settings. */

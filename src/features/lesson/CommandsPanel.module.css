@@ -36,6 +36,9 @@
   color: var(--surface);
 }
 .prompt {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
   font: 600 13px var(--font-mono);
   background: var(--term-bg);
   color: var(--term-ink);
@@ -48,7 +51,7 @@
   color: var(--term-info);
 }
 .where {
-  font: 11px var(--font-mono);
+  font: 500 11px var(--font-body);
   color: var(--muted);
   border: 1px dashed var(--line);
   border-radius: 999px;
@@ -59,7 +62,7 @@
 .state {
   --cs: var(--line);
   --cs-fill: transparent;
-  font: 600 11px var(--font-mono);
+  font: 600 11px var(--font-body);
   border-radius: 999px;
   padding-block: 2px;
   padding-inline: 7px 9px;
@@ -138,9 +141,7 @@
   }
 }
 .cmds dt {
-  font: 600 11px var(--font-mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font: 600 12px var(--font-body);
   color: var(--muted);
   padding-top: 6px;
 }

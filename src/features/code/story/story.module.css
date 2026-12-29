@@ -46,7 +46,7 @@
   cursor: pointer;
 }
 .trail button:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .trail code {
   background: none;
@@ -55,7 +55,7 @@
 }
 .trail li[aria-current="step"] code {
   font-weight: 700;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .where {
   display: flex;
@@ -116,7 +116,7 @@
     transform 0.2s ease;
 }
 .next button:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   transform: translateX(calc(3px * var(--dir)));
 }
 .next code {
@@ -136,7 +136,7 @@
   font: 600 12px var(--font-mono);
   border: 0;
   background: none;
-  color: var(--copper);
+  color: var(--copper-strong);
   padding: 0;
   cursor: pointer;
   text-decoration: underline;

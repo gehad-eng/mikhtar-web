@@ -28,10 +28,10 @@
 .rulesForm input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--copper);
+  accent-color: var(--copper-strong);
 }
 .rulesForm input[type="range"] {
-  accent-color: var(--copper);
+  accent-color: var(--copper-strong);
   max-width: 160px;
 }
 .rulesForm output {
@@ -121,7 +121,7 @@
 .cpCtl input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--copper);
+  accent-color: var(--copper-strong);
 }
 .cpCards {
   display: grid;
@@ -184,7 +184,7 @@
   font-weight: 600;
 }
 .cpCell.uid {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   background: var(--copper-soft);
 }
 .cpCell.trailer {
@@ -230,7 +230,7 @@
   margin-inline-end: 4px;
 }
 .cpLegend i.uid {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   background: var(--copper-soft);
 }
 .cpLegend i.lab {

@@ -27,7 +27,7 @@ function serve() {
 
 async function openApp(hash: string) {
   window.location.hash = hash;
-  await (await import("@/i18n/i18n")).initI18n();
+  await (await import("@/i18n/i18n")).initI18n("en");
   const { App } = await import("@/app/App");
   render(<App />);
 }

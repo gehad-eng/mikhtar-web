@@ -24,9 +24,7 @@
 .hudHead,
 .sectionHead h2,
 .motto {
-  font-stretch: 75%;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: normal;
 }
 
 .top {
@@ -58,21 +56,28 @@
 }
 .kicker {
   margin: 0;
-  font: 600 12px var(--font-display);
+  font: 600 12px var(--font-body);
   color: var(--muted);
 }
 .title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-stretch: 75%;
-  font-size: clamp(48px, 8vw, 92px);
-  line-height: 0.9;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  /* Keep the two-line hierarchy at every breakpoint while the Arabic column is narrow (410–442px). */
+  font-size: clamp(38px, 7vw, 60px);
+  line-height: 1.2;
+  letter-spacing: normal;
+  /* Keep the Arabic brand and the Latin chip name in two even lines instead of splitting ESP32-S3. */
+  text-wrap: balance;
 }
 .title span {
-  color: var(--copper);
+  color: var(--copper-strong);
+}
+/* The board name is one token: never break it at the hyphen or reorder it inside Arabic text. */
+.title .chip {
+  color: inherit;
+  white-space: nowrap;
+  unicode-bidi: isolate;
 }
 .motto {
   display: flex;
@@ -85,7 +90,7 @@
 .motto span:not(:last-child)::after {
   content: "·";
   margin: 0 10px;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 
 /* The progress readout: one tick per lab, grouped by theme. */
@@ -169,7 +174,7 @@
   color: var(--ok);
 }
 .stats [data-state="done"] dd {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 
 .sectionHead {

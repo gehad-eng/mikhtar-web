@@ -62,7 +62,7 @@ textarea {
 }
 
 a {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 
 .visually-hidden {
@@ -128,6 +128,10 @@ a {
 :root:is(:lang(ar), :lang(fa)) :is(i, em) {
   font-style: normal;
   font-weight: 600;
+}
+/* Arabic glyphs carry marks above and below the baseline; tight Latin display leading clips them. */
+:root:lang(ar) :is(h1, h2, h3, h4) {
+  line-height: 1.3;
 }
 
 /* Chinese and Japanese break between characters: keep the strict rules for punctuation and small

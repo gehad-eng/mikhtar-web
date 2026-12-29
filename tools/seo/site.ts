@@ -1,8 +1,8 @@
 import type { Locale } from "../../src/i18n/locales.ts";
 
 // What the guide says about itself to search engines, link previews and install prompts: the one
-// place these facts live. The English title and description must match the `common` catalogue
-// (titles.home, app.description), which the page switches to the reader's language at runtime.
+// place these facts live. The Arabic title and description must match the `common` catalogue
+// (titles.home, app.description), which is the only language the guide runs in.
 
 export interface Site {
   /** The production address, ending in "/" (SITE_URL overrides it at build time). */
@@ -16,17 +16,17 @@ export interface Site {
   readonly author: { readonly name: string; readonly url: string; readonly x: string; readonly sameAs: readonly string[] };
   /** The link preview, in public/ (rendered by `pnpm art`). */
   readonly image: { readonly path: string; readonly width: number; readonly height: number; readonly alt: string };
-  /** The page background in each theme (src/styles/tokens.css --bg), and the board's green. */
+  /** The page background in each theme (src/styles/tokens.css --bg), and the brand mark's teal. */
   readonly colours: { readonly light: string; readonly dark: string; readonly board: string };
 }
 
 export const SITE: Site = {
   url: "https://esp-labs-web.vercel.app/",
-  name: "ESP32-S3 Bench Guide",
-  shortName: "ESP32 Labs",
-  title: "ESP32-S3 Bench Guide · Hands-on labs, simulators and pinout",
+  name: "مِخبَر | مختبر ESP32-S3 التفاعلي",
+  shortName: "مِخبَر",
+  title: "مِخبَر | مختبر ESP32-S3 التفاعلي · دروس عملية ومحاكيات ومخطط أطراف",
   description:
-    "Learn the ESP32-S3 hands-on: labs you wire and flash, live simulators, a 3D board and pinout, the firmware explained line by line, and a readable datasheet.",
+    "تعلم برمجة وتركيب دوائر ESP32-S3 عملياً من الصفر داخل المتصفح — محاكاة حية، دروس تفاعلية، وشرح كود خطوة بخطوة للمجتمع العربي.",
   repo: "https://github.com/agharsallah/esp-labs-web",
   author: {
     name: "Abderrahmen Gharsallah",
@@ -42,9 +42,9 @@ export const SITE: Site = {
     path: "og-image.png",
     width: 1200,
     height: 630,
-    alt: "ESP32-S3 Bench Guide: a gold chip on a green circuit board, with hands-on labs, live simulators, a 3D board and pinout, the firmware explained and the datasheet made readable.",
+    alt: "مِخبَر: مختبر ESP32-S3 التفاعلي — دروس عملية ومحاكيات حية ومخطط أطراف على خلفية كحلية بلمسة فيروزية.",
   },
-  colours: { light: "#eef1f0", dark: "#0f1513", board: "#14201c" },
+  colours: { light: "#f8fafc", dark: "#0b1120", board: "#0f766e" },
 };
 
 /** Open Graph locales (language_TERRITORY), one per language the guide speaks. */

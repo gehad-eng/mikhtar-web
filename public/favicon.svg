@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#14201c" stroke="#2a3a34" stroke-width="2"/>
-  <g fill="none" stroke="#d4a24a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="10" y="10" width="12" height="12" rx="1.6"/>
-    <path d="M13.5 5.8v4.2M18.5 5.8v4.2M13.5 22v4.2M18.5 22v4.2M5.8 13.5h4.2M5.8 18.5h4.2M22 13.5h4.2M22 18.5h4.2"/>
+  <!-- مِخبَر: a white lab flask with an amber pulse on a deep teal tile. The tile fills the square so 16–48 px icons stay legible. -->
+  <rect width="32" height="32" fill="#0f766e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.2 7.5h7.6M13.6 7.5v6.2l-5 8.2a1.6 1.6 0 0 0 1.4 2.4h12a1.6 1.6 0 0 0 1.4-2.4l-5-8.2V7.5"/>
+    <path d="M10.7 19.6h10.6"/>
   </g>
-  <rect x="14" y="14" width="4" height="4" rx=".6" fill="#d4a24a"/>
+  <path d="M10.6 23.6h3.2l1.6-2.4 2.3 4 1.6-1.6h2.1" fill="none" stroke="#ffb03c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

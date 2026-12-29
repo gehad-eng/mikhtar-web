@@ -33,7 +33,7 @@
   text-align: center;
 }
 .card[aria-pressed="true"] {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   box-shadow: 0 0 0 2px var(--copper);
 }
 .out {

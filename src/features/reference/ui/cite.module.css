@@ -6,8 +6,8 @@
   transition: border-color 120ms ease, color 120ms ease;
 }
 .live:hover {
-  border-color: var(--copper);
-  color: var(--copper);
+  border-color: var(--copper-strong);
+  color: var(--copper-strong);
 }
 .live:focus-visible,
 .pdf:focus-visible {
@@ -17,12 +17,12 @@
 .live::after {
   content: "↗";
   margin-inline-start: 4px;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .pdf {
   display: inline-flex;
   gap: 4px;
   align-items: center;
   font: 600 11.5px var(--font-display);
-  color: var(--copper);
+  color: var(--copper-strong);
 }

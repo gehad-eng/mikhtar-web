@@ -1,7 +1,7 @@
 {
   "hero": {
     "kicker": "ESP32-S3 · N16R8 · راهنمای میز کار",
-    "title": "ESP32 <part>آزمایشگاه‌ها</part>",
+    "title": "<chip>ESP32</chip> <part>آزمایشگاه‌ها</part>",
     "motto": {
       "wire": "سیم‌کشی کن",
       "flash": "فلش کن",

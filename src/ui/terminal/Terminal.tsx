@@ -48,15 +48,17 @@ export function Terminal({ log, title, onCommand, height }: TerminalProps) {
   }
 
   return (
-    <div className={styles.term} dir="ltr">
+    <div className={styles.term}>
+      {/* The title follows the page (Arabic RTL); serial output and the input line stay LTR. */}
       <div className={styles.bar}>
-        <span>{title}</span>
-        <span>115200 baud</span>
+        <bdi className={styles.title}>{title}</bdi>
+        <bdi className={styles.baud} dir="ltr">{t("ui.terminal.baud")}</bdi>
       </div>
       {/* Scrollable region: focusable so keyboard users can scroll it. */}
       <div
         ref={outRef}
         className={styles.out}
+        dir="ltr"
         // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- focusable so keyboard users can reach it
         tabIndex={0}
         role="log"
@@ -66,12 +68,13 @@ export function Terminal({ log, title, onCommand, height }: TerminalProps) {
         {lines.map((l) => (
           <div key={l.id}>
             <span className={styles.ts}>{l.stamp} &gt; </span>
-            <span className={styles[l.tone]}>{l.text}</span>
+            {/* A log line may mix Arabic and ASCII; bdi keeps each line's own order. */}
+            <bdi className={styles[l.tone]} dir="auto">{l.text}</bdi>
           </div>
         ))}
       </div>
       {onCommand ? (
-        <form className={styles.input} onSubmit={submit}>
+        <form className={styles.input} dir="ltr" onSubmit={submit}>
           <label htmlFor={inputId} aria-hidden="true">
             &gt;
           </label>

@@ -14,3 +14,4 @@ docs-llm/esp32-s3/*
 !docs-llm/esp32-s3/images/
 .vercel
 .env*
+.pnpm-store/

@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { isLocale, LOCALE_INFO, type Locale, type LocaleInfo, SOURCE_LOCALE } from "./locales";
+import { APP_LOCALE, isLocale, LOCALE_INFO, type Locale, type LocaleInfo } from "./locales";
 
 /** The language on screen; re-renders the caller when it changes. */
 export function useLocale(): Locale {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage ?? i18n.language;
-  return isLocale(language) ? language : SOURCE_LOCALE;
+  return isLocale(language) ? language : APP_LOCALE;
 }
 
 export function useLocaleInfo(): LocaleInfo & { readonly locale: Locale } {

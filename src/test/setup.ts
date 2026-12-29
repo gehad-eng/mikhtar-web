@@ -29,5 +29,6 @@ afterEach(() => cleanup());
 // transform of a page and its chunks takes longer than testing-library's 1 s default.
 configure({ asyncUtilTimeout: 5000 });
 
-// Components read their text through i18next; tests see the English source.
-await initI18n();
+// Components read their text through i18next. The app itself runs in Arabic; the existing tests
+// query the English source verbatim, so the shared test instance starts in English on purpose.
+await initI18n("en");

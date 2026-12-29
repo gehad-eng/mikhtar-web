@@ -1,9 +1,8 @@
-/* eslint-disable i18next/no-literal-string -- literal text here is the repository name, not interface text. */
 import { Trans, useTranslation } from "react-i18next";
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigation } from "react-router";
 import { AboutDialog } from "@/features/about/AboutDialog";
-import { LanguageMenu } from "@/features/language/LanguageMenu";
 import { BackToTop } from "@/ui/BackToTop";
+import { BrandMark } from "@/ui/BrandMark";
 import { Icon, type IconName } from "@/ui/Icon";
 import styles from "./AppLayout.module.css";
 import { isNewUntil } from "./new-badge";
@@ -45,18 +44,13 @@ export function AppLayout() {
       ) : null}
       <header className={styles.top}>
         <Link to="/" className={styles.brand}>
-          <span className={styles.mark} aria-hidden="true">
-            <Icon name="chip" size={20} />
-          </span>
-          <span>
-            <span className={styles.eyebrow}>esp-labs</span>
-            <span className={styles.name}>
-              <Trans
-                t={t}
-                i18nKey="layout.brand"
-                components={{ part: <span className={styles.part} /> }}
-              />
-            </span>
+          <BrandMark className={styles.mark} />
+          <span className={styles.name}>
+            <Trans
+              t={t}
+              i18nKey="layout.brand"
+              components={{ part: <span className={styles.part} /> }}
+            />
           </span>
         </Link>
         <nav aria-label={t("layout.sections")} className={styles.sections}>
@@ -81,15 +75,17 @@ export function AppLayout() {
         </nav>
         <div className={styles.tools}>
           <AboutDialog />
-          <LanguageMenu />
         </div>
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
-      <p className={styles.foot}>
-        {t("layout.footnote")} <Link to="/parts">{t("layout.partsLink")}</Link>
-      </p>
+      <footer className={styles.footer}>
+        <p className={styles.attribution}>{t("layout.attribution")}</p>
+        <p className={styles.foot}>
+          {t("layout.footnote")} <Link to="/parts">{t("layout.partsLink")}</Link>
+        </p>
+      </footer>
       <BackToTop />
       <ScrollRestoration />
     </div>

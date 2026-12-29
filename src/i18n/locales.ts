@@ -6,6 +6,9 @@ export type Locale = (typeof LOCALES)[number];
 
 export const SOURCE_LOCALE: Locale = "en";
 
+/** The one language the app ships in at runtime. Other catalogue folders stay as translation sources. */
+export const APP_LOCALE: Locale = "ar";
+
 export type Direction = "ltr" | "rtl";
 
 export interface LocaleInfo {

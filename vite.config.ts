@@ -116,5 +116,7 @@ export default defineConfig(({ mode }) => ({
     // Route tests render whole pages and their lazy chunks; a cold run transforms them first.
     testTimeout: 15_000,
     css: { modules: { classNameStrategy: "non-scoped" } },
+    // vite-plugin-pwa serves this virtual module only in the browser; jsdom gets a quiet stub.
+    alias: { "virtual:pwa-register/react": fileURLToPath(new URL("./src/test/virtual-pwa.ts", import.meta.url)) },
   },
 }));

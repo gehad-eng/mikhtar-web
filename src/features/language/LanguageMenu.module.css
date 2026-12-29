@@ -21,7 +21,7 @@
 .button:hover,
 .button[aria-expanded="true"] {
   color: var(--ink);
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 
 .menu {
@@ -84,7 +84,7 @@
   place-items: center;
   flex: none;
   width: 16px;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .names {
   display: flex;

@@ -11,7 +11,7 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font: 600 13px var(--font-mono);
+  font: 600 13px var(--font-body);
   cursor: pointer;
   transition:
     color 0.2s ease,
@@ -19,7 +19,7 @@
 }
 .button:hover {
   color: var(--ink);
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 /* Phones: the icon alone, so the bar keeps to one line; the aria-label names it. */
 @media (max-width: 559px) {
@@ -77,10 +77,9 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-stretch: 125%;
   font-weight: 800;
   font-size: 26px;
-  line-height: 1.1;
+  line-height: 1.3;
 }
 .close {
   display: grid;
@@ -101,7 +100,7 @@
 }
 .tagline {
   margin: 4px 0 18px;
-  font: 500 13px var(--font-mono);
+  font: 500 13.5px var(--font-body);
   color: var(--muted);
 }
 
@@ -113,12 +112,12 @@
 }
 .body b,
 .made b {
-  color: var(--copper);
+  color: var(--copper-strong);
   font-weight: 700;
 }
 .body a,
 .link {
-  color: var(--copper);
+  color: var(--copper-strong);
   font-weight: 650;
   text-underline-offset: 3px;
 }
@@ -149,8 +148,8 @@
 }
 .person:hover,
 .everyone:hover {
-  border-color: var(--copper);
-  color: var(--copper);
+  border-color: var(--copper-strong);
+  color: var(--copper-strong);
 }
 .everyone {
   border-style: dashed;

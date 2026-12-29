@@ -172,7 +172,7 @@
   color: var(--surface);
 }
 .acBits i.pick {
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
 }
 .acBits i.byte {
@@ -237,7 +237,7 @@
 .abTable input {
   width: 18px;
   height: 18px;
-  accent-color: var(--copper);
+  accent-color: var(--copper-strong);
 }
 .mono {
   font-family: var(--font-mono);
@@ -282,9 +282,9 @@
   color: var(--muted);
 }
 .abByte .bits i.hl {
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .abByte small {
   display: block;
@@ -394,7 +394,7 @@
   color: var(--surface);
 }
 .memBytes i.ab {
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
 }
 .memBytes i.ud {

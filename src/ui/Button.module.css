@@ -1,5 +1,5 @@
 .btn {
-  font: 600 12.5px var(--font-mono);
+  font: 600 13px var(--font-body);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -10,7 +10,7 @@
   touch-action: manipulation;
 }
 .btn:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .btn[aria-pressed="true"] {
   background: var(--ink);

@@ -17,7 +17,7 @@
     box-shadow 0.2s ease;
 }
 .card:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   box-shadow: 0 10px 24px -18px var(--ink);
 }
 .mark {
@@ -63,7 +63,7 @@
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .card:hover .go {
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
   transform: rotate(calc(-45deg * var(--dir))) translateX(calc(2px * var(--dir)));
 }

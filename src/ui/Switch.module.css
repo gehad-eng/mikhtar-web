@@ -28,8 +28,8 @@
   transition: background 0.2s ease;
 }
 .switch[aria-checked="true"] {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--copper-strong);
+  border-color: var(--copper-strong);
 }
 .knob {
   position: absolute;

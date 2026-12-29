@@ -38,7 +38,11 @@ export function LabsHome() {
         <div className={styles.brand}>
           <p className={styles.kicker}>{t("hero.kicker")}</p>
           <h2 id="home-title" className={styles.title}>
-            <Trans t={t} i18nKey="hero.title" components={{ part: <span /> }} />
+            <Trans
+              t={t}
+              i18nKey="hero.title"
+              components={{ chip: <span className={styles.chip} />, part: <span /> }}
+            />
           </h2>
           <p className={styles.motto}>
             <span>{t("hero.motto.wire")}</span>

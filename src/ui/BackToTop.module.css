@@ -31,8 +31,8 @@
   transition-delay: 0s;
 }
 .button:hover {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--copper-strong);
+  border-color: var(--copper-strong);
 }
 .button:active {
   transform: scale(0.94);

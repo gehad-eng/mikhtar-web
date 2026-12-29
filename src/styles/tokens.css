@@ -7,13 +7,23 @@
   color-scheme: light;
 
   /* Surfaces and text: a datasheet page */
-  --bg: #eef1f0;
-  --surface: #f8faf9;
-  --ink: #18221f;
-  --muted: #56645f;
-  --line: #c9d2ce;
-  --copper: #b0601f;
-  --copper-soft: #f3dfcd;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  /* Primary/accent teal: #0d9488 for accents, hover/filled states deepen to #0f766e so white
+     button labels and small teal text keep >= 4.5:1 on the light surfaces. */
+  --copper: #0d9488;
+  --copper-strong: #0f766e;
+  --copper-soft: #ccfbf1;
+  --warn: #b45309;
+  --warn-strong: #d97706;
+
+  /* The مِخبَر mark stays the same in both themes: white flask on deep teal, amber pulse. */
+  --brand-mark: #0f766e;
+  --brand-mark-ink: #ffffff;
+  --brand-mark-accent: #ffb03c;
 
   /* The board */
   --pcb: #14201c;
@@ -60,7 +70,6 @@
 
   /* Status */
   --ok: #1f7a4a;
-  --warn: #a05a00;
   --danger: #b3261e;
   --power: #c2410c;
   --gnd: #3f4a46;
@@ -128,14 +137,15 @@
   --spot-edge: #d08a4c;
   --lens: #e3eefc;
   --lens-edge: #4f7fd0;
-  --term-line: #b0601f;
+  --term-line: #0d9488;
 
-  /* Type */
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Type: Tajawal sets every Arabic interface string; mono is for code, commands and GPIO
+     numbers, with the Arabic fallback only for any prose that lands inside one of those. */
+  --font-display: "Tajawal", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Tajawal", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, "Tajawal", monospace;
   /* Leading for body text; scripts with taller glyphs raise it below. */
-  --leading: 1.55;
+  --leading: 1.75;
 
   /* Shape and rhythm */
   --radius-s: 6px;
@@ -149,17 +159,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1513;
-    --surface: #161e1b;
-    --ink: #e4ebe7;
-    --muted: #9aaba4;
-    --line: #2b3833;
-    --copper: #e39a5c;
-    --copper-soft: #3a2a1d;
+    --bg: #0b1120;
+    --surface: #111827;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #27344a;
+    --copper: #2dd4bf;
+    --copper-strong: #14b8a6;
+    --copper-soft: #0f3b3a;
+    --warn: #fbbf24;
+    --warn-strong: #f59e0b;
     --pcb: #0a110e;
     --pcb-edge: #2f423a;
     --ok: #5fcf8f;
-    --warn: #f0b85a;
     --danger: #ff8a80;
     --power: #ff9a5c;
     --gnd: #8a9a94;
@@ -195,19 +207,22 @@
     --spot-edge: #b8783f;
     --lens: #172540;
     --lens-edge: #6a9be8;
-    --term-line: #e39a5c;
+    --term-line: #2dd4bf;
     --hotspot: #4fd1c5;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1513;
-  --surface: #161e1b;
-  --ink: #e4ebe7;
-  --muted: #9aaba4;
-  --line: #2b3833;
-  --copper: #e39a5c;
-  --copper-soft: #3a2a1d;
+  --bg: #0b1120;
+  --surface: #111827;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #27344a;
+  --copper: #2dd4bf;
+  --copper-strong: #14b8a6;
+  --copper-soft: #0f3b3a;
+  --warn: #fbbf24;
+  --warn-strong: #f59e0b;
   --pcb: #0a110e;
   --pcb-edge: #2f423a;
   --ok: #5fcf8f;
@@ -247,7 +262,7 @@
   --spot-edge: #b8783f;
   --lens: #172540;
   --lens-edge: #6a9be8;
-  --term-line: #e39a5c;
+  --term-line: #2dd4bf;
   --hotspot: #4fd1c5;
 }
 
@@ -273,9 +288,9 @@
   --leading: 1.75;
 }
 :root:is(:lang(ar), :lang(fa)) {
-  --font-script: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Archivo", var(--font-script);
-  --font-body: "Archivo", var(--font-script);
+  --font-script: "Tajawal", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Tajawal", "Archivo", var(--font-script);
+  --font-body: "Tajawal", "Archivo", var(--font-script);
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, var(--font-script);
   --leading: 1.8;
 }

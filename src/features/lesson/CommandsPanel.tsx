@@ -12,10 +12,12 @@ export function CommandsPanel({ commands }: { commands: readonly CommandStep[] }
         <li key={`${i}-${c.command}`}>
           <div className={styles.head}>
             <code className={styles.prompt} dir="ltr">{c.command}</code>
-            <span className={styles.where}>{t(`commands.place.${c.where ?? "serial"}`)}</span>
+            <span className={styles.where}>
+              <bdi>{t(`commands.place.${c.where ?? "serial"}`)}</bdi>
+            </span>
             <span className={styles.state} data-state={c.card}>
               {/* What should be on, near or connected to the board while it runs. */}
-              {t(`commands.state.${c.card}`)}
+              <bdi>{t(`commands.state.${c.card}`)}</bdi>
             </span>
           </div>
           <dl>

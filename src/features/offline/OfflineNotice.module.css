@@ -18,7 +18,7 @@
   animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .notice[data-kind="offline"] {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .text {
   flex: 1 1 200px;
@@ -45,8 +45,8 @@
   color: var(--surface);
 }
 .primary:hover {
-  border-color: var(--copper);
-  background: var(--copper);
+  border-color: var(--copper-strong);
+  background: var(--copper-strong);
 }
 .secondary {
   border: 1px solid var(--line);

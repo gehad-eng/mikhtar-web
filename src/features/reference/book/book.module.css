@@ -110,7 +110,7 @@
   cursor: pointer;
 }
 .contentsButton:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 @media (min-width: 1000px) {
   .contentsButton {
@@ -264,7 +264,7 @@
   transition: border-color 0.2s ease;
 }
 .explore:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 
 /* Before and after the chapters on the page */
@@ -293,7 +293,7 @@
   text-decoration: none;
 }
 .nextCard:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   border-style: solid;
 }
 .nextKicker {
@@ -450,8 +450,8 @@ li[data-open] > .chapterLink {
   text-decoration: none;
 }
 .cta {
-  background: var(--copper);
-  color: var(--bg);
+  background: var(--copper-strong);
+  color: var(--surface);
 }
 .ctaQuiet {
   border: 1px solid var(--line);
@@ -459,10 +459,10 @@ li[data-open] > .chapterLink {
   color: var(--ink);
 }
 .cta:hover {
-  background: color-mix(in oklab, var(--copper) 85%, var(--ink));
+  background: color-mix(in oklab, var(--copper-strong) 85%, var(--ink));
 }
 .ctaQuiet:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .stats {
   display: flex;

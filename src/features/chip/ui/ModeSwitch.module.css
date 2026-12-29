@@ -26,7 +26,7 @@
   color: var(--ink);
 }
 .option[aria-current="page"] {
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--bg);
 }
 @media (prefers-reduced-motion: reduce) {

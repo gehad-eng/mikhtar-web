@@ -38,7 +38,7 @@
   transition: border-color 0.2s ease;
 }
 .card:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .card[aria-checked="true"] {
   border: 2px solid var(--copper);
@@ -64,7 +64,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--copper);
+  background: var(--copper-strong);
   color: var(--surface);
 }
 .translated {

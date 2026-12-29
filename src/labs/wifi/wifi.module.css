@@ -320,7 +320,7 @@
 }
 .field input[type="range"] {
   width: 100%;
-  accent-color: var(--copper);
+  accent-color: var(--copper-strong);
 }
 .field input[type="color"] {
   min-height: 32px;

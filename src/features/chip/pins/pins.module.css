@@ -30,7 +30,7 @@
   color: var(--muted);
 }
 .picker button[aria-pressed="true"] {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
   background: color-mix(in oklab, var(--copper) 18%, var(--surface));
 }
 .detail {

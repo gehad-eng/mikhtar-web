@@ -2,7 +2,7 @@
   justify-self: start;
   font-size: 14px;
   font-weight: 600;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .hero {
   display: grid;

@@ -1,7 +1,7 @@
 {
   "hero": {
     "kicker": "ESP32-S3 · N16R8 · przewodnik stanowiskowy",
-    "title": "ESP32 <part>Ćwiczenia</part>",
+    "title": "<chip>ESP32</chip> <part>Ćwiczenia</part>",
     "motto": {
       "wire": "Połącz",
       "flash": "Wgraj",

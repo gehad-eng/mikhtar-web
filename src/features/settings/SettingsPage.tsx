@@ -7,7 +7,6 @@ import { codeProgress, useAllProgress, useMetWords } from "@/features/code/code-
 import { CodeView } from "@/features/code/CodeView";
 import { codeContentQuery } from "@/features/code/content-query";
 import type { CodeFile } from "@/features/code/lab-code";
-import { LanguageChoices } from "@/features/language/LanguageChoices";
 import { ThemeSwitch } from "@/features/theme/ThemeSwitch";
 import { createLogger } from "@/lib/logger";
 import { MOTION_CHOICES, motionStore, useMotionChoice } from "@/lib/motion";
@@ -75,14 +74,6 @@ export function SettingsPage() {
         <h2 className={styles.title}>{t("page.heading")}</h2>
         <p className={styles.lead}>{t("page.lead")}</p>
       </header>
-
-      <section className={styles.section} aria-labelledby="set-language">
-        <h3 id="set-language" className={styles.h}>
-          {t("language.heading")}
-        </h3>
-        <p className={styles.fieldHint}>{t("language.hint")}</p>
-        <LanguageChoices labelledBy="set-language" />
-      </section>
 
       <section className={styles.section} aria-labelledby="set-level">
         <h3 id="set-level" className={styles.h}>

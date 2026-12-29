@@ -16,7 +16,7 @@
   cursor: pointer;
 }
 .toggle:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .current {
   overflow: hidden;
@@ -24,7 +24,7 @@
   white-space: nowrap;
 }
 .icon {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .count {
   color: var(--muted);
@@ -122,6 +122,17 @@
   margin: 0 8px 6px;
   font-size: 12.5px;
   color: var(--muted);
+}
+/* On a phone the toolbar wraps and the picker sits too close to the edge for a
+   menu aligned to it; anchor the menu to the toolbar so it stays in the viewport. */
+@media (max-width: 479px) {
+  .picker {
+    position: static;
+  }
+  .list {
+    inset-inline: 0;
+    width: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .list {

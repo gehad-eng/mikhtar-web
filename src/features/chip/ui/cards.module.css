@@ -57,7 +57,7 @@
 .more {
   font-size: 13px;
   font-weight: 600;
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .coverage {
   display: inline-flex;

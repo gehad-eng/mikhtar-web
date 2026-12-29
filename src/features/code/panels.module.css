@@ -22,7 +22,7 @@
   color: var(--muted);
 }
 .chapter {
-  color: var(--copper);
+  color: var(--copper-strong);
 }
 .range {
   text-transform: none;
@@ -44,7 +44,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--surface);
-  background: var(--copper);
+  background: var(--copper-strong);
   border-radius: 999px;
   padding: 2px 8px;
   vertical-align: 1px;
@@ -82,7 +82,7 @@
     background 0.2s ease;
 }
 .option:hover:not(:disabled) {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .option:disabled {
   cursor: default;
@@ -113,8 +113,8 @@
   align-self: flex-start;
 }
 .reveal {
-  background: var(--copper);
-  border: 1px solid var(--copper);
+  background: var(--copper-strong);
+  border: 1px solid var(--copper-strong);
   color: var(--surface);
 }
 .skip {
@@ -165,7 +165,7 @@
 }
 .more summary {
   font: 600 12.5px var(--font-mono);
-  color: var(--copper);
+  color: var(--copper-strong);
   cursor: pointer;
 }
 .more p {
@@ -223,7 +223,7 @@
   color: var(--ink);
 }
 .play:hover {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .playerBar {
   display: flex;
@@ -264,7 +264,7 @@
   letter-spacing: 0;
   background: none;
   border: 0;
-  color: var(--copper);
+  color: var(--copper-strong);
   cursor: pointer;
   padding: 4px 0;
 }
@@ -286,7 +286,7 @@
   background: none;
   border: 0;
   padding: 2px 0;
-  color: var(--copper);
+  color: var(--copper-strong);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -387,7 +387,7 @@
   position: relative;
 }
 .runStep[data-kind="loop"] {
-  border-color: var(--copper);
+  border-color: var(--copper-strong);
 }
 .runStep + .runStep::before {
   content: "↓";
@@ -413,7 +413,7 @@
 }
 .spin {
   display: inline-block;
-  color: var(--copper);
+  color: var(--copper-strong);
   animation: spin 2.4s linear infinite;
 }
 @keyframes spin {
@@ -596,8 +596,8 @@
   color: var(--ink);
 }
 .word[aria-pressed="true"] {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--copper-strong);
+  border-color: var(--copper-strong);
   color: var(--surface);
 }
 
