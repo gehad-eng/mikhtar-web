@@ -63,7 +63,27 @@ Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'g
 
 ## 4. النشر
 
-### الخيار الأول: Cloudflare Pages أو Netlify (رفع مباشر — الأسرع دون إعداد خادم)
+### الخيار الأول (الحالي): GitHub Pages
+
+المستودع مهيأ للنشر التلقائي على GitHub Pages عبر `.github/workflows/pages.yml`. عند كل دفع إلى الفرع `main` (أو عند تشغيل سير العمل يدويًا من Actions) يتم تثبيت الاعتماديات، ثم بناء الموقع، ثم نشر `dist/` إلى Pages.
+
+1. من إعدادات المستودع على GitHub: **Settings → Pages → Build and deployment → Source**، اختر **GitHub Actions**.
+2. تأكد من أن بيئة النشر `github-pages` مسموحة للفرع `main` (تُنشئها GitHub تلقائيًا عند أول نشر).
+3. أضف النطاق المخصص **`mikhtar.isroot.in`** من: **Settings → Pages → Custom domain** ثم اضغط **Save**.
+4. لدى مزوّد DNS الخاص بـ `isroot.in` أضف سجلًا من النوع **CNAME**:
+   - Name / Host: `mikhtar`
+   - Target / Value: `gehad-eng.github.io`
+   - TTL: افتراضي (يشير إلى `60` ثانية في isroot.in)
+5. انتظر انتشار DNS وتحقّق GitHub من النطاق، ثم فعّل **Enforce HTTPS**. قد تستغرق شهادة Let's Encrypt دقائق حتى تكتمل.
+6. الملف `public/CNAME` يحتوي على `mikhtar.isroot.in`، لذلك يبقى النطاق المخصص مرتبطًا بالموقع بعد إعادة النشر. ملف `.nojekyll` الذي تُنشئه خطوة النشر يمنع معالجة Jekyll للملفات.
+
+`vite.config.ts` يستخدم `base: "./"`، لذلك تعمل الروابط والأصول من جذر النطاق المخصص. لا يحتاج سير العمل إلى أي أسرار إضافية؛ يستخدم `GITHUB_TOKEN` المدمج بصلاحيات `pages: write` و`id-token: write`.
+
+لإعادة النشر بعد دفع تعديلات إلى `main`، راقب التشغيل من تبويب **Actions** في المستودع. يمكن أيضًا تشغيله يدويًا من **Actions → Deploy to GitHub Pages → Run workflow**.
+
+> ملاحظة: بعد نجاح GitHub Pages على النطاق المخصص، يصبح هو الاستضافة الأساسية. يبقى نشر Netlify التجريبي على `zingy-heliotrope-bb0e6d.netlify.app` نسخة احتياطية فقط إلى أن يُحذف أو يُعاد استخدامه.
+
+### الخيار الثاني: Cloudflare Pages أو Netlify (رفع مباشر — دون إعداد خادم)
 
 1. أنشئ حسابًا على [Cloudflare](https://dash.cloudflare.com/) أو [Netlify](https://app.netlify.com/).
 2. **Cloudflare:** من لوحة التحكم: Workers & Pages → Create → Pages → **Direct Upload** → أنشئ مشروعًا باسم مناسب (يصبح عنوانه `https://<الاسم>.pages.dev/`) → ارفع محتويات مجلد `dist/` (المجلد نفسه بمحتوياته، وليس ملف ZIP إن كان الخيار يطلب مجلدًا).
@@ -73,7 +93,7 @@ Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'g
 
 ملاحظة: ترويسات الأمان والتخزين المؤقت الموجودة في `vercel.json` تخص Vercel؛ عند الرفع المباشر إلى منصة أخرى يعمل الموقع، لكن إن أردت الترويسات نفسها أضف ملف `_headers` (Netlify/Cloudflare Pages) أو إعدادات المنصة المناسبة. هذا تحسين اختياري وليس شرطًا للإطلاق.
 
-### الخيار الثاني: Vercel عبر CLI
+### الخيار الثالث: Vercel عبر CLI
 
 المشروع مهيأ لـ Vercel عبر `vercel.json` وسكربتات `deploy:*`، مع إيقاف النشر التلقائي عبر Git (`git.deploymentEnabled: false`). انشره من الجهاز بعد البناء:
 
@@ -99,7 +119,7 @@ npx vercel@latest deploy --prebuilt --prod
 
 1. في لوحة الاستضافة (Cloudflare Pages → Custom domains، Netlify → Domain management، Vercel → Settings → Domains) أضف نطاقك أو النطاق الفرعي.
 2. اتبع **سجلات DNS التي تعرضها المنصة نفسها** حرفيًا (غالبًا سجل CNAME للنطاق الفرعي، وسجلات A/ALIAS أو NS للنطاق الجذر). لا تعتمد على عناوين IP منسوخة من دليل قديم.
-3. انتظر انتشار DNS (قد يستغرق من دقائق إلى ساعات)، ثم فعّل HTTPS/Force HTTPS إن لم يكن مفعّلًا.
+3. انتظر انتشار DNS (قد يستغرق من دقائق إلى ساعات)، ثم فعّل HTTPS/Force HTTPS إن لم يكن مفعّلًا. على GitHub Pages استخدم **Enforce HTTPS**، وعلى المنصات الأخرى استخدم خيار **Force HTTPS** أو ما يقابله.
 4. أضف النطاق النهائي إلى `SITE_URL`، وأعد البناء والنشر إن تغيّر العنوان. تحقق أن `https://نطاقك/` و`https://www.نطاقك/` يفتحان الموقع، واختر الشكل الرسمي الواحد (مثل غير www) ووجّه الآخر إليه.
 
 ## 6. التحقق بعد النشر
@@ -135,7 +155,7 @@ pnpm check
 pnpm build
 ```
 
-ثم أعد رفع `dist/` (أو نفّذ `deploy:prod` على Vercel). يتعرف المتصفح على Service Worker جديد عند أول زيارة بعد النشر؛ اطلب من المستخدمين إعادة التحميل إن استمروا على نسخة قديمة. تحقق من أن ملفات `LICENSE` و`firmware-src/LICENSE` لم تُحذف أو تُعدّل أثناء أي تحديث.
+على GitHub Pages يكفي الدفع إلى `main`؛ سيعيد سير العمل البناء والنشر تلقائيًا. على الاستضافات الأخرى أعد رفع `dist/` (أو نفّذ `deploy:prod` على Vercel). يتعرف المتصفح على Service Worker جديد عند أول زيارة بعد النشر؛ اطلب من المستخدمين إعادة التحميل إن استمروا على نسخة قديمة. تحقق من أن ملفات `LICENSE` و`firmware-src/LICENSE` لم تُحذف أو تُعدّل أثناء أي تحديث.
 
 ## استكشاف الأخطاء
 

@@ -103,12 +103,12 @@ pnpm check
 pnpm build
 ```
 
-ستجد الناتج في `dist/`. المشروع موقع ثابت بالكامل ولا يحتاج إلى قاعدة بيانات أو خادم خلفي. يمكن استضافته على Vercel أو Cloudflare Pages أو Netlify أو GitHub Pages أو أي استضافة ملفات ثابتة تدعم HTTPS (مطلوب لتثبيت PWA وعمل الخدمة دون اتصال).
+ستجد الناتج في `dist/`. المشروع موقع ثابت بالكامل ولا يحتاج إلى قاعدة بيانات أو خادم خلفي. الاستضافة الرسمية الحالية هي **GitHub Pages** على `https://mikhtar.isroot.in/`، وينشرها سير العمل `.github/workflows/pages.yml` تلقائيًا عند كل دفع إلى الفرع `main`. يمكن أيضًا استضافته على Vercel أو Cloudflare Pages أو Netlify أو أي استضافة ملفات ثابتة تدعم HTTPS (مطلوب لتثبيت PWA وعمل الخدمة دون اتصال).
 
 راجع دليل النشر المفصل بالعربية في **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**، ويشمل:
 
 - اختيار العنوان النهائي وضبط `SITE_URL`.
-- النشر عبر Vercel CLI أو Cloudflare Pages أو Netlify.
+- النشر عبر GitHub Pages (الافتراضي والموصى به) أو Vercel CLI أو Cloudflare Pages أو Netlify.
 - ربط النطاق الخاص.
 - التحقق بعد النشر: الصفحة الرئيسية، الدروس، قارئ الشيفرة، الهاتف، PWA.
 
