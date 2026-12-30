@@ -70,12 +70,13 @@ Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'g
 1. من إعدادات المستودع على GitHub: **Settings → Pages → Build and deployment → Source**، اختر **GitHub Actions**.
 2. تأكد من أن بيئة النشر `github-pages` مسموحة للفرع `main` (تُنشئها GitHub تلقائيًا عند أول نشر).
 3. أضف النطاق المخصص **`mikhtar.isroot.in`** من: **Settings → Pages → Custom domain** ثم اضغط **Save**.
-4. لدى مزوّد DNS الخاص بـ `isroot.in` أضف سجلًا من النوع **CNAME**:
-   - Name / Host: `mikhtar`
-   - Target / Value: `gehad-eng.github.io`
-   - TTL: افتراضي (يشير إلى `60` ثانية في isroot.in)
+4. لدى مزوّد DNS الخاص بـ `isroot.in` أضف على النطاق `mikhtar.isroot.in` السجلات التالية:
+   - أربعة سجلات **A** على الاسم `@` (أي `mikhtar.isroot.in` نفسه): `185.199.108.153` و`185.199.109.153` و`185.199.110.153` و`185.199.111.153`.
+   - سجل **CNAME** على الاسم `www` يشير إلى `gehad-eng.github.io`، ليعمل `www.mikhtar.isroot.in` ويُعاد توجيهه إلى النطاق الأساسي.
+   - لا تستخدم CNAME على الاسم `@`؛ لأن `mikhtar.isroot.in` منطقة فرعية لها سجلات NS وSOA أصلًا، ولذلك يرفض مزوّد DNS مشاركتها مع CNAME. استخدم سجلات A للنطاق الأساسي.
+   - TTL: افتراضي (يشير إلى `60` ثانية في isroot.in).
 5. انتظر انتشار DNS وتحقّق GitHub من النطاق، ثم فعّل **Enforce HTTPS**. قد تستغرق شهادة Let's Encrypt دقائق حتى تكتمل.
-6. الملف `public/CNAME` يحتوي على `mikhtar.isroot.in`، لذلك يبقى النطاق المخصص مرتبطًا بالموقع بعد إعادة النشر. ملف `.nojekyll` الذي تُنشئه خطوة النشر يمنع معالجة Jekyll للملفات.
+6. مع **GitHub Actions** يُحفظ النطاق المخصص ضمن إعدادات GitHub Pages للمستودع، ولا يعتمد النشر على وجود ملف CNAME داخل المستودع.
 
 `vite.config.ts` يستخدم `base: "./"`، لذلك تعمل الروابط والأصول من جذر النطاق المخصص. لا يحتاج سير العمل إلى أي أسرار إضافية؛ يستخدم `GITHUB_TOKEN` المدمج بصلاحيات `pages: write` و`id-token: write`.
 
