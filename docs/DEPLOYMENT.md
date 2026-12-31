@@ -82,7 +82,7 @@ Select-String -Path dist\index.html,dist\robots.txt,dist\sitemap.xml -Pattern 'g
 
 لإعادة النشر بعد دفع تعديلات إلى `main`، راقب التشغيل من تبويب **Actions** في المستودع. يمكن أيضًا تشغيله يدويًا من **Actions → Deploy to GitHub Pages → Run workflow**.
 
-> ملاحظة: بعد نجاح GitHub Pages على النطاق المخصص، يصبح هو الاستضافة الأساسية. يبقى نشر Netlify التجريبي على `zingy-heliotrope-bb0e6d.netlify.app` نسخة احتياطية فقط إلى أن يُحذف أو يُعاد استخدامه.
+> GitHub Pages على النطاق المخصص هو الاستضافة الرسمية الحالية للمشروع.
 
 ### الخيار الثاني: Cloudflare Pages أو Netlify (رفع مباشر — دون إعداد خادم)
 
